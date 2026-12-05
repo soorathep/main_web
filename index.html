@@ -71,6 +71,26 @@ layout: null
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="assets/home.css?v={{ site.time | date: '%s' }}">
+<style>
+#research .rf-figure{margin:30px 0 0;color:#101c26}
+#research .rf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#research .rf-card{min-width:0;border:1px solid #ced8dc;border-radius:14px;overflow:hidden;background:#fff}
+#research .rf-head{padding:20px 22px 14px;border-top:4px solid #1b6373}
+#research .rf-card:nth-child(2) .rf-head{border-color:#aa7428}
+#research .rf-head .mono,#research .rf-cti .mono{font-size:12px;letter-spacing:.085em;text-transform:uppercase}
+#research .rf-head h3{font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.2;margin:6px 0 0;color:#102b43}
+#research .rf-card svg{display:block;width:100%;height:auto}
+#research .rf-card p{font-size:.96rem;line-height:1.6;margin:0;padding:17px 22px 21px;color:#364955}
+#research .rf-cti{margin-top:18px;border-radius:14px;padding:20px 22px;background:#102f49;color:#f3f8fb}
+#research .rf-cti .mono{color:#bdd6e7}
+#research .rf-cti ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px;padding:0;list-style:none}
+#research .rf-cti li{background:#1c4562;border-radius:8px;padding:10px 12px;line-height:1.35;font-size:.9rem}
+#research .rf-cti strong,#research .rf-cti span{display:block}
+#research .rf-cti span{color:#d3e5ef;margin-top:3px}
+#research .rf-cti a{color:#f8dc9e;text-decoration:underline}
+#research .rf-cap{font-size:.84rem;color:#51636d;margin:10px 0 0}
+@media(max-width:720px){#research .rf-grid,#research .rf-cti ol{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -224,27 +244,73 @@ layout: null
     <section>
       <div class="sec-head">
         <div class="mono eyebrow">01 — Research</div>
-        <h2>Three systems, one method</h2>
+        <h2>Two research directions, one framework</h2>
       </div>
-      <p class="lede" style="margin-bottom:30px">Zinc-ion, sodium-ion, and organic flow batteries, each read through the same Coordination–Transport–Interface chain. Lithium is not the only way to store an electron, and in grid-scale and safety-critical settings it is often not the best one. We work on the chemistries that are abundant, aqueous-compatible, and unfashionable enough to still have physics left in them.</p>
+      <p class="lede" style="margin-bottom:24px">We study what limits battery lifetime in two areas: aqueous organic flow batteries and electrode–electrolyte interfaces in zinc and sodium batteries. The Coordination–Transport–Interface (CTI) framework connects these two areas.</p>
 
-      <div class="pillars three">
-        <div class="pillar">
-          <span class="tag">Zn²⁺ · zinc-ion</span>
-          <h3>Zinc-ion batteries</h3>
-          <p>Which carrier actually compensates the charge, Zn²⁺ or H⁺, and under what donor environment. Organic and manganese-oxide cathodes, artificial solid-electrolyte interphases on the zinc anode, electrolyte and additive engineering.</p>
+      <figure class="rf-figure" aria-labelledby="rf-caption">
+        <div class="rf-grid">
+          <article class="rf-card">
+            <div class="rf-head"><div class="mono">01 / Flow batteries</div><h3>Aqueous organic flow batteries</h3></div>
+<svg viewBox="0 0 400 184" role="img" aria-labelledby="rf-flow-title rf-flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="rf-flow-title">Flow-through organic redox flow cell</title><desc id="rf-flow-desc">Separate electrolyte loops connect two tanks to porous electrodes on either side of a membrane. Arrows indicate flow through the electrodes.</desc>
+<defs>
+  <pattern id="rf-felt" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M0 7 Q4 1 10 4 M4 9L7 0" fill="none" stroke="#65818c" stroke-width="1.1" opacity=".65"/></pattern>
+  <marker id="rf-flow-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#1b6373"/></marker>
+  <marker id="rf-flow-tip-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#586b91"/></marker>
+</defs>
+<rect width="400" height="184" fill="#eef5f5"/>
+<g fill="#153349" font-family="Archivo, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+  <text x="200" y="22">Flow-through cell</text><text x="63" y="158">Tank A</text><text x="337" y="158">Tank B</text><text x="200" y="165">Membrane</text>
+</g>
+<rect x="35" y="62" width="56" height="73" rx="8" fill="#fff" stroke="#1b6373" stroke-width="2"/>
+<path d="M37 94 Q48 88 64 94 T89 94 V126 Q89 133 81 133 H44 Q37 133 37 126Z" fill="#afdce1"/>
+<rect x="309" y="62" width="56" height="73" rx="8" fill="#fff" stroke="#586b91" stroke-width="2"/>
+<path d="M311 94 Q322 88 336 94 T363 94 V126 Q363 133 355 133 H318 Q311 133 311 126Z" fill="#cdd7e8"/>
+<rect x="149" y="38" width="102" height="101" rx="5" fill="#fff" stroke="#153349" stroke-width="2"/>
+<path d="M156 45H194V132H156Z M206 45H244V132H206Z" fill="url(#rf-felt)"/>
+<path d="M200 40V137" stroke="#aa7428" stroke-width="4"/><path d="M200 140V151" stroke="#aa7428" stroke-width="1.5"/>
+<path d="M91 80H118V125H175V52H118V63H91" fill="none" stroke="#1b6373" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#rf-flow-tip)"/>
+<path d="M309 80H282V125H225V52H282V63H309" fill="none" stroke="#586b91" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#rf-flow-tip-b)"/>
+<path d="M175 108V74" stroke="#1b6373" stroke-width="2.7" marker-end="url(#rf-flow-tip)"/>
+<path d="M225 108V74" stroke="#586b91" stroke-width="2.7" marker-end="url(#rf-flow-tip-b)"/>
+</svg>
+            <p>We study how flow through porous electrodes affects polarization and pressure drop, and use rebalancing and chemical analysis to distinguish recoverable capacity loss from irreversible electrolyte degradation.</p>
+          </article>
+          <article class="rf-card">
+            <div class="rf-head"><div class="mono">02 / Zinc and sodium batteries</div><h3>Electrode–electrolyte interfaces</h3></div>
+<svg viewBox="0 0 400 184" role="img" aria-labelledby="rf-interface-title rf-interface-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="rf-interface-title">Electrode–electrolyte interface</title><desc id="rf-interface-desc">A schematic cross-section shows solvated ions in an electrolyte approaching the electrode, where an interphase may form and change during operation.</desc>
+<defs><marker id="rf-ion-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#27677b"/></marker></defs>
+<rect width="400" height="184" fill="#faf4e9"/>
+<rect x="27" y="38" width="346" height="104" rx="6" fill="#fff" stroke="#cbb998"/>
+<path d="M33 39H226V141H33Q28 141 28 136V44Q28 39 33 39Z" fill="#e4f0f4"/>
+<path d="M254 39H367Q372 39 372 44V136Q372 141 367 141H254Z" fill="#d4dde5"/>
+<path d="M226 39 Q235 52 230 63 T233 86 T231 111 T231 141 H254 V39Z" fill="#ddaf63"/>
+<path d="M254 39V141" stroke="#804e20" stroke-width="2"/>
+<g fill="none" stroke="#97b9c7" stroke-width="1.6" stroke-dasharray="3 4">
+<circle cx="83" cy="95" r="22"/><circle cx="152" cy="77" r="20"/>
+</g>
+<g fill="#27677b"><circle cx="83" cy="95" r="8"/><circle cx="152" cy="77" r="7"/><circle cx="194" cy="103" r="6"/></g>
+<path d="M165 77H210 M202 103H223" stroke="#27677b" stroke-width="2" marker-end="url(#rf-ion-tip)"/>
+<g fill="#788c9d"><circle cx="284" cy="65" r="5"/><circle cx="310" cy="65" r="5"/><circle cx="336" cy="65" r="5"/><circle cx="297" cy="89" r="5"/><circle cx="323" cy="89" r="5"/><circle cx="284" cy="113" r="5"/><circle cx="310" cy="113" r="5"/><circle cx="336" cy="113" r="5"/></g>
+<path d="M242 141V151" stroke="#804e20" stroke-width="1.5"/>
+<g fill="#153349" font-family="Archivo, sans-serif" font-size="14" font-weight="600" text-anchor="middle"><text x="200" y="22">Interface during cycling</text><text x="100" y="165">Electrolyte</text><text x="242" y="165">Interphase</text><text x="322" y="165">Electrode</text></g>
+</svg>
+            <p>In aqueous and nonaqueous systems, we study how ion solvation, charge transfer and side reactions change the interface during cycling, and how those changes affect battery life.</p>
+          </article>
         </div>
-        <div class="pillar">
-          <span class="tag">Na⁺ · sodium-ion</span>
-          <h3>Sodium-ion batteries</h3>
-          <p>Electrolytes read as one liquid-to-solid continuum rather than as rival families. Layered oxide, polyanionic, and tunnel-type Na₀.₄₄MnO₂ cathodes; hard carbon; interface evolution as the thing that decides lifetime.</p>
+        <div class="rf-cti">
+          <div class="mono">Shared framework / CTI</div>
+          <ol>
+            <li><strong>01 · Coordination</strong><span>What surrounds an ion?</span></li>
+            <li><strong>02 · Transport</strong><span>How do species reach the electrode?</span></li>
+            <li><strong>03 · Interface</strong><span>What reactions occur at the surface?</span></li>
+          </ol>
+          <a href="#cti">Explore the CTI framework →</a>
         </div>
-        <div class="pillar">
-          <span class="tag">AORFB · flow</span>
-          <h3>Organic flow batteries</h3>
-          <p>Aqueous organic redox chemistries designed from the molecule to the stack. A molecule that works in a vial is not yet a stack that works, and the two are usually designed by different people against different criteria.</p>
-        </div>
-      </div>
+        <figcaption class="rf-cap" id="rf-caption">Conceptual schematics, not to scale. Both directions use CTI to connect molecular processes to cell performance and lifetime.</figcaption>
+      </figure>
 
       <div class="sec-head" style="margin-top:60px">
         <div class="mono eyebrow">Adjacent</div>
