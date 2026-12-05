@@ -641,10 +641,10 @@ def fig_md():
     ax.set_xlim(0, 100); ax.set_ylim(0, 10); ax.axis("off")
     gap = 2.4
     w = _flow(ax, ("QUESTION\n\nwhich descriptor\nlinks structure,\ntransport and\nthe measured\nresponse?",
-                   "BUILD THE MODEL\n\nsimulation box\n(Packmol); every\nparameter traced to\na primary source",
-                   "VALIDATION GATE\n\ndensity, ion–solvent\ndistances,\ncoordination, RDF,\ndiffusion, and\ncomparison with\nexperiment",
+                   "BUILD THE MODEL\n\nsimulation box\n(Packmol); every\nparameter traced\nto a primary\nsource",
+                   "VALIDATION GATE\n\ndensity,\nion–solvent\ndistances,\ncoordination, RDF,\ndiffusion, and\ncomparison with\nexperiment",
                    "PRODUCTION\n\nGROMACS or\nLAMMPS on\ncloud GPUs",
-                   "DESCRIPTORS\n\ncoordination,\ntransport, interface\n(the CTI chain)",
+                   "DESCRIPTORS\n\ncoordination,\ntransport,\ninterface\n(the CTI chain)",
                    "COMPARE\n\nwith EIS/DRT,\nRaman, XAS and\nelectrochemical\ndata"),
               y=6.2, h=6.4, gap=gap, size=6.9, highlight=2)
     x0 = 0.5
