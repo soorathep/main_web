@@ -29,6 +29,8 @@ sitemap: false
   const downloadUrl = courseDownloads[legacyCoursePath];
   const migratedCourse = legacyCoursePath.match(/^\/teaching\/(2105603|2105620|2105315|2105623|seminar3)(?:\/|$)/);
   const migratedFiles = legacyCoursePath.match(/^\/files\/(2105623)\//);
+  // The Thai draft pages (/th/ and /th/join/) were removed on 2026-12-05.
+  const removedThai = legacyCoursePath.match(/^\/th(\/join)?(?:\/|\.html|\/index\.html)?$/);
   const moveTo = (url, title, label) => {
     document.querySelector(".post-head h1").textContent = title;
     const link = document.createElement("a");
@@ -37,7 +39,9 @@ sitemap: false
     document.querySelector(".post-body").prepend(link);
     window.location.replace(url);
   };
-  if (typeof downloadUrl === "string") {
+  if (removedThai) {
+    moveTo((removedThai[1] ? "/join/" : "/research/") + window.location.hash, "This page is now in English only.", "Open the English page");
+  } else if (typeof downloadUrl === "string") {
     // Large course downloads are served by GitHub Releases.
     moveTo(downloadUrl, "This course download has moved.", "Download from GitHub Releases");
   } else if (migratedCourse) {
