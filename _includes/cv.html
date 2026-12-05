@@ -26,7 +26,7 @@ b-value:        i_p = a·v^b  → log i_p vs log v ;  b≈0.5 diffusion, b≈1 s
 Dunn split:     i(V) = k1·v + k2·√v   (capacitive + diffusion)
 Capacitance:    C = (∮ i dV) / (2·v·ΔV) ;   C_specific = C / m</pre>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/cv-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/cv-annotated.png" alt="Left: a simulated reversible cyclic voltammogram with the anodic and cathodic peak potentials, the peak separation and the two peak currents marked; the cathodic peak current is measured from the extrapolated forward current. Right: peak current against scan rate on logarithmic axes, with slope 0.5 for the diffusion-controlled couple and a reference line of slope 1." loading="lazy"></a>
+      <a href="{{ site.baseurl }}/img/resources/cv-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img width="1537" height="740" src="{{ site.baseurl }}/img/resources/cv-annotated.png" alt="Left: a simulated reversible cyclic voltammogram with the anodic and cathodic peak potentials, the peak separation and the two peak currents marked; the cathodic peak current is measured from the extrapolated forward current. Right: peak current against scan rate on logarithmic axes, with slope 0.5 for the diffusion-controlled couple and a reference line of slope 1." loading="lazy"></a>
       <figcaption><b>What to read from the curve.</b> Left: a reversible couple at 50 mV s⁻¹, simulated for planar
       diffusion with the values of the worked example below (n = 1, A = 1 cm², C = 1 mM, D = 1 × 10⁻⁶ cm² s⁻¹).
       i<sub>pa</sub> is read from the baseline before the peak (zero here; in real data, the extrapolated
@@ -45,7 +45,7 @@ Capacitance:    C = (∮ i dV) / (2·v·ΔV) ;   C_specific = C / m</pre>
     <p class="gp-def">The script <code>cv.py</code> (downloads) does this from your (v, i_p) data, plus the
     b-value, Dunn split, and capacitance — its demo produced the figure below.</p>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/cv-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/cv-example.png" alt="Left: simulated voltammograms of one reversible couple at five scan rates from 10 to 200 mV per second. Right: the anodic peak current against the square root of the scan rate, with the straight-line fit that gives D." loading="lazy"></a>
+      <a href="{{ site.baseurl }}/img/resources/cv-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img width="1339" height="499" src="{{ site.baseurl }}/img/resources/cv-example.png" alt="Left: simulated voltammograms of one reversible couple at five scan rates from 10 to 200 mV per second. Right: the anodic peak current against the square root of the scan rate, with the straight-line fit that gives D." loading="lazy"></a>
       <figcaption>CV at several scan rates (left) and i<sub>p</sub> against √v, which gives D (right), from <code>cv.py</code>.
       The demo couple is simulated for planar diffusion (ΔE<sub>p</sub> = 58 mV); the peak currents are read
       from the curves, and the fit returns the D that was put in.</figcaption>

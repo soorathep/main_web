@@ -9,7 +9,8 @@ layout: default
   also runs, rewrites a relative link to an .md file into a link to its rendered page.
 {% endcomment %}
 <section>
-  <p class="guide-nav mono"><a href="{{ site.baseurl }}/resources/">← Resources</a><span aria-hidden="true"> · </span><a href="{{ page.path | absolute_url }}" download>Download this file (.md)</a></p>
+  {% assign back = "" %}{% for c in site.data.resources %}{% for r in c.items %}{% for f in r.files %}{% if f.file == page.name and r.id %}{% assign back = r.id %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
+  <p class="guide-nav mono"><a href="{{ site.baseurl }}/resources/{% if back != "" %}#{{ back }}{% endif %}">← Resources</a><span aria-hidden="true"> · </span><a href="{{ page.path | absolute_url }}" download>Download this file (.md)</a></p>
   <article class="post-body guide-body">
     {{ content }}
   </article>

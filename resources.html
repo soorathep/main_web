@@ -2,15 +2,15 @@
 layout: default
 title: Resources
 permalink: /resources/
-description: Files and tools for members of the SKH Research Group — experimental design, computational modelling, figure standards, protocols, and more.
+description: Guides, scripts and figure standards from the SKH Research Group, written for our members and open to anyone. Experimental design and reporting, electrochemical methods (GITT, PITT, GCD, CV, EIS and DRT), image analysis, computational modelling, and the lab figure palette.
 ---
 <section>
   <div class="sec-head">
-    <div class="mono eyebrow">For lab members</div>
+    <div class="mono eyebrow">Open resources</div>
     <h2>Resources</h2>
   </div>
-  <p class="lede" style="margin-bottom:30px">Methods, tools, and shared files for the group —
-  from designing the question to modelling the mechanism and reporting the result.</p>
+  <p class="lede" style="margin-bottom:30px">Methods, tools, and shared files, written for our group and open to
+  anyone who finds them useful: from designing the question to modelling the mechanism and reporting the result.</p>
 
   {% comment %} keep only categories that actually have items {% endcomment %}
   {% assign shown = site.data.resources | where_exp: "c", "c.items.size > 0" %}
@@ -19,24 +19,25 @@ description: Files and tools for members of the SKH Research Group — experimen
     {% if shown.size > 1 %}
     <div class="res-index">
       <span class="mono">Jump to</span>
-      {% for c in shown %}<a href="#{{ c.category | slugify }}">{{ c.category }}</a>{% endfor %}
+      {% for c in shown %}<a href="#{{ c.id | default: c.category | slugify }}">{{ c.category }}</a>{% endfor %}
     </div>
     {% endif %}
 
     {% for c in shown %}
-    <div class="res-category" id="{{ c.category | slugify }}">
+    <div class="res-category" id="{{ c.id | default: c.category | slugify }}">
+      {% for o in c.old_ids %}<span class="res-alias" id="{{ o }}" aria-hidden="true"></span>{% endfor %}
       <div class="res-cat-head">
         <h3>{{ c.category }}</h3>
         {% if c.blurb %}<p>{{ c.blurb }}</p>{% endif %}
       </div>
 
       {% for r in c.items %}
-      <div class="resource">
+      <div class="resource"{% if r.id %} id="{{ r.id }}"{% endif %}>
         <h4 class="resource-title">{{ r.title }}</h4>
         {% if r.description %}<p class="resource-desc">{{ r.description }}</p>{% endif %}
         {% if r.figure %}
         <figure class="gp-fig" style="margin:0 0 22px">
-          <a href="{{ site.baseurl }}/img/resources/{{ r.figure }}" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/{{ r.figure }}" alt="{{ r.figure_alt | strip | escape }}" loading="lazy"></a>
+          <a href="{{ site.baseurl }}/img/resources/{{ r.figure }}" target="_blank" rel="noopener" title="Open the figure at full size">{% assign sz = site.data.figure_sizes[r.figure] %}<img {% if sz %}width="{{ sz[0] }}" height="{{ sz[1] }}" {% endif %}src="{{ site.baseurl }}/img/resources/{{ r.figure }}" alt="{{ r.figure_alt | strip | escape }}" loading="lazy"></a>
           {% if r.figure_caption %}<figcaption>{{ r.figure_caption }}</figcaption>{% endif %}
         </figure>
         {% endif %}
@@ -75,3 +76,22 @@ description: Files and tools for members of the SKH Research Group — experimen
   <div class="note">No resources yet.</div>
   {% endif %}
 </section>
+<script>
+/* Opened with an anchor (#palette, #gcd, ...): web fonts that arrive after the first jump
+   reflow the long page and move the target, so jump again once they have loaded, unless
+   the reader has already started to scroll. */
+(function () {
+  if (!location.hash) return;
+  var moved = false;
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (e) {
+    addEventListener(e, function () { moved = true; }, { once: true, passive: true });
+  });
+  function go() {
+    if (moved) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el) el.scrollIntoView();
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+  addEventListener("load", go);
+})();
+</script>

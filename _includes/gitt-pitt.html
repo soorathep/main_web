@@ -27,7 +27,7 @@
     S electrode–electrolyte area. Also: OCV = rested voltage; overpotential η = E<sub>meas</sub> − E<sub>eq</sub>;
     internal resistance R = η / I.</p>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/gitt-step-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gitt-step-annotated.png" alt="One GITT step. The voltage jumps by I·R from E1 to E2 when the pulse starts, rises to E3 during the pulse, drops by I·R when the current stops, and relaxes to E4 during the rest. A second panel shows the voltage during the pulse as a straight line against the square root of time." loading="lazy"></a>
+      <a href="{{ site.baseurl }}/img/resources/gitt-step-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img width="1569" height="737" src="{{ site.baseurl }}/img/resources/gitt-step-annotated.png" alt="One GITT step. The voltage jumps by I·R from E1 to E2 when the pulse starts, rises to E3 during the pulse, drops by I·R when the current stops, and relaxes to E4 during the rest. A second panel shows the voltage during the pulse as a straight line against the square root of time." loading="lazy"></a>
       <figcaption><b>Where the four voltages are.</b> Left: one pulse and its rest, with the current below.
       E<sub>1</sub> is the rested voltage before the pulse, E<sub>2</sub> the voltage just after the I·R jump,
       E<sub>3</sub> the last point of the pulse, and E<sub>4</sub> the rested voltage after it.
@@ -51,7 +51,7 @@ Homogeneous sphere (radius R; fixed surface):       s = −π²D/R²     → D =
     At short times, a diffusion-controlled current may follow |I| ∝ t^(−1/2) (Cottrell);
     obtaining D from that slope also requires a geometry-appropriate relation.</p>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/pitt-step-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/pitt-step-annotated.png" alt="PITT. Left: a staircase of small potential steps and the current decaying after each step, with the area under one decay shaded. Right: the logarithm of the current against time for one step, with the straight long-time tail fitted and the short-time and background regions marked." loading="lazy"></a>
+      <a href="{{ site.baseurl }}/img/resources/pitt-step-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img width="1568" height="731" src="{{ site.baseurl }}/img/resources/pitt-step-annotated.png" alt="PITT. Left: a staircase of small potential steps and the current decaying after each step, with the area under one decay shaded. Right: the logarithm of the current against time for one step, with the straight long-time tail fitted and the short-time and background regions marked." loading="lazy"></a>
       <figcaption><b>What is measured and what is fitted.</b> Left: the potential staircase and the current after
       each step; the shaded area is the charge ΔQ of one step. Right: ln|I| against time for one step. Fit only
       the straight tail (amber). Before it the current follows the Cottrell t<sup>−1/2</sup> law; after it,
@@ -61,7 +61,7 @@ Homogeneous sphere (radius R; fixed surface):       s = −π²D/R²     → D =
     <p>The transient shape or a dip in apparent D can suggest a change worth investigating, but neither identifies a phase transition without independent evidence.</p>
     <p><code>gitt_pitt.py</code>: The current script uses only the one-sided planar-film prefactor for PITT. Do not use a particle radius as its input length. Its synthetic demo has a prescribed dip in D.</p>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/pitt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/pitt-example.png" alt="Synthetic PITT example. Left: the logarithm of the current against time for one potential step, with the straight long-time fit. Right: the apparent diffusion coefficient against potential, with a dip near 3.75 V." loading="lazy"></a>
+      <a href="{{ site.baseurl }}/img/resources/pitt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img width="1339" height="499" src="{{ site.baseurl }}/img/resources/pitt-example.png" alt="Synthetic PITT example. Left: the logarithm of the current against time for one potential step, with the straight long-time fit. Right: the apparent diffusion coefficient against potential, with a dip near 3.75 V." loading="lazy"></a>
       <figcaption>Synthetic planar-film PITT example: the long-time ln|I| fit of one step (left) and apparent D across potential
       (right), from <code>gitt_pitt.py</code>.</figcaption>
     </figure>
@@ -80,7 +80,7 @@ D = (4 / π·600) · (2.77e-4)² · (8/40)²  ≈  6.5 × 10⁻¹²  cm² s⁻¹
     current, voltage; its quick start shows how to read a CSV). Its demo, on synthetic data, produced
     the figure below.</p>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/gitt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gitt-example.png" alt="Synthetic GITT run of sixteen pulses and rests, and the apparent D against state of charge compared with the D put into the model" loading="lazy"></a>
+      <a href="{{ site.baseurl }}/img/resources/gitt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img width="1339" height="499" src="{{ site.baseurl }}/img/resources/gitt-example.png" alt="Synthetic GITT run of sixteen pulses and rests, and the apparent D against state of charge compared with the D put into the model" loading="lazy"></a>
       <figcaption>GITT pulses and rests (left) and the apparent D across SOC (right), from <code>gitt_pitt.py</code>.
       The demo run is computed from a planar-diffusion model with a prescribed dip in D (dashed line); the
       analysis recovers it within 5 %. Its first step has the numbers of the worked example above.</figcaption>

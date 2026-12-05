@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# Files and tools for lab members, shown on /resources/.
+# Guides, scripts and figure standards, shown on /resources/ (open to all).
 #
 # Structure = CATEGORIES, each holding one or more RESOURCES. The page renders a
 # jump-to index of the categories, then a section per category. Add a whole new
@@ -7,9 +7,13 @@
 # adding an item under it. Empty categories simply do not appear.
 #
 #   - category: Section name
+#     id: section-name                               # the anchor: /resources/#section-name. Keep it once
+#                                                    # published; if it must change, list the old one
+#     old_ids: [old-name]                            # optional — earlier anchors that should still land here
 #     blurb: One line describing the section.        # optional
 #     items:
 #       - title: Resource name
+#         id: resource-name                          # optional anchor: /resources/#resource-name
 #         howto: palette                             # optional — shows a rich how-to panel
 #         description: What it is and when to use it.
 #         figure: name.png                           # optional — a figure from  img/resources/
@@ -23,11 +27,12 @@
 #
 # To add a file: drop it in  files/  and add it under the right category.
 # ─────────────────────────────────────────────────────────────────────────────
-
-- category: Experimental design
-  blurb: How we plan experiments — start from what you want to know, then let the question set the design.
+- category: Experimental design &amp; reporting
+  id: experimental-design
+  blurb: "How we plan experiments and what we report: start from what you want to know, let the question set the design, and report enough for someone else to check the result."
   items:
     - title: Start from the question, not the technique
+      id: question-first
       howto: expdesign
       description: >
         The habit the group is built on: decide what you want to know, phrase it so it could come
@@ -40,6 +45,7 @@
           kind: MD
           desc: Paste into ChatGPT / Claude to plan an experiment ("design mode") or check a draft against the reporting checklist ("report mode").
     - title: "Battery reporting checklist: what to report, what to do"
+      id: battery-checklist
       howto: batterychecklist
       description: >
         Before you plot a battery result, make sure it can be trusted and compared. This is a simple
@@ -51,7 +57,13 @@
           file: battery-reporting-checklist.md
           kind: MD
           desc: The full checklist with journal notes and sources — print it or keep it open while you write up.
+
+- category: Electrochemical methods
+  id: electrochemical-methods
+  blurb: "The core techniques of the group, each with a guide (what it measures, how to run it, how to calculate and report it) and a script that does the calculation."
+  items:
     - title: "GITT &amp; PITT: what they measure, how to run &amp; calculate"
+      id: gitt-pitt
       howto: gittpitt
       description: >
         Two intermittent titration techniques for insertion electrodes. What each one answers
@@ -68,6 +80,7 @@
           kind: PY
           desc: "Takes a GITT run as arrays (time, current, voltage), finds each pulse, computes D vs SOC (Weppner–Huggins) with a √t-linearity check per step, and plots it; PITT long-time D too. The quick start shows how to load a CSV. Runs a synthetic demo out of the box: python gitt_pitt.py"
     - title: "Galvanostatic charge–discharge (GCD): run, calculate &amp; report"
+      id: gcd
       howto: gcd
       description: >
         Constant-current cycling, the workhorse test: specific capacity, Coulombic efficiency, the
@@ -84,6 +97,7 @@
           kind: PY
           desc: "Functions for specific capacity, CE, energy, retention, and supercapacitor C/ESR, working on arrays you load yourself (no cycler file reader). The synthetic demo draws a voltage profile + capacity/CE-vs-cycle plot: python gcd.py"
     - title: "Cyclic voltammetry (CV): run, calculate &amp; report"
+      id: cv
       howto: cv
       description: >
         Sweep the potential and read the current: redox potentials, reversibility, whether the
@@ -101,6 +115,7 @@
           kind: PY
           desc: "D (Randles–Ševčík), b-value, Dunn capacitive/diffusive split, capacitance, and a CV overlay + i_p-vs-√v plot. The demo simulates a reversible couple: python cv.py"
     - title: "EIS &amp; DRT: measure, analyse, plot &amp; report"
+      id: eis-drt
       howto: eisdrt
       description: >
         Impedance spectroscopy and the distribution of relaxation times, kept simple: what each
@@ -125,10 +140,12 @@
           kind: PY
           desc: "A DRT pipeline with pyDRTtools: load EIS → compute the DRT on a grid of λ → take λ at the L-curve corner (or set it with --lambda) → find the peaks (τ, f, R) → plot the L-curve and the DRT at λ, λ/10 and 10·λ. Demo: python drt_pyDRTtools.py (pip install pyDRTtools cvxopt scikit-learn)"
 
-- category: Computational modelling
-  blurb: Molecular simulation and centrally managed cloud computing for defined mechanistic questions across the CTI chain.
+- category: Image analysis
+  id: image-analysis
+  blurb: "From microscope images to numbers that can be compared between samples and between people."
   items:
     - title: Counting particles in SEM images with Cellpose
+      id: sem-particles
       description: >
         Counting particles by hand is slow and drifts between operators, which is why two
         people rarely report the same size distribution from one micrograph. Cellpose-SAM
@@ -156,13 +173,22 @@
           file: cellpose_sem_count.py
           kind: PY
           desc: "Segment, filter by shape, measure. Outputs a per-particle CSV plus an outline overlay and size distribution in the lab palette. Install with: pip install cellpose scikit-image pandas matplotlib. The --pixel-size option (nm per pixel) is required, so every length is reported in nanometres. The CSV marks particles cut by the edge of the image, and --drop-border leaves them out. Keep labpalette.py in the same folder for the lab palette."
+
+- category: Computational modelling
+  id: computational-modelling
+  blurb: "Molecular simulation and centrally managed cloud computing for defined mechanistic questions across the CTI chain."
+  items:
     - title: Molecular simulation &amp; cloud computing
+      id: molecular-simulation
       howto: computational
 
 - category: Figures &amp; design
-  blurb: Colour, style, and templates for figures, posters, and slide decks.
+  id: figures-design
+  old_ids: [figures-amp-design]          # earlier anchors, kept so old links still land here
+  blurb: "Colour, style, and templates for figures, posters, and slide decks."
   items:
     - title: "Lab figure palette: Teal &amp; Amber"
+      id: palette
       howto: palette
       description: >
         The colour system for every figure we publish: papers, theses, posters, and slides.
@@ -188,7 +214,6 @@
           file: skh-figure-palette-ai-prompt.md
           kind: MD
           desc: Paste into ChatGPT / Claude / Gemini so any figure it generates uses the palette correctly — colours, order, ramps, and rules.
-
 
 # ── More categories — uncomment and fill in as you add resources ──────────────
 #
