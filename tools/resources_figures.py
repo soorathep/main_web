@@ -1,0 +1,568 @@
+#!/usr/bin/env python3
+"""resources_figures.py: draws the "how to read it" figures of the Resources page.
+
+Run from the repository root (needs numpy and matplotlib):
+
+    python3 tools/resources_figures.py              # every figure
+    python3 tools/resources_figures.py gitt cv      # only the named ones
+
+Every curve is computed from a small physical model, not sketched by hand, and the
+script prints a numerical check for each figure (for example the D recovered from
+the drawn GITT step against the D that was put into the model). If a check fails
+the script stops, so a figure that contradicts the page text cannot be written.
+
+Output: img/resources/<name>.png, in the lab palette (files/labpalette.py).
+The figures are schematics for teaching. They are not measured data.
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle, FancyBboxPatch
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "img" / "resources"
+sys.path.insert(0, str(ROOT / "files"))
+import labpalette as lp  # noqa: E402
+
+lp.apply()
+TEAL, AMBER = lp.C["teal"], lp.C["amber"]
+INK, GRAPHITE, SLATE, MIST = lp.C["ink"], lp.C["graphite"], lp.C["slate"], lp.C["mist"]
+DPI = 200
+FARADAY, RGAS = 96485.33212, 8.314462618
+
+
+# ───────────────────────── small drawing helpers ─────────────────────────
+def span(ax, p, q, color=INK, lw=0.9, style="<->"):
+    """Dimension arrow between two data points."""
+    ax.annotate("", xy=q, xytext=p,
+                arrowprops=dict(arrowstyle=style, color=color, lw=lw, shrinkA=0, shrinkB=0,
+                                mutation_scale=8))
+
+
+def note(ax, text, xy, color=INK, size=7.5, ha="left", va="center", **kw):
+    return ax.text(xy[0], xy[1], text, color=color, fontsize=size, ha=ha, va=va, **kw)
+
+
+def dot(ax, x, y, ms=5.5):
+    ax.plot([x], [y], "o", color=AMBER, mec=INK, mew=0.7, ms=ms, zorder=5)
+
+
+def check(label, value, target, tol):
+    """Print a numerical check and stop if the drawn figure would contradict the text."""
+    err = abs(value - target) / abs(target)
+    print(f"    check  {label}: {value:.4g}  (expected {target:.4g}, {100 * err:.2f} % off)")
+    if err > tol:
+        raise SystemExit(f"check failed: {label}")
+
+
+def save(fig, name):
+    path = OUT / name
+    fig.savefig(path, dpi=DPI)
+    plt.close(fig)
+    print(f"  wrote {path.relative_to(ROOT)}")
+
+
+# ───────────────────────── 1. GITT: one pulse-and-rest step ─────────────────────────
+def slab_flux_rise(theta, nterms=400):
+    """Surface-concentration rise of a planar film (blocking back) under a constant flux.
+
+    u(θ) = θ + 1/3 − (2/π²) Σ exp(−n²π²θ)/n²,  θ = D·t/L².   Short time: u → 2·√(θ/π).
+    """
+    theta = np.asarray(theta, float)
+    n = np.arange(1, nterms + 1)[:, None]
+    th = np.clip(theta.ravel(), 0, None)
+    u = th + 1 / 3 - (2 / np.pi**2) * np.sum(np.exp(-n**2 * np.pi**2 * th) / n**2, axis=0)
+    return np.where(theta > 0, u.reshape(theta.shape), 0.0)
+
+
+def fig_gitt():
+    """Numbers follow the worked example on the page: τ = 600 s, ΔE_s = 8 mV, ΔE_τ = 40 mV."""
+    tau, L, D = 600.0, 2.77e-4, 6.5e-12          # s, cm (= m_B·V_M/(M_B·S)), cm² s⁻¹
+    dEs, IR, E1 = 8.0e-3, 15.0e-3, 3.800         # V
+    th_tau = D * tau / L**2
+    k = dEs / th_tau                             # V per unit of dimensionless concentration
+
+    def E(t):
+        t = np.asarray(t, float)
+        return (E1 + k * (slab_flux_rise(D * t / L**2) - slab_flux_rise(D * (t - tau) / L**2))
+                + IR * ((t > 0) & (t <= tau)))
+
+    t_rest = 7200.0
+    t = np.r_[np.linspace(-1500, 0, 40), np.linspace(1e-3, tau, 400),
+              np.linspace(tau + 1e-3, tau + t_rest, 900)]
+    V = E(t)
+    E2 = E1 + IR
+    E3 = float(E(tau))
+    E4 = float(E(tau + t_rest))
+    dEt = E3 - E2
+    D_read = 4 / (np.pi * tau) * L**2 * ((E4 - E1) / dEt) ** 2
+    print("  GITT step")
+    check("ΔE_τ (mV)", 1e3 * dEt, 40.0, 0.01)
+    check("ΔE_s (mV)", 1e3 * (E4 - E1), 8.0, 0.01)
+    check("D read from the drawn step (cm²/s)", D_read, D, 0.02)
+
+    fig = plt.figure(figsize=(9.0, 3.7))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.6, 1], height_ratios=[3.6, 1], hspace=0.12, wspace=0.26)
+    ax = fig.add_subplot(gs[0, 0])
+    axI = fig.add_subplot(gs[1, 0], sharex=ax)
+    axs = fig.add_subplot(gs[:, 1])
+    tm = t / 60
+
+    for a in (ax, axI):
+        a.axvspan(0, tau / 60, color=AMBER, alpha=0.13, lw=0)
+    ax.plot(tm, V, color=TEAL, lw=1.7)
+    ax.plot([0, (tau + t_rest) / 60], [E1, E1], ":", color=SLATE, lw=0.8)
+    for x, y, lab, dx, dy, ha in ((0, E1, "E₁", 2.0, -0.0035, "left"), (0, E2, "E₂", 1.6, -0.0030, "left"),
+                                  (tau / 60, E3, "E₃", -1.8, 0.0030, "right"),
+                                  ((tau + t_rest) / 60, E4, "E₄", 0, 0.0045, "center")):
+        dot(ax, x, y)
+        note(ax, lab, (x + dx, y + dy), size=8.5, ha=ha)
+    # ΔE_τ, read between the levels of E₂ and E₃
+    xa = 31.0
+    ax.plot([0, xa + 1.5], [E2, E2], ":", color=SLATE, lw=0.8)
+    ax.plot([tau / 60, xa + 1.5], [E3, E3], ":", color=SLATE, lw=0.8)
+    span(ax, (xa, E2), (xa, E3))
+    note(ax, "ΔE$_τ$ = E₃ − E₂\n(the I·R jump is not part of it)", (xa + 2.5, (E2 + E3) / 2 + 0.004))
+    note(ax, "I·R", (-1.6, (E1 + E2) / 2), color=SLATE, ha="right")
+    note(ax, "I·R", (tau / 60 + 1.6, E3 - IR / 2), color=SLATE)
+    # ΔE_s, read at the end of the rest
+    xb = (tau + t_rest) / 60 - 7
+    span(ax, (xb, E1), (xb, E4))
+    note(ax, "ΔE$_s$ = E₄ − E₁", (xb - 2.0, (E1 + E4) / 2), ha="right")
+    ytop = E3 + 0.011
+    note(ax, "pulse τ", (tau / 120, ytop), ha="center", va="top", color=GRAPHITE)
+    note(ax, "rest, until dE/dt ≈ 0", (70, ytop), ha="center", va="top", color=GRAPHITE)
+    ax.set_xlim(-27, (tau + t_rest) / 60 + 4)
+    ax.set_ylim(E1 - 0.008, ytop + 0.001)
+    ax.set_ylabel("E (V)")
+    ax.set_title("One GITT step: current pulse, then rest", pad=8)
+    plt.setp(ax.get_xticklabels(), visible=False)
+
+    axI.plot(tm, np.where((t > 0) & (t <= tau), 1.0, 0.0), color=GRAPHITE, lw=1.3, drawstyle="steps-post")
+    axI.set_ylim(-0.25, 1.45)
+    axI.set_yticks([0, 1], ["0", "I"])
+    axI.set_ylabel("current")
+    axI.set_xlabel("time (min)")
+
+    # E against √t during the pulse
+    tp = np.linspace(15, tau, 40)
+    axs.plot(np.sqrt(tp), E(tp), "o", color=TEAL, ms=3.2, label="E during the pulse")
+    rt = np.array([0, np.sqrt(tau)])
+    axs.plot(rt, E2 + dEt * rt / np.sqrt(tau), color=AMBER, lw=1.3, zorder=1, label="straight line through E₂ and E₃")
+    axs.plot([0, 0], [E1, E2], ":", color=SLATE, lw=1.0)
+    dot(axs, 0, E1); dot(axs, 0, E2); dot(axs, np.sqrt(tau), E3)
+    note(axs, "E₁", (0.9, E1 + 0.0005), size=8.5)
+    note(axs, "E₂", (0.9, E2 - 0.0028), size=8.5)
+    note(axs, "E₃", (np.sqrt(tau) - 0.9, E3 + 0.0005), size=8.5, ha="right", va="bottom")
+    note(axs, "I·R", (0.9, (E1 + E2) / 2 + 0.001), color=SLATE)
+    note(axs, "linear in √t:\nthe pulse is short enough\n(τ ≪ L²/D)", (12.5, E1 + 0.0125), color=GRAPHITE)
+    axs.set_xlim(-1.2, np.sqrt(tau) + 1.5)
+    axs.set_ylim(E1 - 0.004, E3 + 0.009)
+    axs.set_xlabel("√t  (s$^{1/2}$), t from the start of the pulse")
+    axs.set_ylabel("E (V)")
+    axs.set_title("During the pulse: E against √t", pad=8)
+    axs.legend(fontsize=7, loc="upper left", frameon=False, handlelength=1.6)
+    save(fig, "gitt-step-annotated.png")
+
+
+# ───────────────────────── 2. PITT: staircase and one current decay ─────────────────────────
+def film_step_current(t, Q, D, L, nterms=300):
+    """Current after a small potential step into a planar film (blocking back, fixed surface).
+
+    I(t) = (2QD/L²) Σ exp(−(2n+1)²π²Dt/(4L²)).  Short time: Cottrell, I = Q·√(D/πt)/L.
+    Long time: one exponential, so ln I falls on a line of slope s = −π²D/(4L²).
+    """
+    t = np.asarray(t, float)
+    n = np.arange(nterms)[:, None]
+    series = np.sum(np.exp(-(2 * n + 1) ** 2 * np.pi**2 * D * t.ravel() / (4 * L**2)), axis=0)
+    return (2 * Q * D / L**2) * series.reshape(t.shape)
+
+
+def fig_pitt():
+    D, L, Q = 1.0e-10, 2.0e-4, 2.0e-3            # cm² s⁻¹, cm (film thickness), C per step
+    hold, I_bg, noise = 1200.0, 1.0e-8, 1.5e-9   # s, A, A
+    rng = np.random.default_rng(7)
+    t1 = np.linspace(1.0, hold, 1200)
+    I_clean = film_step_current(t1, Q, D, L)
+    I1 = I_clean + I_bg + noise * rng.standard_normal(t1.size)
+    win = (t1 >= 150) & (t1 <= 500)
+    s, c = np.polyfit(t1[win], np.log(I1[win]), 1)
+    D_fit = -4 * L**2 * s / np.pi**2
+    print("  PITT step")
+    check("D from the long-time slope (cm²/s)", D_fit, D, 0.05)
+    check("Cottrell limit at t = 2 s (A)", float(film_step_current(2.0, Q, D, L)), Q * np.sqrt(D / (np.pi * 2.0)) / L, 0.01)
+
+    fig = plt.figure(figsize=(9.0, 3.7))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1], height_ratios=[1, 2.4], hspace=0.14, wspace=0.26)
+    axE = fig.add_subplot(gs[0, 0])
+    axI = fig.add_subplot(gs[1, 0], sharex=axE)
+    axL = fig.add_subplot(gs[:, 1])
+
+    E0, dE, nstep = 3.740, 0.010, 3
+    tE = np.r_[-4, np.repeat(np.arange(nstep) * hold / 60, 2), nstep * hold / 60]
+    VE = np.r_[E0, E0, np.repeat(E0 + dE * np.arange(1, nstep + 1), 2)]
+    axE.plot(tE, VE, color=GRAPHITE, lw=1.3)
+    xs = 2 * hold / 60 - 3.0
+    span(axE, (xs, E0 + dE), (xs, E0 + 2 * dE))
+    note(axE, "step ΔE", (xs - 1.0, E0 + 1.5 * dE), ha="right")
+    axE.set_ylabel("E (V)")
+    axE.set_ylim(E0 - 0.004, E0 + 3 * dE + 0.004)
+    axE.set_yticks([E0, E0 + dE, E0 + 2 * dE, E0 + 3 * dE])
+    axE.set_title("PITT: potential staircase and current decays", pad=8)
+    plt.setp(axE.get_xticklabels(), visible=False)
+
+    axI.plot([-4, 0], [0, 0], color=TEAL, lw=1.5)
+    for j in range(nstep):
+        tj = (j * hold + t1) / 60
+        axI.plot(np.r_[j * hold / 60, tj], 1e6 * np.r_[60e-6, I_clean + I_bg], color=TEAL, lw=1.5)
+        if j == 1:
+            axI.fill_between(tj, 1e6 * (I_clean + I_bg), color=AMBER, alpha=0.30, lw=0)
+    note(axI, "area = ∫I dt = ΔQ of this step\n(ΔQ/ΔE against E gives dQ/dE)", (hold / 60 + 3.2, 21), color=INK)
+    note(axI, "hold until I reaches\nthe cut-off current", (2 * hold / 60 + 3.2, 40), color=GRAPHITE)
+    axI.set_ylim(-2, 58)
+    axI.set_xlim(-4, nstep * hold / 60 + 1)
+    axI.set_xlabel("time (min)")
+    axI.set_ylabel("I (µA)")
+
+    axL.axvspan(0, 45, color=MIST, alpha=0.45, lw=0)
+    axL.axvspan(880, hold, color=MIST, alpha=0.45, lw=0)
+    axL.plot(t1, np.log(np.abs(I1)), color=TEAL, lw=1.0, label="ln|I|")
+    tf = np.array([150, 500])
+    axL.plot(tf, s * tf + c, color=AMBER, lw=2.6, solid_capstyle="round", label="long-time fit, slope s")
+    tx = np.array([40, 860])
+    axL.plot(tx, s * tx + c, "--", color=AMBER, lw=0.9)
+    note(axL, "short time:\n|I| ∝ t$^{-1/2}$\n(Cottrell)", (60, np.log(I1[0]) - 0.35), color=GRAPHITE, va="top")
+    note(axL, "background\nand noise:\nend the fit\nbefore this", (hold - 12, s * 560 + c), color=GRAPHITE, ha="right", va="center")
+    note(axL, "planar film, thickness L:\ns = −π²D/(4L²)\nD = −4L²s/π²", (470, s * 470 + c + 2.0), color=INK, va="center")
+    axL.set_xlim(0, hold)
+    axL.set_xlabel("time after the step (s)")
+    axL.set_ylabel("ln |I|  (I in A)")
+    axL.set_title("One step: ln|I| against time", pad=8)
+    axL.legend(fontsize=7, loc="lower left", frameon=False)
+    save(fig, "pitt-step-annotated.png")
+
+
+# ───────────────────────── 3. GCD: what to read from one cycle ─────────────────────────
+def fig_gcd():
+    # battery-type cycle: numbers of the worked example on the page (3600 s charge, 3560 s discharge)
+    t_ch, t_dis = 3600.0, 3560.0
+    v_hi, v_lo, eta = 4.30, 2.70, 0.06           # cut-offs and overpotential (V)
+
+    def v_eq(x):                                  # smooth sloping profile, SOC x in (0, 1)
+        return 3.50 + 0.55 * (2 * x - 1) + 0.055 * np.log(x / (1 - x))
+
+    xg = np.linspace(1e-4, 1 - 1e-4, 200001)
+    x_lo = xg[np.argmin(np.abs(v_eq(xg) - (v_lo + eta)))]
+    x_hi = xg[np.argmin(np.abs(v_eq(xg) - (v_hi - eta)))]
+    tc = np.linspace(0, t_ch, 600)
+    td = np.linspace(0, t_dis, 600)
+    Vc = v_eq(x_lo + (x_hi - x_lo) * tc / t_ch) + eta
+    Vd = v_eq(x_hi - (x_hi - x_lo) * td / t_dis) - eta
+    I, m = 1.5e-3, 15e-3                           # A, g (worked example)
+    q = I * t_dis / (3.6 * m)
+    trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+    e = I * trapz(Vd, td) / (3.6 * m)
+    print("  GCD")
+    check("CE (%)", 100 * t_dis / t_ch, 98.9, 0.001)
+    check("q (mAh/g)", q, 98.9, 0.001)
+    check("charge ends at the upper cut-off (V)", Vc[-1], v_hi, 0.001)
+    check("discharge ends at the lower cut-off (V)", Vd[-1], v_lo, 0.001)
+    print(f"    average discharge voltage V̄ = E/q = {e / q:.3f} V")
+
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.0, 3.7), gridspec_kw={"width_ratios": [1.45, 1], "wspace": 0.24})
+    ax.fill_between((t_ch + td) / 60, Vd, v_lo - 0.4, color=AMBER, alpha=0.13, lw=0)
+    ax.plot(tc / 60, Vc, color=TEAL, lw=1.7)
+    ax.plot((t_ch + td) / 60, Vd, color=AMBER, lw=1.7)
+    ax.plot([t_ch / 60] * 2, [Vc[-1], Vd[0]], ":", color=SLATE, lw=1.0)
+    for y, lab in ((v_hi, "upper cut-off"), (v_lo, "lower cut-off")):
+        ax.axhline(y, ls=":", color=SLATE, lw=0.8)
+    note(ax, "upper cut-off", (1.0, v_hi + 0.045), color=SLATE, size=7)
+    note(ax, "lower cut-off", (1.0, v_lo - 0.06), color=SLATE, size=7)
+    ya = v_hi + 0.38
+    span(ax, (0, ya), (t_ch / 60, ya))
+    span(ax, (t_ch / 60, ya), ((t_ch + t_dis) / 60, ya))
+    note(ax, "Δt$_{ch}$", (t_ch / 120, ya + 0.075), ha="center")
+    note(ax, "Δt$_{dis}$", ((t_ch + t_dis / 2) / 60, ya + 0.075), ha="center")
+    note(ax, "drop at current reversal\n(I·R and polarisation)", (t_ch / 60 + 2.5, v_hi + 0.15), color=GRAPHITE, size=7)
+    note(ax, "charge", (27, 3.36), color=TEAL, size=8, ha="left")
+    note(ax, "discharge", (t_ch / 60 + 27, 3.95), color=INK, size=8, ha="left")
+    note(ax, "q = I·Δt$_{dis}$ / (3.6·m)\nCE = Δt$_{dis}$ / Δt$_{ch}$\n(same I in both halves)", (3, 4.06), size=7.5)
+    note(ax, "area down to 0 V = ∫V dt\nE = I·∫V dt / (3.6·m)\nV̄ = E / q", (t_ch / 60 + 9, 2.98), size=7.5)
+    ax.set_xlim(-3, (t_ch + t_dis) / 60 + 4)
+    ax.set_ylim(v_lo - 0.22, ya + 0.20)
+    ax.set_xlabel("time (min)")
+    ax.set_ylabel("voltage (V)")
+    ax.set_title("Battery-type cell: one cycle at constant current", pad=8)
+
+    # capacitor-type cell: V = q/C ± I·ESR
+    Ic, C, ESR, vmax = 1.0e-3, 0.10, 40.0, 1.0     # A, F, Ω, V
+    t_c = (vmax - Ic * ESR) * C / Ic               # time to reach vmax
+    t_d = (vmax - 2 * Ic * ESR) * C / Ic           # time from the reversal down to 0 V
+    tcc = np.linspace(0, t_c, 50)
+    tdd = np.linspace(0, t_d, 50)
+    Vcc = Ic * ESR + Ic * tcc / C
+    Vdd = vmax - 2 * Ic * ESR - Ic * tdd / C
+    slope = np.polyfit(tdd, Vdd, 1)[0]
+    print("  GCD, capacitor")
+    check("C = I/|dV/dt| (F)", Ic / abs(slope), C, 0.001)
+    check("ESR = ΔV_IR/(2I) (Ω)", (Vcc[-1] - Vdd[0]) / (2 * Ic), ESR, 0.001)
+    ax2.plot(np.r_[0, tcc], np.r_[0, Vcc], color=TEAL, lw=1.7)
+    ax2.plot(t_c + np.r_[0, tdd], np.r_[Vcc[-1], Vdd], color=AMBER, lw=1.7)
+    xr = t_c + 9
+    ax2.plot([t_c, xr + 2], [Vcc[-1]] * 2, ":", color=SLATE, lw=0.8)
+    ax2.plot([t_c, xr + 2], [Vdd[0]] * 2, ":", color=SLATE, lw=0.8)
+    span(ax2, (xr, Vdd[0]), (xr, Vcc[-1]))
+    note(ax2, "ΔV$_{IR}$ = 2·I·ESR", (xr + 3.5, (Vcc[-1] + Vdd[0]) / 2))
+    ta, tb = t_c + 0.30 * t_d, t_c + 0.62 * t_d
+    va, vb = np.interp([ta - t_c, tb - t_c], tdd, Vdd)
+    ax2.plot([ta, tb, tb], [va, va, vb], color=INK, lw=0.9)
+    note(ax2, "Δt", ((ta + tb) / 2, va + 0.045), ha="center")
+    note(ax2, "ΔV", (tb + 3, (va + vb) / 2))
+    note(ax2, "C = I / |ΔV/Δt|\n(straight part only,\nafter the drop)", (t_c + 34, 0.82), size=7.5, va="center")
+    ax2.set_xlim(-4, t_c + t_d + 14)
+    ax2.set_ylim(0, 1.16)
+    ax2.set_xlabel("time (s)")
+    ax2.set_ylabel("voltage (V)")
+    ax2.set_title("Capacitor-type cell", pad=8)
+    save(fig, "gcd-annotated.png")
+
+
+# ───────────────────────── 4. CV: reading a reversible voltammogram ─────────────────────────
+def reversible_cv(v, e_start, e_switch, e0, n=1, area=1.0, conc=1.0e-6, D=1.0e-6, T=298.15, dE=2.5e-4, back=True):
+    """Voltammogram of a reversible couple with planar diffusion (only the reduced form present at the start).
+
+    Nernst fixes the semi-integral of the current, m(t) = nFA·√D·C / (1 + exp(−nF(E − E°)/RT));
+    the current is its semi-derivative (Grünwald–Letnikov sum). Units: V, V/s, cm², mol/cm³, cm²/s → A.
+    back=False keeps sweeping forward, which gives the decaying baseline for the reverse peak.
+    """
+    up = np.arange(e_start, e_switch + dE / 2, dE)
+    E = np.r_[up, up[-2::-1]] if back else np.r_[up, up[-1] + dE * np.arange(1, up.size)]
+    m = n * FARADAY * area * np.sqrt(D) * conc / (1 + np.exp(-n * FARADAY * (E - e0) / (RGAS * T)))
+    w = np.ones(E.size)
+    for j in range(1, E.size):
+        w[j] = w[j - 1] * (j - 1.5) / j
+    i = np.convolve(m, w)[: E.size] / np.sqrt(dE / v)
+    return E, i, up.size
+
+
+def fig_cv():
+    n, area, conc, D, e0, T = 1, 1.0, 1.0e-6, 1.0e-6, 0.200, 298.15   # worked example on the page
+    e_start, e_switch, v = -0.10, 0.50, 0.050
+    E, i, k = reversible_cv(v, e_start, e_switch, e0, n, area, conc, D, T)
+    _, i_fwd, _ = reversible_cv(v, e_start, e_switch, e0, n, area, conc, D, T, back=False)
+    ja = int(np.argmax(i[:k]))
+    jc = k + int(np.argmin(i[k:]))
+    i_pa, e_pa, e_pc = i[ja], E[ja], E[jc]
+    i_pc = i_fwd[jc] - i[jc]                      # measured from the extrapolated forward baseline
+    rs = 2.69e5 * n**1.5 * area * np.sqrt(D) * conc * np.sqrt(v)
+    print("  CV")
+    check("i_pa against Randles–Ševčík (A)", i_pa, rs, 0.01)
+    check("ΔE_p (mV)", 1e3 * (e_pa - e_pc), 59.0, 0.04)
+    check("i_pc/i_pa with the extrapolated baseline", i_pc / i_pa, 1.0, 0.03)
+    check("E½ = (E_pa + E_pc)/2 (V)", (e_pa + e_pc) / 2, e0, 0.01)
+
+    rates = np.array([0.005, 0.010, 0.020, 0.050, 0.100, 0.200])
+    ip = np.array([reversible_cv(r, e_start, e_switch, e0, n, area, conc, D, T)[1].max() for r in rates])
+    b = np.polyfit(np.log10(rates), np.log10(ip), 1)[0]
+    check("b-value of the simulated couple", b, 0.5, 0.01)
+
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.0, 3.7), gridspec_kw={"width_ratios": [1.45, 1], "wspace": 0.25})
+    uA = 1e6
+    ax.axhline(0, color=MIST, lw=0.8)
+    ax.plot(E, uA * i, color=TEAL, lw=1.7)
+    ax.plot(E[k:], uA * i_fwd[k:], "--", color=SLATE, lw=1.0)
+    note(ax, "baseline for i$_{pc}$: the forward\ncurrent, extrapolated in time", (-0.09, uA * i_fwd[-1] + 11), color=SLATE, size=7, ha="left")
+    for j0, d in ((int(0.36 * k), 1), (k + int(0.80 * k), -1)):       # scan direction
+        ax.annotate("", xy=(E[j0 + 12], uA * i[j0 + 12]), xytext=(E[j0], uA * i[j0]),
+                    arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=0, mutation_scale=13))
+    ymin, ymax = uA * i.min() - 30, uA * i_pa + 16
+    for e_p, y_p in ((e_pa, uA * i_pa), (e_pc, uA * i[jc])):
+        ax.plot([e_p, e_p], [ymin + 13, y_p], ":", color=SLATE, lw=0.8)
+    yb = ymin + 13
+    span(ax, (e_pc, yb), (e_pa, yb))
+    note(ax, "E$_{pc}$", (e_pc - 0.008, yb), ha="right")
+    note(ax, "E$_{pa}$", (e_pa + 0.008, yb), ha="left")
+    note(ax, "ΔE$_p$ = E$_{pa}$ − E$_{pc}$ ≈ 59/n mV\nE½ = (E$_{pa}$ + E$_{pc}$)/2", (e_pa + 0.062, yb + 2), ha="left", size=7.5)
+    xa = e_pa + 0.012
+    span(ax, (xa, 0), (xa, uA * i_pa))
+    ax.plot([e_pa, xa + 0.004], [uA * i_pa] * 2, ":", color=SLATE, lw=0.8)
+    note(ax, "i$_{pa}$", (xa + 0.008, uA * i_pa * 0.55))
+    xc = e_pc - 0.012
+    span(ax, (xc, uA * i_fwd[jc]), (xc, uA * i[jc]))
+    ax.plot([xc - 0.004, e_pc], [uA * i[jc]] * 2, ":", color=SLATE, lw=0.8)
+    note(ax, "i$_{pc}$", (xc - 0.008, uA * (i_fwd[jc] + i[jc]) / 2), ha="right")
+    note(ax, "reversible couple:\ni$_{pa}$ / i$_{pc}$ ≈ 1,\nE$_p$ does not move with v", (-0.09, uA * i_pa * 0.80), size=7.5, va="center")
+    ax.set_xlim(e_start - 0.01, e_switch + 0.01)
+    ax.set_ylim(ymin, ymax)
+    ax.set_xlabel("E (V vs reference)")
+    ax.set_ylabel("i (µA)")
+    ax.set_title("Reading one voltammogram (reversible couple, 50 mV/s)", pad=8)
+
+    mv = 1e3 * rates
+    ax2.loglog(mv, uA * ip, "o", color=TEAL, ms=5, zorder=3, label=f"diffusion-controlled: b = {b:.2f}")
+    ax2.loglog(mv, uA * ip, color=TEAL, lw=1.2)
+    ref = uA * ip[0] * (rates / rates[0])
+    ax2.loglog(mv, ref, "--", color=AMBER, lw=1.4, label="surface-controlled: b = 1")
+    ax2.set_xlabel("scan rate v (mV/s)")
+    ax2.set_ylabel("i$_p$ (µA)")
+    ax2.set_title("b-value: slope of log i$_p$ against log v", pad=8)
+    ax2.legend(fontsize=7, loc="upper left", frameon=False)
+    note(ax2, "i$_p$ = a·v$^b$\nfit b before using\nRandles–Ševčík", (30, uA * ip[0] * 1.15), size=7.5, va="center")
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
+    ax2.xaxis.set_major_locator(FixedLocator([5, 10, 20, 50, 100, 200]))
+    ax2.yaxis.set_major_locator(FixedLocator([20, 50, 100, 200, 500]))
+    for axis in (ax2.xaxis, ax2.yaxis):
+        axis.set_major_formatter(FuncFormatter(lambda val, _: f"{val:g}"))
+        axis.set_minor_formatter(NullFormatter())
+    save(fig, "cv-annotated.png")
+
+
+# ───────────────────────── 5. EIS: reading a Nyquist plot ─────────────────────────
+def randles(f, Rs, Rct, Cdl, sigma):
+    """Z = R_s + 1 / ( jωC_dl + 1/(R_ct + Z_W) ),  Z_W = σ·ω^(−1/2)·(1 − j)."""
+    w = 2 * np.pi * np.asarray(f, float)
+    zw = sigma * (1 - 1j) / np.sqrt(w)
+    return Rs + 1 / (1j * w * Cdl + 1 / (Rct + zw))
+
+
+def fig_eis():
+    Rs, Rct, tau, sigma = 8.0, 60.0, 0.050, 5.0   # Ω, Ω, s, Ω s^-1/2
+    Cdl = tau / Rct
+    f = np.logspace(5, -2, 8 * 7 + 1)             # 100 kHz to 10 mHz, 8 points per decade
+    Z = randles(f, Rs, Rct, Cdl, sigma)
+    ff = np.logspace(5, -2, 20001)
+    Zf = randles(ff, Rs, Rct, Cdl, sigma)
+    arc = ff > 0.4
+    ja = np.flatnonzero(arc)[np.argmax(-Zf.imag[arc])]
+    f_apex = ff[ja]
+    print("  EIS")
+    check("high-frequency intercept (Ω)", Zf.real[0], Rs, 0.01)
+    check("apex frequency (Hz)", f_apex, 1 / (2 * np.pi * tau), 0.08)
+    check("arc height against R_ct/2 (Ω)", -Zf.imag[ja], Rct / 2, 0.08)
+    lowf = ff < 0.05
+    slope = np.polyfit(Zf.real[lowf], -Zf.imag[lowf], 1)[0]
+    check("low-frequency slope (1 = exactly 45°)", slope, 1.0, 0.12)
+
+    fig = plt.figure(figsize=(9.0, 3.75))
+    gs = fig.add_gridspec(1, 2, width_ratios=[2.05, 1], wspace=0.06)
+    ax = fig.add_subplot(gs[0, 0])
+    axc = fig.add_subplot(gs[0, 1])
+    ax.plot(Zf.real, -Zf.imag, color=TEAL, lw=1.2)
+    ax.plot(Z.real, -Z.imag, "o", color=TEAL, ms=3.2)
+    for fd, lab, dx, dy, ha in ((1e2, "100 Hz", -1.8, 1.2, "right"), (1e1, "10 Hz", -2.2, 1.6, "right"),
+                                (1e0, "1 Hz", 2.2, 2.2, "left"), (1e-1, "0.1 Hz", 2.2, -2.2, "left"),
+                                (1e-2, "10 mHz", 2.4, -0.8, "left")):
+        zd = randles(fd, Rs, Rct, Cdl, sigma)
+        ax.plot([zd.real], [-zd.imag], "o", color=AMBER, mec=INK, mew=0.6, ms=5, zorder=4)
+        note(ax, lab, (zd.real + dx, -zd.imag + dy), size=7, color=GRAPHITE, ha=ha)
+    yd = -6.5
+    span(ax, (0, yd), (Rs, yd))
+    span(ax, (Rs, yd), (Rs + Rct, yd))
+    for x in (Rs, Rs + Rct):
+        ax.plot([x, x], [yd - 1.5, 0], ":", color=SLATE, lw=0.8)
+    note(ax, "R$_s$", (Rs / 2, yd - 4.0), ha="center")
+    note(ax, "R$_{ct}$ = diameter of the arc", (Rs + Rct / 2, yd - 4.0), ha="center")
+    za = Zf[ja]
+    ax.plot([za.real], [-za.imag], "o", color=AMBER, mec=INK, mew=0.7, ms=6.5, zorder=5)
+    note(ax, f"apex of the arc: f = {f_apex:.1f} Hz\nτ = 1/(2πf) = {1e3 / (2 * np.pi * f_apex):.0f} ms\nC$_{{dl}}$ = τ / R$_{{ct}}$",
+         (za.real, -za.imag - 4.0), ha="center", va="top")
+    note(ax, "diffusion (Warburg):\nline at about 45°", (77, 31.5), ha="center", va="center", color=INK)
+    ax.annotate("", xy=(62, 38.5), xytext=(12, 38.5),
+                arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=0.9, mutation_scale=9))
+    note(ax, "frequency decreases", (37, 41.3), color=SLATE, size=7, ha="center")
+    ax.set_aspect("equal")
+    ax.set_anchor("N")
+    ax.set_xlim(-3, 100)
+    ax.set_ylim(-13.5, 45)
+    ax.set_yticks([0, 10, 20, 30, 40])
+    ax.set_xlabel("Z′ (Ω)")
+    ax.set_ylabel("−Z″ (Ω)")
+    ax.set_title("Reading a Nyquist plot (equal axes)", pad=8)
+
+    # circuit
+    axc.set_xlim(0, 10); axc.set_ylim(0, 10); axc.axis("off")
+    axc.set_title("The circuit behind it (Randles)", pad=8)
+    lw = 1.2
+
+    def wire(xs, ys):
+        axc.plot(xs, ys, color=GRAPHITE, lw=lw, solid_capstyle="round")
+
+    def box(x, y, w, h, label):
+        axc.add_patch(Rectangle((x, y - h / 2), w, h, fc="white", ec=GRAPHITE, lw=lw, zorder=3))
+        axc.text(x + w / 2, y, label, ha="center", va="center", fontsize=8, color=INK, zorder=4)
+
+    ym, yt, yb = 7.0, 8.2, 5.8
+    wire([0.2, 0.9], [ym, ym]); box(0.9, ym, 1.9, 0.9, "R$_s$"); wire([2.8, 3.7], [ym, ym])
+    wire([3.7, 3.7], [yb, yt]); wire([9.3, 9.3], [yb, yt]); wire([9.3, 9.9], [ym, ym])
+    wire([3.7, 6.3], [yt, yt]); wire([6.7, 9.3], [yt, yt])                 # capacitor branch
+    wire([6.3, 6.3], [yt - 0.55, yt + 0.55]); wire([6.7, 6.7], [yt - 0.55, yt + 0.55])
+    axc.text(6.5, yt + 0.85, "C$_{dl}$", ha="center", va="bottom", fontsize=8, color=INK)
+    wire([3.7, 4.2], [yb, yb]); box(4.2, yb, 1.9, 0.9, "R$_{ct}$"); wire([6.1, 6.9], [yb, yb])
+    box(6.9, yb, 1.7, 0.9, "W"); wire([8.6, 9.3], [yb, yb])
+    rows = (("R$_s$", "electrolyte, contacts, wiring:\nhigh-frequency intercept"),
+            ("R$_{ct}$ ∥ C$_{dl}$", "charge transfer: the arc,\napex at f = 1/(2π·R$_{ct}$·C$_{dl}$)"),
+            ("W", "diffusion: the low-frequency line"))
+    y = 4.1
+    for sym, txt in rows:
+        axc.text(0.2, y, sym, ha="left", va="top", fontsize=8, color=TEAL, fontweight="bold")
+        axc.text(3.1, y, txt, ha="left", va="top", fontsize=7.3, color=INK, linespacing=1.25)
+        y -= 1.45
+    save(fig, "eis-nyquist-annotated.png")
+
+
+# ───────────────────────── 6. From the question to the technique ─────────────────────────
+def fig_map():
+    """Each row repeats what the four technique guides on the page say they answer; nothing is added."""
+    rows = (
+        ("How much charge does the cell store, how efficiently,\nand for how many cycles?",
+         "GCD",
+         "capacity, Coulombic efficiency, energy and average voltage,\ncycle life, rate capability; C and ESR for capacitors"),
+        ("At what potential does it react? Is the reaction reversible,\nand is it diffusion- or surface-controlled?",
+         "CV",
+         "redox potentials, reversibility, the b-value,\nan apparent D, capacitance"),
+        ("How fast does the working ion move in the solid, and what\nis the equilibrium potential at each state of charge?",
+         "GITT / PITT",
+         "apparent D against SOC, the OCV curve,\noverpotential and resistance against SOC"),
+        ("Which process limits the cell: ohmic, interfacial film,\ncharge transfer or diffusion?",
+         "EIS + DRT",
+         "R$_s$, R$_{ct}$ and the Warburg line; the DRT separates\noverlapping arcs by their time constants"),
+    )
+    fig, ax = plt.subplots(figsize=(9.0, 3.5))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 4.62); ax.axis("off")
+    xq, wq, xt, wt, xr = 0.5, 41.0, 46.5, 12.5, 64.5
+    for x, head, ha in ((xq + 1.2, "START FROM THE QUESTION", "left"), (xt + wt / 2, "TECHNIQUE", "center"),
+                        (xr, "WHAT YOU READ FROM IT", "left")):
+        ax.text(x, 4.42, head, fontsize=7, color=SLATE, ha=ha, va="center", fontweight="bold")
+    for r, (q, tech, reads) in enumerate(rows):
+        y = 3.62 - r * 1.06
+        ax.add_patch(FancyBboxPatch((xq, y - 0.40), wq, 0.80, boxstyle="round,pad=0,rounding_size=0.12",
+                                    fc="#F4F5F3", ec=MIST, lw=0.8, mutation_aspect=0.05))
+        ax.text(xq + 1.2, y, q, fontsize=8, color=INK, ha="left", va="center", linespacing=1.3)
+        ax.add_patch(FancyBboxPatch((xt, y - 0.27), wt, 0.54, boxstyle="round,pad=0,rounding_size=0.12",
+                                    fc=TEAL, ec=TEAL, lw=0.8, mutation_aspect=0.05))
+        ax.text(xt + wt / 2, y, tech, fontsize=8.5, color="white", ha="center", va="center", fontweight="bold")
+        for x0, x1 in ((xq + wq + 0.6, xt - 0.6), (xt + wt + 0.6, xr - 1.6)):
+            ax.annotate("", xy=(x1, y), xytext=(x0, y),
+                        arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=0.9, shrinkA=0, shrinkB=0, mutation_scale=9))
+        ax.text(xr, y, reads, fontsize=8, color=INK, ha="left", va="center", linespacing=1.3)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
+    save(fig, "technique-map.png")
+
+
+FIGURES = {"gitt": fig_gitt, "pitt": fig_pitt, "gcd": fig_gcd, "cv": fig_cv, "eis": fig_eis, "map": fig_map}
+
+
+def main():
+    names = sys.argv[1:] or list(FIGURES)
+    for name in names:
+        if name not in FIGURES:
+            raise SystemExit(f"unknown figure '{name}'; choose from: {', '.join(FIGURES)}")
+        FIGURES[name]()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,9 +1,10 @@
 """
 gitt_pitt.py — compute the diffusion coefficient from GITT (and PITT) data.
 ============================================================================
-Reads a galvanostatic-intermittent-titration run (time, current, voltage),
-finds each pulse+rest step, and returns the chemical (apparent) diffusion
-coefficient D vs state of charge using the Weppner–Huggins equation:
+Takes a galvanostatic-intermittent-titration run as arrays (time, current,
+voltage; "Quick start" below shows how to load a CSV), finds each pulse+rest
+step, and returns the chemical (apparent) diffusion coefficient D vs state of
+charge using the Weppner–Huggins equation:
 
         4      ( m_B · V_M )²   ( ΔE_s )²
   D  =  ───  · (───────────)  · (──────)        valid for   τ ≪ L²/D
@@ -33,7 +34,8 @@ from dataclasses import dataclass
 import numpy as np
 
 PI = np.pi
-_trapz = getattr(np, "trapezoid", np.trapz)   # numpy 2.x renamed trapz -> trapezoid
+# NumPy renamed trapz -> trapezoid; recent releases have only the new name.
+_trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 
 @dataclass
@@ -73,7 +75,11 @@ def analyse_gitt(t, I, V, P):
     """Return (soc_fraction, D_array, steps). One D per current pulse.
 
     Per step: E1 = end of the previous rest, E2 = first pulse point (with IR),
-    E3 = last pulse point, E4 = end of the following rest.
+    E3 = last pulse point, E4 = end of the following rest. τ runs from the first
+    pulse point to the first point of the rest. A pulse with no rest before it is
+    skipped, because its E1 is not known. Each step also carries r2_sqrt,
+    the R² of a straight-line fit of E against √t during the pulse: the equation
+    assumes that line, so treat a step with R² well below 0.99 with suspicion.
     """
     t, I, V = map(lambda x: np.asarray(x, float), (t, I, V))
     segs = _segments(I)
@@ -82,21 +88,27 @@ def analyse_gitt(t, I, V, P):
     for k, (kind, a, b) in enumerate(segs):
         if kind != "pulse":
             continue
-        tau = t[b - 1] - t[a]
+        step_cap = _trapz(np.abs(I[a:b]), t[a:b]) / 3600.0
+        cap += step_cap
+        if a == 0:                                   # no rest before the pulse: E1 is unknown
+            continue
+        tau = (t[b] if b < len(t) else t[b - 1]) - t[a]
         E2, E3 = V[a], V[b - 1]
-        E1 = V[a - 1] if a > 0 else V[a]             # end of previous rest
+        E1 = V[a - 1]                                # end of previous rest
         # E4 = end of the following rest (next segment if it is a rest)
         if k + 1 < len(segs) and segs[k + 1][0] == "rest":
             E4 = V[segs[k + 1][2] - 1]
         else:
             E4 = E3
         dEs, dEt = E4 - E1, E3 - E2
-        step_cap = _trapz(np.abs(I[a:b]), t[a:b]) / 3600.0
-        cap += step_cap
         if abs(dEt) > 1e-6 and tau > 0:
+            r2 = np.nan
+            if b - a >= 5:                               # is E linear in √t during the pulse?
+                rt = np.sqrt(t[a + 1:b] - t[a])
+                r2 = float(np.corrcoef(rt, V[a + 1:b])[0, 1] ** 2)
             Ds.append(D_weppner_huggins(tau, dEs, dEt, P))
             steps.append(dict(tau=tau, E1=E1, E2=E2, E3=E3, E4=E4,
-                              dEs=dEs, dEt=dEt, soc=cap / total_cap))
+                              dEs=dEs, dEt=dEt, soc=cap / total_cap, r2_sqrt=r2))
     soc = np.array([s["soc"] for s in steps])
     return soc, np.array(Ds), steps
 
@@ -118,15 +130,21 @@ def D_pitt_longtime(t, I, L):
     return D, slope, t[m], slope * t[m] + c
 
 
-def analyse_pitt(t, I, V, L):
+def analyse_pitt(t, I, V, L, dE_min=1e-3):
     """Full PITT pipeline: one D and one ΔQ per potential step.
 
     Splits the run into potential steps (V held constant, current decays), fits the
     long-time tail of each for D, and integrates the current for the incremental
     capacity ΔQ (→ dQ/dE and the OCV curve). Returns (E_step, D, dQ, steps).
+
+    A new step starts wherever the potential (5-point running median, so that a
+    single noisy sample is not mistaken for a step) jumps by more than dE_min (V).
+    The default, 1 mV, sits above the noise of a held potential and below a
+    normal PITT step (5–20 mV); lower it for smaller steps.
     """
     t, I, V = map(lambda x: np.asarray(x, float), (t, I, V))
-    edges = np.flatnonzero(np.abs(np.diff(V)) > 1e-6) + 1
+    Vs = np.median(np.lib.stride_tricks.sliding_window_view(np.pad(V, 2, mode="edge"), 5), axis=1)
+    edges = np.flatnonzero(np.abs(np.diff(Vs)) > dE_min) + 1
     bounds = np.concatenate(([0], edges, [len(V)]))
     E, D, dQ, steps = [], [], [], []
     for a, b in zip(bounds[:-1], bounds[1:]):
@@ -135,8 +153,9 @@ def analyse_pitt(t, I, V, L):
         ts, Is = t[a:b] - t[a], I[a:b]
         Dk, slope, tf, lnf = D_pitt_longtime(ts, Is, L)
         q = _trapz(np.abs(Is), ts) / 3600.0          # A·h
-        E.append(V[a]); D.append(Dk); dQ.append(q)
-        steps.append(dict(E=V[a], D=Dk, dQ=q, t=ts, I=Is, t_fit=tf, lnI_fit=lnf))
+        Ek = float(np.median(V[a:b]))                # held potential of this step
+        E.append(Ek); D.append(Dk); dQ.append(q)
+        steps.append(dict(E=Ek, D=Dk, dQ=q, t=ts, I=Is, t_fit=tf, lnI_fit=lnf))
     return np.array(E), np.array(D), np.array(dQ), steps
 
 
@@ -182,41 +201,59 @@ def plot_pitt(steps, E, D, save="pitt_example.png"):
 
 
 # ─────────────────────────── synthetic demo ───────────────────────────
-def _synthetic_gitt(P, D_true=1e-10, n_steps=12, tau=600.0, rest=3600.0,
-                    I0=1e-4, dt=5.0):
-    """Fabricate a plausible GITT run so the script is runnable out of the box."""
+def _film_rise(theta, nterms=200):
+    """Surface-concentration rise of a planar film (blocking back) under a constant flux.
+
+    u(θ) = θ + 1/3 − (2/π²) Σ exp(−n²π²θ)/n²,  θ = D·t/L².  While θ ≪ 1, u ≈ 2·√(θ/π):
+    the √t law behind the Weppner–Huggins equation.
+    """
+    theta = np.asarray(theta, float)
+    n = np.arange(1, nterms + 1)[:, None]
+    th = np.clip(theta, 0, None)
+    u = th + 1 / 3 - (2 / PI**2) * np.sum(np.exp(-(n * PI) ** 2 * th) / n**2, axis=0)
+    return np.where(theta > 0, u, 0.0)
+
+
+def _demo_D(soc):
+    """D put into the demo: 6.5e-12 cm²/s with a dip around 50 % SOC."""
+    return 6.5e-12 * (1 - 0.6 * np.exp(-0.5 * ((soc - 0.5) / 0.12) ** 2))
+
+
+def _synthetic_gitt(P, D_of_soc=_demo_D, n_steps=16, tau=600.0, rest=4 * 3600.0,
+                    I0=1e-4, dt=5.0, dE_step=8e-3):
+    """Fabricate a GITT run from a planar-diffusion model, so the script runs out of the box.
+
+    Each step is the constant-flux response of a film of thickness L = m_B·V_M/(M_B·S):
+    an I·R jump, a rise along √t during the pulse, then relaxation to the new equilibrium
+    potential, which is dE_step higher. D follows D_of_soc, so the D that analyse_gitt
+    returns can be compared with the D that was put in. Returns (t, I, V, soc, D_in).
+    """
     L = (P.m_B * P.V_M) / (P.M_B * P.S)              # characteristic length (cm)
-    R_ir = 15.0                                      # ohmic-ish IR (V/A)
-    ocv0, ocv1 = 3.4, 4.1
-    t_all, I_all, V_all, ocv = [], [], [], ocv0
-    clock = 0.0
+    R_ir = 15.0                                      # ohmic drop (V/A)
     rng = np.random.default_rng(0)
+    tp = np.arange(int(tau / dt)) * dt               # pulse samples, 0 … τ − dt
+    tr = tau + np.arange(int(rest / dt)) * dt        # rest samples, τ … τ + rest − dt
+    ocv = 3.40
+    t0 = np.arange(int(600.0 / dt)) * dt             # the run starts with a 10 min rest
+    t_all, I_all, V_all, soc, D_in = [t0], [np.zeros(t0.size)], [np.full(t0.size, ocv)], [], []
+    clock = 600.0
     for k in range(n_steps):
-        # OCV rises a little each step (charging)
-        d_ocv = (ocv1 - ocv0) / n_steps
-        # pulse
-        n = int(tau / dt)
-        tp = np.arange(n) * dt
-        # WH transient: E ~ ocv + IR + slope*sqrt(t)
-        slope = d_ocv / np.sqrt(tau)                 # gives ΔE_τ≈d_ocv over the pulse
-        Vp = ocv + I0 * R_ir + slope * np.sqrt(tp)
-        for i in range(n):
-            t_all.append(clock + tp[i]); I_all.append(I0); V_all.append(Vp[i])
-        clock += tau
-        ocv += d_ocv
-        # rest: exponential relaxation to new OCV
-        m = int(rest / dt)
-        tr = np.arange(m) * dt
-        Vr = ocv + (Vp[-1] - I0 * R_ir - ocv) * np.exp(-tr / (0.15 * rest))
-        for i in range(m):
-            t_all.append(clock + tr[i]); I_all.append(0.0); V_all.append(Vr[i])
-        clock += rest
-    t = np.array(t_all); I = np.array(I_all)
-    V = np.array(V_all) + rng.normal(0, 3e-4, len(t_all))   # a little noise
-    return t, I, V
+        D = float(D_of_soc((k + 0.5) / n_steps))
+        gain = dE_step / (D * tau / L**2)            # V per unit of u, so the step ends dE_step higher
+        Vp = ocv + I0 * R_ir + gain * _film_rise(D * tp / L**2)
+        Vr = ocv + gain * (_film_rise(D * tr / L**2) - _film_rise(D * (tr - tau) / L**2))
+        t_all += [clock + tp, clock + tr]
+        I_all += [np.full(tp.size, I0), np.zeros(tr.size)]
+        V_all += [Vp, Vr]
+        clock += tau + rest
+        ocv += dE_step
+        soc.append((k + 1) / n_steps); D_in.append(D)
+    t, I, V = (np.concatenate(x) for x in (t_all, I_all, V_all))
+    V = V + rng.normal(0, 5e-5, V.size)              # 50 µV of noise
+    return t, I, V, np.array(soc), np.array(D_in)
 
 
-def plot_gitt(t, I, V, soc, D, save="gitt_example.png"):
+def plot_gitt(t, I, V, soc, D, save="gitt_example.png", soc_in=None, D_in=None):
     import matplotlib.pyplot as plt
     try:
         import labpalette as lp; lp.apply(); teal, amber = lp.C["teal"], lp.C["amber"]
@@ -226,7 +263,11 @@ def plot_gitt(t, I, V, soc, D, save="gitt_example.png"):
     ax[0].plot(t / 3600.0, V, color=teal, lw=1.2)
     ax[0].set_xlabel("time (h)"); ax[0].set_ylabel("voltage (V)")
     ax[0].set_title("GITT — pulses & rests")
-    ax[1].semilogy(soc * 100, D, "o-", color=amber, ms=5, lw=1.2)
+    if D_in is not None:                             # demo only: the D that went into the model
+        ax[1].semilogy(np.asarray(soc_in) * 100, D_in, "--", color="#66727C", lw=1.0, label="D put into the model")
+    ax[1].semilogy(soc * 100, D, "o-", color=amber, ms=5, lw=1.2, label="D from the analysis")
+    if D_in is not None:
+        ax[1].legend(fontsize=7, frameon=False)
     ax[1].set_xlabel("state of charge (%)"); ax[1].set_ylabel("D (cm² s⁻¹)")
     ax[1].set_title("Apparent diffusion coefficient")
     fig.tight_layout(); fig.savefig(save, dpi=150)
@@ -236,16 +277,18 @@ def plot_gitt(t, I, V, soc, D, save="gitt_example.png"):
 def main():
     # NOTE: demo values — replace PARAMS with your real electrode numbers.
     P = PARAMS(m_B=1.5e-3, M_B=96.0, V_M=20.0, S=1.13)
-    t, I, V = _synthetic_gitt(P)
+    t, I, V, soc_in, D_in = _synthetic_gitt(P)
     soc, D, steps = analyse_gitt(t, I, V, P)
-    s0 = steps[len(steps) // 2]
-    print("Worked step (mid-SOC):")
+    s0 = steps[0]
+    print("Worked step (first step):")
     print(f"  tau={s0['tau']:.0f}s  E1={s0['E1']:.4f}  E2={s0['E2']:.4f}  "
           f"E3={s0['E3']:.4f}  E4={s0['E4']:.4f} V")
     print(f"  ΔE_s={s0['dEs']*1e3:.2f} mV   ΔE_τ={s0['dEt']*1e3:.2f} mV")
-    print(f"  ->  D = {D[len(D)//2]:.2e} cm^2/s")
-    print(f"\nD across {len(D)} steps: {D.min():.1e} … {D.max():.1e} cm^2/s")
-    print("wrote", plot_gitt(t, I, V, soc, D))
+    print(f"  ->  D = {D[0]:.2e} cm^2/s   (put into the demo: {D_in[0]:.2e})")
+    print(f"  E against √t during the pulse: R² = {s0['r2_sqrt']:.4f}")
+    print(f"\nD across {len(D)} steps: {D.min():.1e} … {D.max():.1e} cm^2/s"
+          f"   (largest deviation from the D put in: {100 * np.max(np.abs(D / D_in - 1)):.1f} %)")
+    print("wrote", plot_gitt(t, I, V, soc, D, soc_in=soc_in, D_in=D_in))
 
     # PITT pipeline demo (a staircase of potential steps with a dip near 3.75 V)
     L = 5e-5

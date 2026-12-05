@@ -63,7 +63,7 @@
         - label: "gitt_pitt.py: analysis script"
           file: gitt_pitt.py
           kind: PY
-          desc: "Loads a GITT run, finds each pulse, computes D vs SOC (Weppner–Huggins) and plots it; PITT long-time D too. Runs a demo out of the box: python gitt_pitt.py"
+          desc: "Takes a GITT run as arrays (time, current, voltage), finds each pulse, computes D vs SOC (Weppner–Huggins) with a √t-linearity check per step, and plots it; PITT long-time D too. The quick start shows how to load a CSV. Runs a synthetic demo out of the box: python gitt_pitt.py"
     - title: "Galvanostatic charge–discharge (GCD): run, calculate &amp; report"
       howto: gcd
       description: >
@@ -79,7 +79,7 @@
         - label: "gcd.py: analysis script"
           file: gcd.py
           kind: PY
-          desc: "Specific capacity, CE, energy, retention, and supercapacitor C/ESR, with a voltage-profile + capacity/CE-vs-cycle plot. Demo: python gcd.py"
+          desc: "Functions for specific capacity, CE, energy, retention, and supercapacitor C/ESR, working on arrays you load yourself (no cycler file reader). The synthetic demo draws a voltage profile + capacity/CE-vs-cycle plot: python gcd.py"
     - title: "Cyclic voltammetry (CV): run, calculate &amp; report"
       howto: cv
       description: >
@@ -96,7 +96,7 @@
         - label: "cv.py: analysis script"
           file: cv.py
           kind: PY
-          desc: "D (Randles–Ševčík), b-value, Dunn capacitive/diffusive split, capacitance, and a CV overlay + i_p-vs-√v plot. Demo: python cv.py"
+          desc: "D (Randles–Ševčík), b-value, Dunn capacitive/diffusive split, capacitance, and a CV overlay + i_p-vs-√v plot. The demo simulates a reversible couple: python cv.py"
     - title: "EIS &amp; DRT: measure, analyse, plot &amp; report"
       howto: eisdrt
       description: >
@@ -120,7 +120,7 @@
         - label: "drt_pyDRTtools.py: real DRT"
           file: drt_pyDRTtools.py
           kind: PY
-          desc: "A real DRT pipeline with pyDRTtools: load EIS → compute the DRT with λ chosen by the L-curve → find the peaks (τ, f, R) → plot. Demo: python drt_pyDRTtools.py (pip install pyDRTtools cvxopt scikit-learn)"
+          desc: "A DRT pipeline with pyDRTtools: load EIS → compute the DRT on a grid of λ → take λ at the L-curve corner (or set it with --lambda) → find the peaks (τ, f, R) → plot the L-curve and the DRT at λ, λ/10 and 10·λ. Demo: python drt_pyDRTtools.py (pip install pyDRTtools cvxopt scikit-learn)"
 
 - category: Computational modelling
   blurb: Molecular simulation and centrally managed cloud computing for defined mechanistic questions across the CTI chain.
@@ -133,13 +133,13 @@
         measurements. The script runs the whole path: it removes the instrument banner,
         segments, filters by circularity so that only the particles you mean are counted,
         and writes a CSV of per-particle measurements together with a figure in the lab
-        palette. Always record the pixel size. Without it the numbers are pixels rather
-        than nanometres, and nothing can be compared between images.
+        palette. Always record the pixel size: the script needs it to convert pixels to
+        nanometres, and without it nothing can be compared between images.
       files:
         - label: "Python script: cellpose_sem_count.py"
           file: cellpose_sem_count.py
           kind: PY
-          desc: "Segment, filter by shape, measure. Outputs a per-particle CSV plus an outline overlay and size distribution in the lab palette. Install with: pip install cellpose scikit-image pandas matplotlib. Pass --pixel-size in nm per pixel; without it the numbers are in pixels."
+          desc: "Segment, filter by shape, measure. Outputs a per-particle CSV plus an outline overlay and size distribution in the lab palette. Install with: pip install cellpose scikit-image pandas matplotlib. The --pixel-size option (nm per pixel) is required, so every length is reported in nanometres. Keep labpalette.py in the same folder for the lab palette."
     - title: Molecular simulation &amp; cloud computing
       howto: computational
 

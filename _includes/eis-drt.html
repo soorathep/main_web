@@ -19,24 +19,38 @@
     <p><b>Read:</b> R_s = high-f intercept; R_ct = semicircle diameter; apex frequency →
     <code>τ = 1/(2πf)</code>, <code>C_dl = 1/(2π f R_ct)</code>. Equivalent-circuit fits must report the
     circuit, values ± uncertainty, and χ² — and beware that <b>many circuits fit the same data</b>.</p>
+    <figure class="gp-fig">
+      <a href="{{ site.baseurl }}/img/resources/eis-nyquist-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/eis-nyquist-annotated.png" alt="Nyquist plot computed for a Randles circuit. The high-frequency intercept gives R_s, the diameter of the arc gives R_ct, the apex of the arc gives the time constant, and the low-frequency points form a line at about 45 degrees. The circuit is drawn beside the plot." loading="lazy"></a>
+      <figcaption><b>Reading a Nyquist plot.</b> Computed for a Randles circuit (R<sub>s</sub> = 8 Ω,
+      R<sub>ct</sub> = 60 Ω, C<sub>dl</sub> = 0.83 mF, Warburg coefficient 5 Ω s<sup>−1/2</sup>) from 100 kHz to
+      10 mHz, 8 points per decade; amber points mark the decades from 100 Hz to 10 mHz. The diffusion branch
+      shifts the apex slightly (3.0 Hz, against 1/(2π·R<sub>ct</sub>·C<sub>dl</sub>) = 3.2 Hz), which is one reason
+      to fit a circuit instead of reading values off the plot. A film or SEI adds a second arc at higher
+      frequency; when arcs overlap, use the DRT below.</figcaption>
+    </figure>
   </div>
 
   <div class="gp-block">
     <div class="bc-h">DRT — deconvolve the overlapping arcs</div>
-    <pre>Z(ω) = R∞ + R_pol · ∫ γ(τ)/(1 + jωτ) dτ        peak position = τ (f = 1/2πτ);  peak area = its resistance</pre>
+    <pre>Z(ω) = R∞ + ∫ γ(ln τ)/(1 + jωτ) d ln τ      γ in Ω;  peak position = τ (f = 1/2πτ);  peak area = its resistance</pre>
     <p>The inversion is <b>ill-posed</b> → <b>Tikhonov regularisation</b> with a parameter <b>λ</b>:
     <b>too small</b> = noisy, spurious peaks; <b>too large</b> = oversmoothed, merged peaks. Choose λ by
     the <b>L-curve / GCV / discrepancy principle</b> and <b>report it</b>. Use tools
     <b>DRTtools</b> (MATLAB) or <b>pyDRTtools</b> (Python) on KK-valid, low-noise data.</p>
     <p class="gp-def">Assign peaks with evidence — watch how they move with temperature, SOC, or in a
     symmetric cell. A peak is a time constant, not automatically one physical step.</p>
-    <p>The script <code>drt_pyDRTtools.py</code> (downloads) is a real pipeline: load EIS → compute the
-    DRT with <b>pyDRTtools</b>, λ chosen by the <b>L-curve</b> → find the peaks (τ, f, R). The figure
-    below is a genuine DRT it produced — two RC arcs recovered as two peaks.</p>
+    <p>The script <code>drt_pyDRTtools.py</code> (downloads) is a working pipeline: load EIS → compute
+    the DRT with <b>pyDRTtools</b> on a grid of λ → take λ at the <b>L-curve corner</b> → find the
+    peaks (τ, f, R). The figure below is its output for a synthetic spectrum of two depressed (ZARC)
+    arcs, 25 Ω at 2 ms and 60 Ω at 50 ms, with noise added: two peaks, recovered as ≈ 28 Ω and ≈ 57 Ω.</p>
     <figure class="gp-fig">
-      <img src="{{ site.baseurl }}/img/resources/drt-real-example.png" alt="Real DRT computed by pyDRTtools with L-curve lambda" loading="lazy">
-      <figcaption>A real DRT from <code>drt_pyDRTtools.py</code> (pyDRTtools, L-curve λ). Peaks give the
-      process time constant τ (and f = 1/2πτ) and its resistance R (peak area).</figcaption>
+      <a href="{{ site.baseurl }}/img/resources/drt-real-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/drt-real-example.png" alt="Left: L-curve of roughness against residual norm with the corner marked. Right: DRT computed by pyDRTtools at the corner lambda, with the curves for a ten times smaller and a ten times larger lambda; two labelled peaks." loading="lazy"></a>
+      <figcaption>Output of <code>drt_pyDRTtools.py</code> (pyDRTtools 0.2). <b>Left:</b> the L-curve, one
+      point per λ; the corner (amber) gives λ = 1 × 10⁻⁴. <b>Right:</b> γ(τ) at that λ, with λ/10 (dotted)
+      and 10·λ (dashed): both peaks persist, so they are not regularisation artefacts. The peak position
+      gives τ (and f = 1/2πτ). γ is plotted per unit ln τ, so the area under a peak is its resistance R.
+      The two distributions overlap, so the split of the 85 Ω total between them is approximate.
+      Ripples below 2 % of the total are not labelled.</figcaption>
     </figure>
   </div>
 
@@ -57,7 +71,7 @@
     R<sub>ct,total</sub> ≈ 85 Ω. Each gives a capacitance <code>C = τ/R</code>: ≈ 80 µF and ≈ 830 µF.
     The low-frequency 45° tail is diffusion (Warburg).</p>
     <figure class="gp-fig">
-      <img src="{{ site.baseurl }}/img/resources/eis-drt-example.png" alt="Nyquist, Bode and DRT of an example spectrum" loading="lazy">
+      <a href="{{ site.baseurl }}/img/resources/eis-drt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/eis-drt-example.png" alt="Nyquist, Bode and DRT of an example spectrum" loading="lazy"></a>
       <figcaption>Nyquist (equal axes), Bode, and the DRT — one peak per process — from <code>eis.py</code>.
       For real DRT on measured data use pyDRTtools and report λ.</figcaption>
     </figure>
@@ -76,7 +90,7 @@
       <li><b>Judge by the residuals</b> (small &amp; unstructured vs frequency), not χ² alone; tie every element to a physical process</li>
     </ul>
     <figure class="gp-fig">
-      <img src="{{ site.baseurl }}/img/resources/eis-fit-example.png" alt="ECM fit overlaid on Nyquist, and residuals" loading="lazy">
+      <a href="{{ site.baseurl }}/img/resources/eis-fit-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/eis-fit-example.png" alt="ECM fit overlaid on Nyquist, and residuals" loading="lazy"></a>
       <figcaption>Data vs an Rs–(R∥CPE)–(R∥CPE)–Warburg fit (left) and the residuals (right), from
       <code>eis_fit.py</code>. Small, unstructured residuals = a trustworthy fit; a good fit to the
       <em>wrong</em> circuit is still wrong.</figcaption>

@@ -26,6 +26,15 @@
     <p class="gp-def">τ pulse time · m_B, M_B mass &amp; molar mass of active material · V_M molar volume ·
     S electrode–electrolyte area. Also: OCV = rested voltage; overpotential η = E<sub>meas</sub> − E<sub>eq</sub>;
     internal resistance R = η / I.</p>
+    <figure class="gp-fig">
+      <a href="{{ site.baseurl }}/img/resources/gitt-step-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gitt-step-annotated.png" alt="One GITT step. The voltage jumps by I·R from E1 to E2 when the pulse starts, rises to E3 during the pulse, drops by I·R when the current stops, and relaxes to E4 during the rest. A second panel shows the voltage during the pulse as a straight line against the square root of time." loading="lazy"></a>
+      <figcaption><b>Where the four voltages are.</b> Left: one pulse and its rest, with the current below.
+      E<sub>1</sub> is the rested voltage before the pulse, E<sub>2</sub> the voltage just after the I·R jump,
+      E<sub>3</sub> the last point of the pulse, and E<sub>4</sub> the rested voltage after it.
+      Right: during the pulse E falls on a straight line against √t, which is the check that τ ≪ L²/D.
+      Computed from a planar-diffusion model with the numbers of the worked example below
+      (τ = 600 s, ΔE<sub>s</sub> = 8 mV, ΔE<sub>τ</sub> = 40 mV). A schematic, not measured data.</figcaption>
+    </figure>
   </div>
 
   <div class="gp-block">
@@ -40,10 +49,18 @@ Homogeneous sphere (radius R; fixed surface):       s = −π²D/R²     → D =
     a fixed surface concentration after the step, and negligible charge-transfer and ohmic limitations.
     At short times, a diffusion-controlled current may follow |I| ∝ t^(−1/2) (Cottrell);
     obtaining D from that slope also requires a geometry-appropriate relation.</p>
+    <figure class="gp-fig">
+      <a href="{{ site.baseurl }}/img/resources/pitt-step-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/pitt-step-annotated.png" alt="PITT. Left: a staircase of small potential steps and the current decaying after each step, with the area under one decay shaded. Right: the logarithm of the current against time for one step, with the straight long-time tail fitted and the short-time and background regions marked." loading="lazy"></a>
+      <figcaption><b>What is measured and what is fitted.</b> Left: the potential staircase and the current after
+      each step; the shaded area is the charge ΔQ of one step. Right: ln|I| against time for one step. Fit only
+      the straight tail (amber). Before it the current follows the Cottrell t<sup>−1/2</sup> law; after it,
+      background current and noise take over. Computed for a planar film (D = 1 × 10⁻¹⁰ cm² s⁻¹, L = 2 µm,
+      10 mV steps); the fit returns D within 1 %. A schematic, not measured data.</figcaption>
+    </figure>
     <p>The transient shape or a dip in apparent D can suggest a change worth investigating, but neither identifies a phase transition without independent evidence.</p>
     <p><code>gitt_pitt.py</code>: The current script uses only the one-sided planar-film prefactor for PITT. Do not use a particle radius as its input length. Its synthetic demo has a prescribed dip in D.</p>
     <figure class="gp-fig">
-      <img src="{{ site.baseurl }}/img/resources/pitt-example.png" alt="PITT ln I fit and D vs potential" loading="lazy">
+      <a href="{{ site.baseurl }}/img/resources/pitt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/pitt-example.png" alt="PITT ln I fit and D vs potential" loading="lazy"></a>
       <figcaption>Synthetic planar-film PITT example: the long-time ln|I| fit of one step (left) and apparent D across potential
       (right), from <code>gitt_pitt.py</code>.</figcaption>
     </figure>
@@ -58,10 +75,14 @@ Homogeneous sphere (radius R; fixed surface):       s = −π²D/R²     → D =
 
 D = (4 / π·600) · (2.77e-4)² · (8/40)²  ≈  6.5 × 10⁻¹²  cm² s⁻¹</pre>
     <p class="gp-def">Do this for every step to get D vs SOC. The script <code>gitt_pitt.py</code> (in the
-    downloads) does it automatically from a data file — its demo produced the figure below.</p>
+    downloads) finds the steps and does this for each one, once the run is loaded as arrays (time,
+    current, voltage; its quick start shows how to read a CSV). Its demo, on synthetic data, produced
+    the figure below.</p>
     <figure class="gp-fig">
-      <img src="{{ site.baseurl }}/img/resources/gitt-example.png" alt="GITT voltage curve and D vs SOC" loading="lazy">
-      <figcaption>GITT pulses &amp; rests (left) and the apparent D across SOC (right), from <code>gitt_pitt.py</code>.</figcaption>
+      <a href="{{ site.baseurl }}/img/resources/gitt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gitt-example.png" alt="Synthetic GITT run of sixteen pulses and rests, and the apparent D against state of charge compared with the D put into the model" loading="lazy"></a>
+      <figcaption>GITT pulses &amp; rests (left) and the apparent D across SOC (right), from <code>gitt_pitt.py</code>.
+      The demo run is computed from a planar-diffusion model with a prescribed dip in D (dashed line); the
+      analysis recovers it within 5 %. Its first step has the numbers of the worked example above.</figcaption>
     </figure>
   </div>
 
@@ -80,6 +101,7 @@ D = (4 / π·600) · (2.77e-4)² · (8/40)²  ≈  6.5 × 10⁻¹²  cm² s⁻¹
   (2) Weppner &amp; Huggins, <em>J. Electrochem. Soc.</em> 124, 1569 (1977) — the original GITT;
   (3) C. Montella, <em>Electrochim. Acta</em> 51, 3102–3111 (2006) — <a href="https://doi.org/10.1016/j.electacta.2005.08.046">apparent D in PITT</a>;
   (4) Bard &amp; Faulkner, <em>Electrochemical Methods</em> — Cottrell &amp; diffusion basics;
-  (5) the "spurious diffusion coefficient" papers (Electrochim. Acta 2002, 2004) — why the absolute
-  numbers can mislead. Full list in the download.</p>
+  (5) E. Deiss, <em>Electrochim. Acta</em> 50, 2927 (2005) (GITT) and <em>Electrochim. Acta</em> (2002),
+  p. 4027 (PITT) — the "spurious diffusion coefficient" papers: why the absolute numbers can mislead.
+  Full list in the download.</p>
 </div>

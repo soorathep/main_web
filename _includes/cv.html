@@ -25,6 +25,16 @@ Reversibility:  ΔE_p = |E_pa − E_pc| ≈ 59/n mV ;  i_pa/i_pc ≈ 1 ;  E_p in
 b-value:        i_p = a·v^b  → log i_p vs log v ;  b≈0.5 diffusion, b≈1 surface/capacitive
 Dunn split:     i(V) = k1·v + k2·√v   (capacitive + diffusion)
 Capacitance:    C = (∮ i dV) / (2·v·ΔV) ;   C_specific = C / m</pre>
+    <figure class="gp-fig">
+      <a href="{{ site.baseurl }}/img/resources/cv-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/cv-annotated.png" alt="Left: a simulated reversible cyclic voltammogram with the anodic and cathodic peak potentials, the peak separation and the two peak currents marked; the cathodic peak current is measured from the extrapolated forward current. Right: peak current against scan rate on logarithmic axes, with slope 0.5 for the diffusion-controlled couple and a reference line of slope 1." loading="lazy"></a>
+      <figcaption><b>What to read from the curve.</b> Left: a reversible couple at 50 mV s⁻¹, simulated for planar
+      diffusion with the values of the worked example below (n = 1, A = 1 cm², C = 1 mM, D = 1 × 10⁻⁶ cm² s⁻¹).
+      i<sub>pa</sub> is read from the baseline before the peak (zero here; in real data, the extrapolated
+      background current). i<sub>pc</sub> is read from the extrapolated forward current (dashed), not from zero;
+      read this way i<sub>pa</sub>/i<sub>pc</sub> = 1. The simulation gives ΔE<sub>p</sub> = 58 mV and
+      i<sub>pa</sub> = 60 µA, the Randles–Ševčík value. Right: the same couple from 5 to 200 mV s⁻¹ gives
+      b = 0.50; the dashed line shows the slope b = 1 of a surface-controlled current for comparison.</figcaption>
+    </figure>
   </div>
 
   <div class="gp-block">
@@ -35,8 +45,10 @@ Capacitance:    C = (∮ i dV) / (2·v·ΔV) ;   C_specific = C / m</pre>
     <p class="gp-def">The script <code>cv.py</code> (downloads) does this from your (v, i_p) data, plus the
     b-value, Dunn split, and capacitance — its demo produced the figure below.</p>
     <figure class="gp-fig">
-      <img src="{{ site.baseurl }}/img/resources/cv-example.png" alt="CV at several scan rates and the Randles–Sevcik plot" loading="lazy">
-      <figcaption>CV at several scan rates (left) and i_p vs √v giving D (right), from <code>cv.py</code>.</figcaption>
+      <a href="{{ site.baseurl }}/img/resources/cv-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/cv-example.png" alt="CV at several scan rates and the Randles–Sevcik plot" loading="lazy"></a>
+      <figcaption>CV at several scan rates (left) and i_p vs √v giving D (right), from <code>cv.py</code>.
+      The demo couple is simulated for planar diffusion (ΔE<sub>p</sub> = 58 mV); the peak currents are read
+      from the curves, and the fit returns the D that was put in.</figcaption>
     </figure>
   </div>
 

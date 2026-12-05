@@ -100,11 +100,11 @@ Use the **discharge** branch and a **two-electrode** cell for device-relevant ca
 
 ## References to read (start with 1–2)
 
-1. **M. D. Stoller &amp; R. S. Ruoff, "Best practical methods for making the most reliable measurements
-   on supercapacitors," *Energy Environ. Sci.* 3, 1294 (2010).** The standard for capacitor GCD.
+1. **M. D. Stoller & R. S. Ruoff, "Best practice methods for determining an electrode material's
+   performance for ultracapacitors," *Energy Environ. Sci.* 3, 1294 (2010).** The standard for capacitor GCD.
 2. The lab's **Battery reporting checklist** (same Resources section) — what to disclose with any GCD
    result.
-3. **A. J. Bard &amp; L. R. Faulkner, *Electrochemical Methods*, Wiley** — fundamentals behind constant-
+3. **A. J. Bard & L. R. Faulkner, *Electrochemical Methods*, Wiley** — fundamentals behind constant-
    current techniques.
 4. **BioLogic Application Note 51** — DC (galvanostatic) characterisation of supercapacitors: capacity,
    energy, ESR, CE.
@@ -112,4 +112,6 @@ Use the **discharge** branch and a **two-electrode** cell for device-relevant ca
    **Nature Energy** cited in the battery checklist.
 
 **Script:** `gcd.py` (in the Resources downloads) computes specific capacity, CE, energy, retention,
-and the supercapacitor C/ESR, and plots the voltage profile + capacity/CE-vs-cycle. Run `python gcd.py`.
+and the supercapacitor C/ESR, and plots the voltage profile + capacity/CE-vs-cycle. Run `python gcd.py`
+for the demo (synthetic data). The functions take numbers and arrays that you load yourself; the script
+does not read cycler file formats or split a long run into cycles.

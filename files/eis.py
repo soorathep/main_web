@@ -8,10 +8,8 @@ shows an illustrative DRT.
 
 For the DRT itself use the validated community tools — do NOT hand-roll the
 regularised inversion:
-    pip install pyDRTtools          # https://github.com/ciuccislab/pyDRTtools
-    # in Python:
-    #   from pyDRTtools.runs import simple_run
-    #   simple_run(freq, Z_real, Z_imag, rbf_type="Gaussian", lambda_value=1e-3)
+    pip install pyDRTtools cvxopt scikit-learn    # https://github.com/ciuccislab/pyDRTtools
+    python drt_pyDRTtools.py my_eis.csv           # same downloads: calls pyDRTtools, picks λ on the L-curve
 Choose the regularisation λ with the L-curve / GCV and REPORT it. Validate the
 data with a Lin-KK test first. See eis-drt-guide.md.
 
@@ -62,15 +60,24 @@ def synthetic_eis(f=None, Rs=8.0, arcs=((25.0, 2e-3, 0.88), (60.0, 5e-2, 0.80)),
 
 
 def read_Rs_Rct(f, Z):
-    """Rough reads: R_s = real part at the highest frequency where −Z''≈0;
-    R_ct ≈ (real-axis span of the capacitive arcs) before the diffusion tail."""
-    order = np.argsort(f)[::-1]
-    Zr, Zi = Z.real[order], Z.imag[order]
-    Rs = Zr[np.argmin(np.abs(Zi[:max(3, len(f)//10)]))]   # near high-f intercept
-    # crude R_ct: max real part in the mid band minus Rs (excludes the low-f tail)
-    mid = (f > np.percentile(f, 10)) & (f < np.percentile(f, 95))
-    Rct = float(np.max(Z.real[mid]) - Rs)
-    return dict(Rs=float(Rs), Rct_estimate=Rct)
+    """Rough graphical reads, for a first look only.
+
+    R_s: real part near the high-frequency end, where −Z'' ≈ 0.
+    R_ct estimate: width of the capacitive arcs on the real axis, from R_s to the
+    minimum of −Z'' between the last arc and the diffusion tail (to the last point
+    if there is no tail). The tail has already begun at that minimum, so the value
+    reads a little high. Fit a circuit (eis_fit.py) for a number to report.
+    """
+    order = np.argsort(f)[::-1]                            # high → low frequency
+    Zr, mZi = Z.real[order], -Z.imag[order]
+    Rs = Zr[np.argmin(np.abs(mZi[:max(3, len(f)//10)]))]   # near high-f intercept
+    s = mZi.copy()
+    if s.size >= 5:                                        # 3-point median against noise
+        s[1:-1] = np.median(np.stack([mZi[:-2], mZi[1:-1], mZi[2:]]), axis=0)
+    k = s.size - 1
+    while k > 0 and s[k - 1] < s[k]:                       # walk up the tail to its foot
+        k -= 1
+    return dict(Rs=float(Rs), Rct_estimate=float(Zr[k] - Rs))
 
 
 def illustrative_drt(ax, arcs, Rs=0.0):
@@ -126,7 +133,9 @@ def plot_nyquist_bode(f, Z, arcs=None, save="eis_drt_example.png"):
 
 def main():
     f, Z, arcs = synthetic_eis()
-    print("reads:", read_Rs_Rct(f, Z))
+    r = read_Rs_Rct(f, Z)
+    print(f"reads: R_s ≈ {r['Rs']:.1f} Ω, R_ct ≈ {r['Rct_estimate']:.0f} Ω "
+          "(graphical estimate; it reads a little high next to a diffusion tail)")
     out = plot_nyquist_bode(f, Z, arcs=arcs)
     print("wrote", out)
 

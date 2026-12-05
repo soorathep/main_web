@@ -36,11 +36,10 @@ from skimage import io, measure
 from skimage.color import rgb2gray
 
 try:
-    import skh_palette as skh
-    skh.use()
-    C = skh.C
-except ImportError:  # palette not installed: fall back to plain matplotlib
-    skh = None
+    import labpalette as lp   # labpalette.py from the lab palette downloads, kept in the same folder
+    lp.apply()
+    C = lp.C
+except ImportError:  # palette file not found: fall back to plain matplotlib
     C = {"teal": "#0F6E6B", "amber": "#E29A2D", "graphite": "#333F4A",
          "slate": "#66727C", "sand": "#DFC98F"}
 
@@ -61,7 +60,7 @@ def parse_args():
                    help="keep only particles at or above this circularity, 1.0 being a perfect disc")
     p.add_argument("--flow-threshold", type=float, default=0.4)
     p.add_argument("--cellprob-threshold", type=float, default=0.0)
-    p.add_argument("--cpu", action="store_true", help="force CPU instead of the Apple GPU")
+    p.add_argument("--cpu", action="store_true", help="use the CPU even when a GPU is available")
     return p.parse_args()
 
 
@@ -123,7 +122,8 @@ def make_figure(img, masks, df, stem, pixel_size_nm):
     )
 
     ax_img.imshow(img, cmap="gray")
-    for outline in utils.outlines_list(masks):
+    kept = np.where(np.isin(masks, df["label"]), masks, 0)   # outline only the particles that were counted
+    for outline in utils.outlines_list(kept):
         ax_img.plot(outline[:, 0], outline[:, 1], color=C["amber"], linewidth=0.8)
     ax_img.set_xticks([])
     ax_img.set_yticks([])

@@ -1,4 +1,4 @@
-# EIS &amp; DRT — a simple guide: measure, analyse, plot, and report
+# EIS & DRT — a simple guide: measure, analyse, plot, and report
 
 **EIS** (electrochemical impedance spectroscopy) applies a tiny AC perturbation across a range of
 frequencies and measures the impedance `Z(ω) = Z′ − jZ″`. Because different processes respond on
@@ -66,15 +66,17 @@ increase amplitude only within the linear limit, or measure faster.
 ## DRT
 
 ### What it adds
-`Z(ω) = R_∞ + R_pol · ∫ γ(τ) / (1 + jωτ) dτ`, with `∫ γ dτ = 1`. Each **peak in γ(τ)** is a process;
-its **position** is the time constant `τ` (`f = 1/(2πτ)`) and the **area under the peak** is that
-process's resistance. DRT resolves overlapping arcs far better than a Nyquist plot and needs **no
-assumed circuit**.
+`Z(ω) = R_∞ + ∫ γ(ln τ) / (1 + jωτ) d ln τ`, with γ in Ω, so that `∫ γ d ln τ = R_pol` (the form
+DRTtools and pyDRTtools use). Each **peak in γ** is a process; its **position** is the time constant
+`τ` (`f = 1/(2πτ)`) and the **area under the peak**, on the ln τ axis, is that process's resistance.
+DRT resolves overlapping arcs far better than a Nyquist plot and needs **no assumed circuit**.
 
 ### How to compute (and the one knob that matters)
 - Use a tool: **DRTtools** (MATLAB) or **pyDRTtools** (Python). The script
   **`drt_pyDRTtools.py`** (in the downloads) is a ready pipeline: load EIS → compute the DRT with
-  pyDRTtools, λ chosen by the **L-curve** → find the peaks (τ, f = 1/2πτ, and R = peak area) → plot.
+  pyDRTtools on a grid of λ → take λ at the **L-curve corner** → find the peaks (τ, f = 1/2πτ, and
+  R = peak area) → plot the L-curve and the DRT at λ, λ/10 and 10·λ. A peak that appears or vanishes
+  when λ changes by a decade is not a result. Set λ by hand with `--lambda`.
   Install with `pip install pyDRTtools cvxopt scikit-learn`.
 - The inversion is **ill-posed**, so it uses **Tikhonov regularisation** with a parameter **λ**:
   - **λ too small** → high resolution but **noise-amplified, spurious peaks**.
@@ -84,7 +86,7 @@ assumed circuit**.
 - Feed it **KK-valid, low-noise** data; handle the **high-frequency inductance** (crop or fit it);
   keep the **same frequency range** for every spectrum you compare.
 
-### How to interpret &amp; plot
+### How to interpret & plot
 - Plot **γ(τ) vs log τ** (or vs log f). **Label each peak** with its assigned process and give λ + the
   tool in the caption.
 - **Assign peaks with evidence, not by eye:** watch how a peak moves with **temperature** (activation
@@ -157,7 +159,7 @@ The fuller community toolbox (built-in circuits, a string syntax like `R0-p(R1,C
 
 1. **A. Lasia, *Electrochemical Impedance Spectroscopy and its Applications*, Springer.** The standard
    teaching text — start here for EIS.
-2. **M. E. Orazem &amp; B. Tribollet, *Electrochemical Impedance Spectroscopy*, 2nd ed., Wiley.** Rigorous
+2. **M. E. Orazem & B. Tribollet, *Electrochemical Impedance Spectroscopy*, 2nd ed., Wiley.** Rigorous
    treatment, including Kramers–Kronig.
 3. **N. Meddings et al., "Application of EIS to commercial Li-ion cells: A review," *J. Power Sources*
    480, 228742 (2020).** Battery-specific practice and pitfalls.
@@ -166,9 +168,14 @@ The fuller community toolbox (built-in circuits, a string syntax like `R0-p(R1,C
 5. **T. H. Wan, M. Saccoccio, C. Chen, F. Ciucci, "Influence of the discretization methods on the
    distribution of relaxation times deconvolution," *Electrochim. Acta* 184, 483 (2015)** — the theory
    behind **DRTtools / pyDRTtools**.
-6. **M. Hahn et al., "Computation of DRT by Tikhonov regularization for Li-ion batteries: usage of the
-   L-curve method," *Sci. Rep.* 11, 13285 (2021).** Choosing λ. https://doi.org/10.1038/s41598-021-91871-3
-7. A recent review: **"Distribution of relaxation times: foundations, methods, diagnostics, and
-   prognosis for electrochemical systems," *J. Power Sources / Electrochim. Acta* (2025).**
+6. **T. Paul, P. W. Chi, P. M. Wu, M. K. Wu, "Computation of distribution of relaxation times by
+   Tikhonov regularization for Li ion batteries: usage of L-curve method," *Sci. Rep.* 11, 12624 (2021).**
+   Choosing λ. https://doi.org/10.1038/s41598-021-91871-3
+7. A recent review: **Z. Wang, Y. Wang, F. Ciucci, "Distribution of relaxation times: Foundations,
+   methods, diagnostics, and prognosis for electrochemical systems," *Curr. Opin. Electrochem.* 55,
+   101789 (2026).** https://doi.org/10.1016/j.coelec.2025.101789
+8. **T. Regińska, "A regularization parameter in discrete ill-posed problems," *SIAM J. Sci. Comput.*
+   17, 740–749 (1996).** The corner rule (smallest ρ·η) that `drt_pyDRTtools.py` uses on the L-curve.
+   https://doi.org/10.1137/S1064827593252672
 
 **Software:** DRTtools (MATLAB) and pyDRTtools (Python) — both open source, from the Ciucci group.

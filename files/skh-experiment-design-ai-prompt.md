@@ -1,4 +1,4 @@
-# Experiment Design &amp; Reporting — AI Prompt Pack
+# Experiment Design & Reporting — AI Prompt Pack
 
 Paste the block below into ChatGPT, Claude, or Gemini when you are **planning an experiment**
 or **writing up results**. It makes the AI push you to design from the question (not the

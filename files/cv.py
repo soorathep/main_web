@@ -78,15 +78,26 @@ def capacitance_from_cv(E, i, v, m=None):
 
 
 # ─────────────────────────── synthetic demo ───────────────────────────
-def _synthetic_cv(v, D_true=1e-6, n=1, A=1.0, C=1e-6, Epa=0.25, Epc=0.15, npts=400):
-    """A reversible-looking CV whose peak current obeys Randles–Ševčík for D_true."""
-    ip = RS * n**1.5 * A * np.sqrt(D_true) * C * np.sqrt(v)      # target peak height
-    E = np.linspace(-0.1, 0.5, npts)
-    w = 0.045
-    ip_cap = 2e-5 * v                                            # small capacitive box
-    ia = ip * np.exp(-0.5 * ((E - Epa) / w)**2) + ip_cap         # anodic (forward)
-    ic = -ip * np.exp(-0.5 * ((E - Epc) / w)**2) - ip_cap        # cathodic (reverse)
-    return E, ia, ic, ip
+FARADAY, RGAS = 96485.33212, 8.314462618
+
+
+def _synthetic_cv(v, D_true=1e-6, n=1, A=1.0, C=1e-6, E0=0.20, E_start=-0.10, E_switch=0.50,
+                  dE=2.5e-4, T=298.15):
+    """Voltammogram of a reversible couple under planar diffusion (reduced form only at the start).
+
+    The Nernst equation fixes the semi-integral of the current,
+        m(t) = n·F·A·√D·C / (1 + exp(−nF(E − E°)/RT)),
+    and the current is its semi-derivative (Grünwald–Letnikov sum). Returns (E, i) for the
+    forward sweep followed by the reverse sweep. The peak current comes out of the simulation;
+    it is not put in, so the Randles–Ševčík analysis below is a real test.
+    """
+    up = np.arange(E_start, E_switch + dE / 2, dE)
+    E = np.r_[up, up[-2::-1]]
+    m = n * FARADAY * A * np.sqrt(D_true) * C / (1 + np.exp(-n * FARADAY * (E - E0) / (RGAS * T)))
+    w = np.ones(E.size)
+    for j in range(1, E.size):
+        w[j] = w[j - 1] * (j - 1.5) / j
+    return E, np.convolve(m, w)[:E.size] / np.sqrt(dE / v)
 
 
 def plot_cv(save="cv_example.png"):
@@ -99,11 +110,10 @@ def plot_cv(save="cv_example.png"):
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
     ip_list = []
     for k, vr in enumerate(rates):
-        E, ia, ic, ip = _synthetic_cv(vr)
+        E, i = _synthetic_cv(vr)
         col = cyc[k % len(cyc)]
-        ax[0].plot(E, ia * 1e6, color=col, lw=1.1)
-        ax[0].plot(E, ic * 1e6, color=col, lw=1.1, label=f"{vr*1000:.0f} mV/s")
-        ip_list.append(ip)
+        ax[0].plot(E, i * 1e6, color=col, lw=1.1, label=f"{vr*1000:.0f} mV/s")
+        ip_list.append(i.max())                                  # anodic peak, read from the curve
     ax[0].set_xlabel("E (V vs ref)"); ax[0].set_ylabel("i (µA)")
     ax[0].set_title("CV at several scan rates"); ax[0].legend(fontsize=6, ncol=2)
     ipa = np.array(ip_list)
@@ -120,9 +130,14 @@ def plot_cv(save="cv_example.png"):
 def main():
     out, res = plot_cv()
     rates = np.array([0.01, 0.02, 0.05, 0.1, 0.2])
-    ipa = np.array([_synthetic_cv(vr)[3] for vr in rates])
-    print("Randles–Sevcik:", {k: (f"{x:.2e}" if k == 'D' else f"{x:.3e}") for k, x in res.items()})
-    print("b-value:", {k: round(v, 3) for k, v in b_value(rates, ipa).items()})
+    ipa = np.array([_synthetic_cv(vr)[1].max() for vr in rates])
+    E, i = _synthetic_cv(0.05)
+    half = E.size // 2
+    print(f"demo couple at 50 mV/s: i_pa = {i.max() * 1e6:.1f} µA, "
+          f"ΔE_p = {(E[np.argmax(i)] - E[half + np.argmin(i[half:])]) * 1e3:.0f} mV")
+    print(f"Randles–Ševčík: slope = {res['slope']:.3e} A/(V/s)^0.5  ->  D = {res['D']:.2e} cm²/s (put in: 1.00e-06)")
+    b = b_value(rates, ipa)
+    print(f"b-value: b = {b['b']:.3f}, a = {b['a']:.3e}")
     print("wrote", out)
 
 

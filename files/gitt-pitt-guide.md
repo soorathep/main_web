@@ -1,4 +1,4 @@
-# GITT &amp; PITT — what they measure, how to run them, how to calculate
+# GITT & PITT — what they measure, how to run them, how to calculate
 
 Two intermittent titration techniques for **intercalation / insertion electrodes**. Both step the
 cell a little, then wait, across the whole state of charge (SOC), and from the response they give
@@ -18,7 +18,7 @@ you the **chemical (apparent) diffusion coefficient** of the working ion in the 
 |---|---|---|
 | Chemical diffusion coefficient D vs SOC | ✔ | ✔ |
 | Equilibrium potential / OCV vs SOC (thermodynamics) | ✔ (rest voltage) | ✔ (from step charges) |
-| Overpotential &amp; internal resistance vs SOC | ✔ | — (indirect) |
+| Overpotential & internal resistance vs SOC | ✔ | — (indirect) |
 | Clues to a change in reaction mechanism | indirect | indirect (current-transient shape) |
 | Fine resolution near a phase transition / plateau | coarse | ✔ |
 | Time to run | very long (hours–weeks) | long, often faster than GITT |
@@ -77,7 +77,9 @@ Units check: `(cm)² · (dimensionless)² / s = cm²/s`. ✔  Watch the mg→g a
 geometric or BET — BET can shift D by orders of magnitude).
 
 **Do not do this by hand for 50 steps.** Use `gitt_pitt.py` (in the Resources downloads): it finds
-each pulse, extracts E1–E4, computes D vs SOC, and plots it; run `python gitt_pitt.py` for a demo.
+each pulse, extracts E1–E4, computes D vs SOC, checks that E is linear in √t during each pulse, and
+plots it; run `python gitt_pitt.py` for a demo. Load your run as arrays (time, current, voltage) first;
+the quick start at the top of the script shows how.
 
 ---
 
@@ -147,17 +149,20 @@ Interfacial kinetics, ohmic drop or geometry can also distort the apparent D.
 1. **J. Kim, S. Park, S. Hwang, W.-S. Yoon, "Principles and Applications of the Galvanostatic
    Intermittent Titration Technique for Lithium-ion Batteries," *J. Electrochem. Sci. Technol.* 13,
    19–31 (2022).** Open access, beginner-friendly, full derivation. https://doi.org/10.33961/jecst.2021.00836
-2. **W. Weppner &amp; R. A. Huggins, *J. Electrochem. Soc.* 124, 1569 (1977).** The original GITT paper.
-3. Y. Zhu &amp; C. Wang, "Strain accommodation and potential hysteresis of LiFePO₄…" and related
-   PITT analyses — for the two-phase transient shape.
+2. **W. Weppner & R. A. Huggins, *J. Electrochem. Soc.* 124, 1569 (1977).** The original GITT paper.
+3. **Y. Zhu & C. Wang, "Galvanostatic Intermittent Titration Technique for Phase-Transformation
+   Electrodes," *J. Phys. Chem. C* 114, 2830–2841 (2010).** https://doi.org/10.1021/jp9113333.
+   GITT when the electrode is two-phase rather than a solid solution.
 4. **C. Montella, "Apparent diffusion coefficient of intercalated species measured with
    PITT: A simple formulation," *Electrochim. Acta* 51, 3102–3111 (2006).**
    https://doi.org/10.1016/j.electacta.2005.08.046. Discusses departures from ideal diffusion conditions.
-5. **A. J. Bard &amp; L. R. Faulkner, *Electrochemical Methods*, 2nd/3rd ed.** — Cottrell equation and
+5. **A. J. Bard & L. R. Faulkner, *Electrochemical Methods*, 2nd/3rd ed.** — Cottrell equation and
    diffusion fundamentals behind both techniques.
-6. **Cautionary reading:** papers titled *"Spurious chemical diffusion coefficients of Li⁺… GITT"*
-   (Electrochim. Acta, 2004) and *"Spurious potential dependence… PITT"* (Electrochim. Acta, 2002) —
-   why the absolute numbers can be wrong.
+6. **Cautionary reading:** E. Deiss, "Spurious chemical diffusion coefficients of Li⁺ in electrode
+   materials evaluated with GITT," *Electrochim. Acta* 50, 2927–2932 (2005),
+   https://doi.org/10.1016/j.electacta.2004.11.042, and E. Deiss, "Spurious potential dependence of
+   diffusion coefficients in Li⁺ insertion electrodes measured with PITT," *Electrochim. Acta* (2002),
+   pp. 4027–4034 — why the absolute numbers can be wrong.
 7. K. J. Griffith, C. P. Grey et al., *Nature* 559, 556 (2018) — a clean example of measuring and
    interpreting fast solid-state diffusion.
 8. **BioLogic Application Note 70** — practical setup of EIS / PITT / GITT on a potentiostat.

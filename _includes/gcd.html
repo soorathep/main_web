@@ -17,12 +17,21 @@
   <div class="gp-block">
     <div class="bc-h">Calculations</div>
     <pre>Specific capacity   q  = I·Δt / (3.6·m)          [mAh/g]   (I[A], Δt[s], m[g])
-Coulombic eff.      CE = Q_dis/Q_ch = Δt_dis/Δt_ch          [%]
+Coulombic eff.      CE = Q_dis/Q_ch = Δt_dis/Δt_ch (constant I)   [%]
 Specific energy     E  = I·∫V dt /(3.6·m) [mWh/g];  V̄ = E/q
 Retention           = Q_N / Q_1 × 100 %
 
 Supercapacitor:  C = I / |dV/dt|  → C_spec = C/m [F/g]   (fit discharge slope, exclude IR)
                  ESR = ΔV_IR / (2·I) [Ω];   E = ½ C ΔV² ;   P = E/Δt_dis</pre>
+    <figure class="gp-fig">
+      <a href="{{ site.baseurl }}/img/resources/gcd-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gcd-annotated.png" alt="Left: voltage against time for one constant-current cycle of a battery-type cell, with the charge and discharge times, the cut-off voltages, the drop at current reversal and the area under the discharge curve marked. Right: the triangular voltage curve of a capacitor-type cell, with the voltage step at current reversal and the slope of the discharge marked." loading="lazy"></a>
+      <figcaption><b>Where each quantity comes from.</b> Left: one cycle of a battery-type cell. The two times
+      give capacity and CE, the area under the discharge curve gives energy, and energy divided by capacity
+      gives the average voltage. Drawn with the numbers of the worked example below (3600 s charge,
+      3560 s discharge, CE = 98.9 %). Right: a capacitor-type cell. The voltage step at current reversal gives
+      ESR, and the slope of the straight part after it gives C (here I = 1 mA and the slope is −10 mV s⁻¹,
+      so C = 0.10 F; ΔV<sub>IR</sub> = 80 mV, so ESR = 40 Ω). Schematics from simple models, not measured data.</figcaption>
+    </figure>
   </div>
 
   <div class="gp-block">
@@ -31,9 +40,10 @@ Supercapacitor:  C = I / |dV/dt|  → C_spec = C/m [F/g]   (fit discharge slope,
     <pre>q = I·Δt / (3.6·m) = (1.5e-3 · 3600) / (3.6 · 1.5e-2) = 100 mAh/g
 If charge took 3600 s and discharge 3560 s:  CE = 3560/3600 = 98.9 %</pre>
     <p class="gp-def">The script <code>gcd.py</code> (downloads) computes capacity, CE, energy,
-    retention, and supercap C/ESR from a data file — its demo produced the figure below.</p>
+    retention, and supercap C/ESR from numbers and arrays that you load yourself (it does not read
+    cycler file formats). Its demo, on synthetic data, produced the figure below.</p>
     <figure class="gp-fig">
-      <img src="{{ site.baseurl }}/img/resources/gcd-example.png" alt="GCD voltage profile and capacity/CE vs cycle" loading="lazy">
+      <a href="{{ site.baseurl }}/img/resources/gcd-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gcd-example.png" alt="GCD voltage profile and capacity/CE vs cycle" loading="lazy"></a>
       <figcaption>GCD voltage profile (left) and capacity &amp; CE vs cycle (right), from <code>gcd.py</code>.</figcaption>
     </figure>
   </div>
@@ -48,8 +58,9 @@ If charge took 3600 s and discharge 3560 s:  CE = 3560/3600 = 98.9 %</pre>
     </ul>
   </div>
 
-  <p class="gp-refs"><b>References to read</b> (start with 1–2): (1) Stoller &amp; Ruoff, "Best practical
-  methods … supercapacitors," <em>Energy Environ. Sci.</em> 3, 1294 (2010); (2) the lab's <b>Battery
+  <p class="gp-refs"><b>References to read</b> (start with 1–2): (1) Stoller &amp; Ruoff, "Best practice
+  methods for determining an electrode material's performance for ultracapacitors,"
+  <em>Energy Environ. Sci.</em> 3, 1294 (2010); (2) the lab's <b>Battery
   reporting checklist</b> (same section) — what to disclose with any GCD result; (3) Bard &amp; Faulkner,
   <em>Electrochemical Methods</em> — constant-current fundamentals; (4) BioLogic Application Note 51 —
   DC characterisation (capacity, energy, ESR, CE). Full list in the download.</p>

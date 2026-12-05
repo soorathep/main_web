@@ -23,10 +23,21 @@ Quick start
     import numpy as np, gcd
     q = gcd.specific_capacity(I=1e-3, dt=3600, m=1.5e-3)      # mAh/g
     print(gcd.supercap_from_discharge(t, V, I=1e-3, m=1.5e-3))
+
+    # with your own data — one constant-current half-cycle exported as time, voltage:
+    t, V = np.loadtxt("discharge.csv", delimiter=",", unpack=True)   # s, V
+    q = gcd.specific_capacity(I=1e-3, dt=t[-1] - t[0], m=1.5e-3)     # mAh/g
+    E = gcd.specific_energy(t, V, I=1e-3, m=1.5e-3)                  # mWh/g
+    ret = gcd.capacity_retention(Q_per_cycle)                        # % of cycle 1
+
+The functions work on numbers and arrays. They do not read cycler file formats
+or split a long run into cycles: export each half-cycle (or the per-cycle
+capacities) from your cycler software first. The demo figure is synthetic.
 """
 import numpy as np
 
-_trapz = getattr(np, "trapezoid", np.trapz)
+# NumPy renamed trapz -> trapezoid; recent releases have only the new name.
+_trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 
 def specific_capacity(I, dt, m):
@@ -42,6 +53,16 @@ def coulombic_efficiency(dt_charge, dt_discharge):
 def specific_energy(t, V, I, m):
     """mWh/g for one half-cycle:  E = I·∫V dt /(3.6 m).  t [s], V [V]."""
     return abs(I) * abs(_trapz(V, t)) / (3.6 * m)
+
+
+def capacity_retention(Q):
+    """Capacity retention (%) of every cycle relative to the first: Q_N / Q_1 × 100.
+
+    Q : per-cycle capacities in cycle order (any unit). State in the report which
+    cycle is "1" (first cycle, or first cycle after formation).
+    """
+    Q = np.asarray(Q, float)
+    return 100.0 * Q / Q[0]
 
 
 def supercap_from_discharge(t, V, I, m, ir_jump=None):
@@ -108,6 +129,8 @@ def main():
     q = specific_capacity(I, dt, m)
     print(f"q = I·Δt/(3.6·m) = ({I}·{dt})/(3.6·{m}) = {q:.0f} mAh/g")
     print(f"CE (Δt_dis=3560 s, Δt_ch=3600 s) = {coulombic_efficiency(3600, 3560):.2f} %")
+    cyc, Qd, _ = _cycling()                     # synthetic cycling data of the demo
+    print(f"retention after {cyc[-1]} cycles (synthetic demo) = {capacity_retention(Qd)[-1]:.1f} %")
     out = plot_gcd()
     print("wrote", out)
 

@@ -57,7 +57,7 @@ Energy* — expect these same items even when they do not provide a form.
 
 ---
 
-## C · Reporting several cells (GCD &amp; cycling)
+## C · Reporting several cells (GCD & cycling)
 
 When the same measurement is run on n cells, present it so the spread is visible and nothing is
 hidden. State **n** in every caption.

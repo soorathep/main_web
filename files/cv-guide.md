@@ -121,7 +121,7 @@ C = (∮ i dV) / (2 · v · ΔV)          C_specific = C / m
 
 1. **N. Elgrishi et al., "A Practical Beginner's Guide to Cyclic Voltammetry," *J. Chem. Educ.* 95,
    197–206 (2018).** The clearest student introduction. https://doi.org/10.1021/acs.jchemed.7b00361
-2. **A. J. Bard &amp; L. R. Faulkner, *Electrochemical Methods: Fundamentals and Applications*, Wiley.**
+2. **A. J. Bard & L. R. Faulkner, *Electrochemical Methods: Fundamentals and Applications*, Wiley.**
    The reference text — CV theory, Randles–Ševčík, reversibility.
 3. **J. Wang, B. Dunn et al., "Pseudocapacitive contributions to electrochemical energy storage in
    TiO₂ (anatase) nanoparticles," *J. Phys. Chem. C* 111, 14925 (2007).** The k1·v + k2·√v separation.

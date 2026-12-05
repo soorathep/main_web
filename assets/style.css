@@ -451,6 +451,8 @@ footer h4{font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.05em;text
 .gp-fig{margin:12px 0 0}
 .gp-fig img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff}
 .gp-fig figcaption{font-size:.8rem;color:var(--slate,#66727C);margin-top:8px;line-height:1.5}
+.gp-fig a{display:block;cursor:zoom-in}
+@media(max-width:640px){ .gp-fig figcaption::after{content:" Tap the figure to open it at full size."} }
 .gp-ul{margin:0 0 10px;padding-left:18px}
 .gp-ul li{font-size:.9rem;line-height:1.55;color:var(--ink);margin-bottom:5px}
 .gp-ul li b{font-weight:600}
