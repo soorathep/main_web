@@ -24,6 +24,9 @@ defaults:
     values: {sitemap: false}
   - scope: {path: "teaching/2105603/site_libs"}
     values: {sitemap: false}
+  # Seminar pages here are forwarding stubs; the live copies are on the seminars site.
+  - scope: {path: "teaching/seminars"}
+    values: {sitemap: false}
 
 plugins:
   - jekyll-feed      # /feed.xml
