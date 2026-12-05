@@ -20,4 +20,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This licence covers the Python scripts in this folder (*.py).
+This licence covers the materials offered on the Resources page of the SKH Research
+Group website (https://www.skhgroup.net/resources/): the Python scripts (*.py), the
+Markdown guides, checklist and AI prompt packs (*.md), the figure palette documents
+(lab_palette_guide.pdf, lab_palette_sheet.pdf), and the figures in img/resources/.
+Other files in this folder, such as conference material, are not covered.

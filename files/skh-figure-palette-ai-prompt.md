@@ -89,3 +89,7 @@ ax.imshow(D, cmap=lp.cmap("diverging"), vmin=-3, vmax=3)
 The complete rationale, accessibility validation, and per-tool setup (R, Illustrator,
 LaTeX, CSS) are in **lab_palette_guide.pdf**. The one-page swatch card is
 **lab_palette_sheet.pdf** — print it and pin it up.
+
+---
+
+Copyright (c) 2026 Soorathep Kheawhom (SKH Research Group). Released under the MIT licence: <https://www.skhgroup.net/files/LICENSE-MIT.txt>

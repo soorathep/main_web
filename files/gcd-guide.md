@@ -122,3 +122,7 @@ mass of both electrodes): four times `C_cell / m_total`. **State which one you r
 and the supercapacitor C/ESR, and plots the voltage profile + capacity/CE-vs-cycle. Run `python gcd.py`
 for the demo (synthetic data). The functions take numbers and arrays that you load yourself; the script
 does not read cycler file formats or split a long run into cycles.
+
+---
+
+Copyright (c) 2026 Soorathep Kheawhom (SKH Research Group). Released under the MIT licence: <https://www.skhgroup.net/files/LICENSE-MIT.txt>

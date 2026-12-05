@@ -168,3 +168,7 @@ Interfacial kinetics, ohmic drop or geometry can also distort the apparent D.
 7. K. J. Griffith, C. P. Grey et al., *Nature* 559, 556 (2018) — a clean example of measuring and
    interpreting fast solid-state diffusion.
 8. **BioLogic Application Note 70** — practical setup of EIS / PITT / GITT on a potentiostat.
+
+---
+
+Copyright (c) 2026 Soorathep Kheawhom (SKH Research Group). Released under the MIT licence: <https://www.skhgroup.net/files/LICENSE-MIT.txt>

@@ -446,7 +446,9 @@ def build_guide(path):
                  ["labpalette.py", "Python module: colour cycle, colormaps and house style for matplotlib and seaborn"],
                  ["skh-figure-palette-ai-prompt.md", "Prompt that makes an AI tool use these colours and rules"]],
                 [W * 0.34, W * 0.66]),
-          P("All four files are on the Resources page of the laboratory website (www.skhgroup.net/resources/).", small)]
+          P("All four files are on the Resources page of the laboratory website (www.skhgroup.net/resources/). "
+            "Copyright (c) 2026 Soorathep Kheawhom (SKH Research Group). They are released under the MIT licence; "
+            "the full text is at www.skhgroup.net/files/LICENSE-MIT.txt.", small)]
 
     # 9 Revising
     s += [P("9. Extending or revising the palette", h1),
@@ -629,7 +631,8 @@ def build_sheet(path):
     for i, r_ in enumerate(rules):
         text(X0, y - 2.5 - i * 1.95, r_, size=7.6)
     text(X0, 1.4, f"Full specification: lab_palette_guide.pdf (v{VERSION})  ·  Python: labpalette.py  ·  "
-                  "www.skhgroup.net/resources/", size=6.8, color=slate)
+                  "www.skhgroup.net/resources/  ·  © 2026 Soorathep Kheawhom (SKH Research Group), MIT licence",
+         size=6.8, color=slate)
     fig.savefig(path, metadata={"Title": f"Teal-Amber Lab Palette - reference sheet v{VERSION}",
                                 "Author": "SKH Research Group"})
     plt.close(fig)

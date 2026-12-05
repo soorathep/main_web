@@ -182,3 +182,7 @@ The fuller community toolbox (built-in circuits, a string syntax like `R0-p(R1,C
    https://doi.org/10.1137/S1064827593252672
 
 **Software:** DRTtools (MATLAB) and pyDRTtools (Python) — both open source, from the Ciucci group.
+
+---
+
+Copyright (c) 2026 Soorathep Kheawhom (SKH Research Group). Released under the MIT licence: <https://www.skhgroup.net/files/LICENSE-MIT.txt>

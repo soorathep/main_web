@@ -102,3 +102,7 @@ After pasting the block, try:
   the same Resources section.
 - **Lab figure palette — AI prompt pack** — use it so the figures the AI produces also match the
   lab colours.
+
+---
+
+Copyright (c) 2026 Soorathep Kheawhom (SKH Research Group). Released under the MIT licence: <https://www.skhgroup.net/files/LICENSE-MIT.txt>

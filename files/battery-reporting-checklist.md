@@ -107,3 +107,7 @@ hidden. State **n** in every caption.
 - Best Practices for Reporting on Energy Storage — *ACS Applied Materials & Interfaces* (2015). https://pubs.acs.org/doi/10.1021/acsami.5b06029
 - Aligning academia and industry for unified battery performance metrics — *Nature Communications* (2018). https://www.nature.com/articles/s41467-018-07599-8
 - The path to accurate reporting — *Nature Energy* (2024). https://www.nature.com/articles/s41560-024-01663-y
+
+---
+
+Copyright (c) 2026 Soorathep Kheawhom (SKH Research Group). Released under the MIT licence: <https://www.skhgroup.net/files/LICENSE-MIT.txt>

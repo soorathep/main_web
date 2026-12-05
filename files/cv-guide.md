@@ -141,3 +141,7 @@ C = (∮ i dV) / (2 · v · ΔV)          C_specific = C / m
 
 **Script:** `cv.py` (in the Resources downloads) computes D (Randles–Ševčík), the b-value, the Dunn
 split, and capacitance, and plots the CV overlay + i_p-vs-√v fit. Run `python cv.py` for a demo.
+
+---
+
+Copyright (c) 2026 Soorathep Kheawhom (SKH Research Group). Released under the MIT licence: <https://www.skhgroup.net/files/LICENSE-MIT.txt>
