@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Course 2105603 worked solutions are for enrolled students only; keep them out of search.
+Disallow: /teaching/2105603/files/*-solutions.pdf
 
 Sitemap: https://www.skhgroup.net/sitemap.xml
