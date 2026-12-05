@@ -659,8 +659,99 @@ def fig_md():
     save(fig, "md-validation-workflow.png")
 
 
+# ───────────────────────── 9. Battery checklist: reporting several cells ─────────────────────────
+def fig_cells():
+    """The three plots that the Battery reporting checklist asks for, drawn for three synthetic cells."""
+    Q = np.array([144.0, 148.0, 152.0])            # mAh/g at cycle 1: the page's example, 148 ± 4 (n = 3)
+    mean, sd = Q.mean(), Q.std(ddof=1)
+    rep = int(np.argmin(np.abs(Q - mean)))         # the cell closest to the mean
+    v_cut = 2.80
+
+    def v_dis(x):                                  # two plateaus, then a knee down to the cut-off at x = 1
+        return 3.80 - 0.08 * x - 0.30 / (1 + np.exp(-(x - 0.5) / 0.002)) - 0.62 * np.exp((x - 1) / 0.025)
+
+    q_all = np.linspace(0, Q.min(), 6000)          # the range that every cell covers
+    v_avg = np.mean([v_dis(q_all / Qi) for Qi in Q], axis=0)
+    win = (q_all > 70) & (q_all < 78)
+    steep = -np.gradient(v_avg, q_all)[win] > 0.05                      # V per mAh/g
+    n_steps = int(np.sum(np.diff(steep.astype(int)) == 1) + steep[0])
+    print("  several cells")
+    check("mean capacity (mAh/g)", mean, 148.0, 1e-6)
+    check("SD for n = 3 (mAh/g)", sd, 4.0, 1e-6)
+    check("each cell ends at the cut-off (V)", float(v_dis(1.0)), v_cut, 1e-6)
+    check("steps in the point-by-point average", n_steps, 3, 1e-6)
+    print(f"    the average stops at {q_all[-1]:.0f} mAh/g and {v_avg[-1]:.2f} V, above the {v_cut:.2f} V cut-off")
+    if v_avg[-1] < v_cut + 0.1:
+        raise SystemExit("check failed: the average was expected to stop above the cut-off")
+
+    fig, (ax, ax2, ax3) = plt.subplots(1, 3, figsize=(9.0, 3.5),
+                                       gridspec_kw={"width_ratios": [1.3, 1, 0.92], "wspace": 0.36})
+    # (a) voltage curves
+    for k, Qi in enumerate(Q):
+        if k == rep:
+            continue
+        q = np.linspace(0, Qi, 3000)
+        ax.plot(q, v_dis(q / Qi), color=MIST, lw=1.2, label="other cells (faint)" if k == 0 else None)
+    q = np.linspace(0, Q[rep], 3000)
+    ax.plot(q, v_dis(q / Q[rep]), color=TEAL, lw=1.8, label="closest to the mean:\nshow this one")
+    ax.plot(q_all, v_avg, "--", color=AMBER, lw=1.5, label="point-by-point\naverage: do not use")
+    ax.axhline(v_cut, ls=":", color=SLATE, lw=0.8)
+    note(ax, "cut-off", (100, v_cut - 0.05), color=SLATE, size=7)
+    ax.set_xlim(0, 172); ax.set_ylim(2.68, 4.02)
+    ax.set_xlabel("specific capacity (mAh g$^{-1}$)"); ax.set_ylabel("voltage (V)")
+    ax.set_title("Voltage curves", pad=8)
+    ax.legend(loc="upper right", fontsize=6.6, frameon=False, handlelength=1.6, labelspacing=0.7,
+              borderaxespad=0.0, handletextpad=0.5)
+    axin = ax.inset_axes([0.09, 0.155, 0.43, 0.315])
+    for k, Qi in enumerate(Q):
+        qz = np.linspace(69, 79, 1500)
+        axin.plot(qz, v_dis(qz / Qi), color=TEAL if k == rep else MIST, lw=1.6 if k == rep else 1.1)
+    zoom = (q_all > 69) & (q_all < 79)
+    axin.plot(q_all[zoom], v_avg[zoom], "--", color=AMBER, lw=1.5)
+    axin.set_xlim(69, 79); axin.set_ylim(3.40, 3.80)
+    axin.set_xticks([70, 74, 78]); axin.set_yticks([3.5, 3.7])
+    axin.tick_params(labelsize=6, length=2, pad=1.5)
+    axin.set_title("plateau change, enlarged", fontsize=6.6, pad=3, color=GRAPHITE)
+    ax.add_patch(Rectangle((69, 3.40), 10, 0.40, fc="none", ec=SLATE, lw=0.7))
+
+    # (b) capacity against cycle
+    n = np.arange(1, 101)
+    fade = np.array([9e-4, 6e-4, 5e-4])            # fraction per cycle, one value per cell
+    Qn = Q[:, None] * (1 - fade[:, None] * (n - 1))
+    m, s_ = Qn.mean(axis=0), Qn.std(axis=0, ddof=1)
+    ax2.fill_between(n, m - s_, m + s_, color=TEAL, alpha=0.18, lw=0, label="± SD")
+    for k in range(3):
+        ax2.plot(n, Qn[k], color=SLATE, lw=0.8, label="each cell" if k == 0 else None)
+    ax2.plot(n, m, color=TEAL, lw=1.9, label="mean")
+    note(ax2, f"cycle 1:\n{m[0]:.0f} ± {s_[0]:.0f} mAh g$^{{-1}}$\n(n = 3)", (4, 160.5), size=7, va="center")
+    note(ax2, f"cycle 100:\n{m[-1]:.0f} ± {s_[-1]:.0f}", (97, 124.5), size=7, ha="right")
+    ax2.set_xlim(0, 101); ax2.set_ylim(118, 166)
+    ax2.set_xlabel("cycle number"); ax2.set_ylabel("capacity (mAh g$^{-1}$)")
+    ax2.set_title("Capacity against cycle", pad=8)
+    ax2.legend(loc="lower left", fontsize=6.6, frameon=False, handlelength=1.6, borderaxespad=0.3)
+
+    # (c) rate summary
+    rates = ["0.2C", "0.5C", "1C", "2C"]
+    base = np.array([1.00, 0.95, 0.88, 0.76])
+    tilt = np.array([-0.012, 0.0, 0.008])          # how each cell departs from the others as the rate rises
+    Qr = Q[:, None] * (base[None, :] + tilt[:, None] * np.arange(4)[None, :])
+    mr, sr = Qr.mean(axis=0), Qr.std(axis=0, ddof=1)
+    x = np.arange(4)
+    ax3.bar(x, mr, width=0.62, color=TEAL, alpha=0.28, ec=TEAL, lw=0.9)
+    ax3.errorbar(x, mr, yerr=sr, fmt="none", ecolor=INK, elinewidth=1.0, capsize=3, capthick=1.0, zorder=4)
+    for k, dx in enumerate((-0.17, 0.0, 0.17)):
+        ax3.plot(x + dx, Qr[k], "o", color=AMBER, mec=INK, mew=0.6, ms=4.2, zorder=5)
+    ax3.set_xticks(x); ax3.set_xticklabels(rates)
+    ax3.set_xlim(-0.6, 3.6); ax3.set_ylim(0, 178)
+    ax3.set_xlabel("rate"); ax3.set_ylabel("capacity (mAh g$^{-1}$)")
+    ax3.set_title("Rate summary", pad=8)
+    note(ax3, "bar = mean, error bar = SD,\npoints = the three cells", (-0.45, 168), size=6.8, va="center")
+    print(f"    cycle 100: {m[-1]:.1f} ± {s_[-1]:.1f} mAh/g;  2C: {mr[-1]:.1f} ± {sr[-1]:.1f} mAh/g")
+    save(fig, "cells-reporting.png")
+
+
 FIGURES = {"gitt": fig_gitt, "pitt": fig_pitt, "gcd": fig_gcd, "cv": fig_cv, "eis": fig_eis, "map": fig_map,
-           "shapes": fig_shapes, "md": fig_md}
+           "shapes": fig_shapes, "md": fig_md, "cells": fig_cells}
 
 
 def main():
