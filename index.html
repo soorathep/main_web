@@ -7,7 +7,7 @@ layout: null
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SKH Research Group — Energy Storage Innovation Laboratory, Chulalongkorn University</title>
-<meta name="description" content="Energy Storage Innovation Laboratory at Chulalongkorn University. Zinc, sodium, magnesium, and flow batteries studied through the Coordination–Transport–Interface framework, with operando synchrotron characterization. Led by Assoc. Prof. Dr. Soorathep Kheawhom.">
+<meta name="description" content="Energy Storage Innovation Laboratory at Chulalongkorn University. We study why zinc-ion, sodium-ion and aqueous organic flow batteries fail, through the Coordination–Transport–Interface framework and operando synchrotron characterization. Led by Assoc. Prof. Dr. Soorathep Kheawhom.">
 <meta name="author" content="Soorathep Kheawhom">
 <link rel="canonical" href="https://www.skhgroup.net/">
 <meta name="theme-color" content="#0E3B5C">
@@ -18,7 +18,7 @@ layout: null
 <meta property="og:site_name" content="SKH Research Group">
 <meta property="og:url" content="https://www.skhgroup.net/">
 <meta property="og:title" content="Durability is a chain, not a number.">
-<meta property="og:description" content="Non-lithium battery research at Chulalongkorn University: zinc, sodium, magnesium, and flow chemistries read through coordination, transport, and interface. 348 Scopus-indexed documents, h-index 48.">
+<meta property="og:description" content="Non-lithium battery research at Chulalongkorn University: zinc-ion, sodium-ion and aqueous organic flow batteries read through coordination, transport and interface. 348 Scopus-indexed documents, h-index 48.">
 <meta property="og:image" content="https://www.skhgroup.net/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -175,9 +175,10 @@ layout: null
         <a class="home-text-link" href="#recognition">All {{ site.data.covers | size }} covers and captions <span aria-hidden="true">→</span></a>
       </div>
       <ul class="home-cover-strip">
+        {% assign webp_paths = site.static_files | where: "extname", ".webp" | map: "path" | join: "|" %}
         {% for c in site.data.covers limit: 4 %}
         <li>
-          <img src="{{ '/covers/' | append: c.file | relative_url }}" alt="{{ c.alt }}" loading="lazy">
+          {% assign cw = c.file | replace: ".jpg", ".webp" %}{% capture cwp %}covers/{{ cw }}{% endcapture %}<picture>{% if webp_paths contains cwp %}<source srcset="{{ '/covers/' | append: cw | relative_url }}" type="image/webp">{% endif %}<img src="{{ '/covers/' | append: c.file | relative_url }}" alt="{{ c.alt }}" loading="lazy"></picture>
           <p>{{ c.journal }} <span>· {{ c.year }}</span></p>
         </li>
         {% endfor %}
@@ -758,7 +759,7 @@ layout: null
       <div class="covers" style="margin-bottom:70px">
         {% for c in site.data.covers %}
         <figure class="cover">
-          <img src="covers/{{ c.file }}" alt="{{ c.alt }}" loading="lazy">
+          {% assign cw = c.file | replace: ".jpg", ".webp" %}{% capture cwp %}covers/{{ cw }}{% endcapture %}<picture>{% if webp_paths contains cwp %}<source srcset="{{ '/covers/' | append: cw | relative_url }}" type="image/webp">{% endif %}<img src="{{ '/covers/' | append: c.file | relative_url }}" alt="{{ c.alt }}" loading="lazy"></picture>
           <figcaption><span class="j">{{ c.journal }}</span><span class="m">{{ c.meta }}</span>{% if c.title %}<span class="t">{{ c.title }}</span>{% endif %}</figcaption>
         </figure>
         {% endfor %}

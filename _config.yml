@@ -17,6 +17,13 @@ defaults:
     values: {sitemap: false}
   - scope: {path: "teaching/2105603/slides-2027"}
     values: {sitemap: false}
+  # Course figures, downloads and vendored libraries are not landing pages.
+  - scope: {path: "teaching/2105603/figures"}
+    values: {sitemap: false}
+  - scope: {path: "teaching/2105603/files"}
+    values: {sitemap: false}
+  - scope: {path: "teaching/2105603/site_libs"}
+    values: {sitemap: false}
 
 plugins:
   - jekyll-feed      # /feed.xml
