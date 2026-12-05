@@ -161,8 +161,8 @@ Interfacial kinetics, ohmic drop or geometry can also distort the apparent D.
 6. **Cautionary reading:** E. Deiss, "Spurious chemical diffusion coefficients of Li⁺ in electrode
    materials evaluated with GITT," *Electrochim. Acta* 50, 2927–2932 (2005),
    https://doi.org/10.1016/j.electacta.2004.11.042, and E. Deiss, "Spurious potential dependence of
-   diffusion coefficients in Li⁺ insertion electrodes measured with PITT," *Electrochim. Acta* (2002),
-   pp. 4027–4034 — why the absolute numbers can be wrong.
+   diffusion coefficients in Li⁺ insertion electrodes measured with PITT," *Electrochim. Acta* 47,
+   4027–4034 (2002) — why the absolute numbers can be wrong.
 7. K. J. Griffith, C. P. Grey et al., *Nature* 559, 556 (2018) — a clean example of measuring and
    interpreting fast solid-state diffusion.
 8. **BioLogic Application Note 70** — practical setup of EIS / PITT / GITT on a potentiostat.
