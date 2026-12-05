@@ -750,8 +750,53 @@ def fig_cells():
     save(fig, "cells-reporting.png")
 
 
+# ───────────────────────── 10. Lab palette: what it looks like in use ─────────────────────────
+def fig_palette():
+    """Three small plots drawn with labpalette.py only: the colour cycle, the teal ramp, the diverging ramp."""
+    names = lp.CAT_NAMES[:4]
+    print("  palette in use")
+    for name, want in zip(names, ("teal", "amber", "rust", "skyblue")):
+        if name != want:
+            raise SystemExit("check failed: the order of the categorical colours has changed")
+    cycle = plt.rcParams["axes.prop_cycle"].by_key()["color"][:4]
+    if [c.upper() for c in cycle] != [lp.C[k].upper() for k in names]:
+        raise SystemExit("check failed: lp.apply() does not cycle teal, amber, rust, skyblue")
+    print("    check  colour cycle after lp.apply():", ", ".join(names))
+
+    fig, (ax, ax2, ax3) = plt.subplots(1, 3, figsize=(9.0, 3.2),
+                                       gridspec_kw={"width_ratios": [1.35, 1, 1], "wspace": 0.38})
+    n = np.arange(0, 201, 25)
+    nn = np.linspace(0, 200, 200)
+    groups = (("control", 1.6e-3, "o"), ("effect of interest", 0.5e-3, "s"),
+              ("3rd condition", 1.1e-3, "^"), ("4th condition", 2.3e-3, "D"))
+    k0 = groups[0][1]
+    ax.fill_between(nn, 100 * np.exp(-k0 * 1.25 * nn), 100 * np.exp(-k0 * 0.75 * nn),
+                    color=lp.C["sand"], alpha=0.55, lw=0, label="band (sand)")
+    for label, k, mk in groups:                    # no colour is named here: the cycle supplies them in order
+        ax.plot(n, 100 * np.exp(-k * n), marker=mk, ms=4, lw=1.5, label=label)
+    ax.set_xlabel("cycle number"); ax.set_ylabel("capacity retention (%)")
+    ax.set_xlim(-5, 205); ax.set_ylim(55, 103)
+    ax.set_title("Groups: colour cycle, in order", pad=8)
+    ax.legend(loc="lower left", fontsize=6.6, frameon=False, handlelength=2.2, borderaxespad=0.3)
+
+    x, y = np.meshgrid(np.linspace(-1, 1, 160), np.linspace(-1, 1, 160))
+    mag = np.exp(-((x - 0.25) ** 2 + (y + 0.15) ** 2) / 0.35)
+    im = ax2.imshow(mag, cmap=lp.cmap("teal"), vmin=0, vmax=1, origin="lower", extent=(-1, 1, -1, 1), aspect="auto")
+    ax2.set_title("Magnitude: teal ramp", pad=8)
+    fig.colorbar(im, ax=ax2, fraction=0.06, pad=0.04, ticks=[0, 0.5, 1])
+    signed = 3 * np.tanh(2.2 * x * (0.4 + y))
+    im3 = ax3.imshow(signed, cmap=lp.cmap("diverging"), vmin=-3, vmax=3, origin="lower", extent=(-1, 1, -1, 1),
+                     aspect="auto")
+    ax3.set_title("Signed: diverging ramp", pad=8)
+    fig.colorbar(im3, ax=ax3, fraction=0.06, pad=0.04, ticks=[-3, 0, 3])
+    for a in (ax2, ax3):
+        a.set_xticks([]); a.set_yticks([])
+        a.set_xlabel("variable 1"); a.set_ylabel("variable 2")
+    save(fig, "palette-in-use.png")
+
+
 FIGURES = {"gitt": fig_gitt, "pitt": fig_pitt, "gcd": fig_gcd, "cv": fig_cv, "eis": fig_eis, "map": fig_map,
-           "shapes": fig_shapes, "md": fig_md, "cells": fig_cells}
+           "shapes": fig_shapes, "md": fig_md, "cells": fig_cells, "palette": fig_palette}
 
 
 def main():
