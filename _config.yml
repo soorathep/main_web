@@ -17,6 +17,8 @@ goatcounter_code: ""
 defaults:
   - scope: {path: "", type: posts}
     values: {layout: post}
+  - scope: {path: "files"}       # the Markdown guides: GitHub Pages renders each one as a page
+    values: {layout: guide}      # (reading view, linked from /resources/ as "Read online")
 
 plugins:
   - jekyll-feed      # /feed.xml

@@ -321,10 +321,23 @@ footer h4{font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.05em;text
 .rf-get{flex:0 0 auto;font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.04em;
   color:var(--prussian);white-space:nowrap}
 .res-file:hover .rf-get{text-decoration:underline}
+.res-read{align-self:flex-end;margin:-6px 0 4px;padding:6px 4px;font-family:"IBM Plex Mono";font-size:.76rem;
+  letter-spacing:.04em;color:var(--prussian)}
 @media(max-width:600px){
   .res-file{flex-wrap:wrap;gap:10px}
   .rf-get{flex-basis:100%;text-align:right}
 }
+
+/* ---------- guides in files/ (reading view, layout: guide) ---------- */
+.guide-nav{margin:0 0 26px;color:var(--zinc)}
+.guide-body{max-width:76ch}
+.guide-body h1{font-size:clamp(1.65rem,4.4vw,2.2rem);margin:0 0 20px}
+.guide-body hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.guide-body table{display:block;max-width:100%;overflow-x:auto;font-size:.9rem}
+.guide-body th,.guide-body td{padding:8px 14px 8px 0}
+.guide-body li>ul,.guide-body li>ol{margin-top:7px;margin-bottom:0}
+.guide-body pre{font-size:.82rem;line-height:1.6}
+.guide-body p,.guide-body li{overflow-wrap:break-word}   /* long DOIs and URLs in the reading lists */
 
 /* ---------- palette how-to ---------- */
 .palette-howto{border:1px solid var(--line);border-radius:5px;background:var(--paper-2);

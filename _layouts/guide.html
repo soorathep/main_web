@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% comment %}
+  Reading view of the Markdown guides in files/. GitHub Pages renders every .md file there
+  as a page of its own (jekyll-optional-front-matter), next to the original file, and
+  _config.yml gives those pages this layout. The Resources page links to both.
+  The download link is an absolute URL on purpose: jekyll-relative-links, which GitHub Pages
+  also runs, rewrites a relative link to an .md file into a link to its rendered page.
+{% endcomment %}
+<section>
+  <p class="guide-nav mono"><a href="{{ site.baseurl }}/resources/">← Resources</a><span aria-hidden="true"> · </span><a href="{{ page.path | absolute_url }}" download>Download this file (.md)</a></p>
+  <article class="post-body guide-body">
+    {{ content }}
+  </article>
+</section>

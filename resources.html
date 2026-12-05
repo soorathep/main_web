@@ -59,6 +59,8 @@ description: Files and tools for members of the SKH Research Group — experimen
             </span>
             <span class="rf-get">Download →</span>
           </a>
+          {% assign ext = f.file | slice: -3, 3 %}
+          {% if ext == ".md" %}<a class="res-read" href="{{ site.baseurl }}/files/{{ f.file | remove: '.md' }}/" aria-label="Read online: {{ f.label | strip_html }}">Read online →</a>{% endif %}
           {% endfor %}
         </div>
         {% endif %}
