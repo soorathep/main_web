@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}SKH Research Group — Energy Storage Innovation Laboratory, Chulalongkorn University{% endif %}</title>
+{% capture home_desc %}Energy Storage Innovation Laboratory at Chulalongkorn University. We study why zinc-ion, sodium-ion and aqueous organic flow batteries fail, through the Coordination–Transport–Interface framework and operando synchrotron characterization. Led by Assoc. Prof. Dr. Soorathep Kheawhom.{% endcapture %}<meta name="description" content="{{ page.description | default: home_desc }}">
+<meta name="author" content="Soorathep Kheawhom">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta name="theme-color" content="#0E3B5C">
+<link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/favicon.png' | relative_url }}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKH Research Group">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}Durability is a chain, not a number.{% endif %}">
+<meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}Non-lithium battery research at Chulalongkorn University: zinc-ion, sodium-ion and aqueous organic flow batteries read through coordination, transport and interface. 348 Scopus-indexed documents, h-index 48.{% endif %}">
+<meta property="og:image" content="https://www.skhgroup.net/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SKH Research Group — Durability is a chain, not a number.">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}Durability is a chain, not a number.{% endif %}">
+<meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}Non-lithium battery research at Chulalongkorn University: zinc-ion, sodium-ion and aqueous organic flow batteries read through coordination, transport and interface.{% endif %}">
+<meta name="twitter:image" content="https://www.skhgroup.net/og.png">
+
+{% if page.url == '/' or page.url == '/index.html' %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "name": "SKH Research Group — Energy Storage Innovation Laboratory",
+  "url": "https://www.skhgroup.net/",
+  "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "Chulalongkorn University"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "254 Phayathai Road, Patumwan",
+    "addressLocality": "Bangkok",
+    "postalCode": "10330",
+    "addressCountry": "TH"
+  },
+  "email": "soorathep.k@chula.ac.th",
+  "telephone": "+66-2218-6893",
+  "employee": {
+    "@type": "Person",
+    "name": "Soorathep Kheawhom",
+    "jobTitle": "Associate Professor",
+    "identifier": "https://orcid.org/0000-0002-3129-2750",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Chulalongkorn University"
+    },
+    "sameAs": [
+      "https://orcid.org/0000-0002-3129-2750",
+      "https://www.scopus.com/authid/detail.uri?authorId=55897360400",
+      "https://scholar.google.com/citations?user=k_UpAnkAAAAJ"
+    ]
+  }
+}
+</script>{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<style>
+#research .rf-figure{margin:30px 0 0;color:#101c26}
+#research .rf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#research .rf-card{min-width:0;border:1px solid #ced8dc;border-radius:14px;overflow:hidden;background:#fff}
+#research .rf-head{padding:20px 22px 14px;border-top:4px solid #1b6373}
+#research .rf-card:nth-child(2) .rf-head{border-color:#aa7428}
+#research .rf-head .mono,#research .rf-cti .mono{font-size:12px;letter-spacing:.085em;text-transform:uppercase}
+#research .rf-head h3{font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.2;margin:6px 0 0;color:#102b43}
+#research .rf-card svg{display:block;width:100%;height:auto}
+#research .rf-card p{font-size:.96rem;line-height:1.6;margin:0;padding:17px 22px 21px;color:#364955}
+#research .rf-cti{margin-top:18px;border-radius:14px;padding:20px 22px;background:#102f49;color:#f3f8fb}
+#research .rf-cti .mono{color:#bdd6e7}
+#research .rf-cti ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px;padding:0;list-style:none}
+#research .rf-cti li{background:#1c4562;border-radius:8px;padding:10px 12px;line-height:1.35;font-size:.9rem}
+#research .rf-cti strong,#research .rf-cti span{display:block}
+#research .rf-cti span{color:#d3e5ef;margin-top:3px}
+#research .rf-cti a{color:#f8dc9e;text-decoration:underline}
+#research .rf-cap{font-size:.84rem;color:#51636d;margin:10px 0 0}
+@media(max-width:720px){#research .rf-grid,#research .rf-cti ol{grid-template-columns:1fr}}
+</style>
+</head>

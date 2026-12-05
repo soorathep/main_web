@@ -1,0 +1,161 @@
+<div class="page on" id="people">
+  <div class="wrap">
+    <section>
+      <div class="sec-head">
+        <div class="mono eyebrow">04 — People</div>
+        <h2>Principal Investigator</h2>
+      </div>
+
+      <div class="pi">
+        <div>
+          <img src="{{ '/img/pi.jpg' | relative_url }}" alt="Assoc. Prof. Dr. Soorathep Kheawhom" loading="lazy">
+          <div class="ids">
+            <a href="https://orcid.org/0000-0002-3129-2750">ORCID 0000-0002-3129-2750</a>
+            <a href="https://www.scopus.com/authid/detail.uri?authorId=55897360400">Scopus 55897360400</a>
+            <a href="https://scholar.google.com/citations?user=k_UpAnkAAAAJ">Google Scholar</a>
+            <a href="https://www.researcherid.com/rid/L-2683-2018">ResearcherID L-2683-2018</a>
+          </div>
+        </div>
+        <div>
+          <h3>Soorathep Kheawhom</h3>
+          <p class="role">Associate Professor, Department of Chemical Engineering, Faculty of Engineering, Chulalongkorn University</p>
+          <p style="color:var(--ink-soft)">Trained as a process systems engineer and spent a decade on robust model predictive control and multi-objective process design before moving to electrochemical energy storage in 2016. That background is why this group treats a battery as a system with a failure sequence rather than a material with a number attached to it.</p>
+
+          <div class="facts">
+            <div class="fact"><div class="k">Appointment</div><div>Associate Professor since April 2015 · Faculty member since 1997</div></div>
+            <div class="fact"><div class="k">Administration</div><div>Head, Department of Chemical Engineering, Chulalongkorn University, October 2022 – September 2026</div></div>
+            <div class="fact"><div class="k">Teaching</div><div>Optimization (graduate) · Advanced Thermodynamics (graduate)</div></div>
+            <div class="fact"><div class="k">Ph.D.</div><div>Chemical System Engineering, The University of Tokyo, 2004 — <em>Multi-criteria Process Design with Uncertainty Consideration</em></div></div>
+            <div class="fact"><div class="k">M.Eng.</div><div>Chemical System Engineering, The University of Tokyo, 2001 — <em>Environmentally Benign Process Design</em></div></div>
+            <div class="fact"><div class="k">B.Eng.</div><div>Chemical Engineering, Chulalongkorn University, 1997</div></div>
+            <div class="fact"><div class="k">Editorial boards</div><div>Korean Journal of Chemical Engineering · Frontiers in Energy Research · PLOS One · Scientific Data</div></div>
+            <div class="fact"><div class="k">Society</div><div>Fellow, Royal Society of Chemistry (FRSC), 2026 · Lifetime member, The Electrochemical Society · Member, International Society of Electrochemistry (ISE) · Founding Chair, ECS Thailand Section</div></div>
+            <div class="fact"><div class="k">Service</div><div>Grant proposal reviewer — Research Grants Council (RGC), Hong Kong, since 2018 (GRF, ECS, CRF, RFS/SRFS) · European Science Foundation (ESF): FWO (Belgium) &amp; IRIS MSCA COFUND (ULB/VUB) · ANID Fondecyt de Iniciación, Chile · Qatar National Research Fund</div></div>
+            <div class="fact"><div class="k">Research visits</div><div>Hokkaido University (Japan) · Aristotle University of Thessaloniki (Greece) · University of Girona (Spain) · The University of Tokyo (Japan) · Risø DTU (Denmark)</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head" style="margin-top:80px">
+        <div class="mono eyebrow">Current members</div>
+        <h2>Who is in the laboratory now</h2>
+      </div>
+      {% assign cur_post = site.data.people | where: "status", "current" | where: "level", "postdoc" %}
+      {% assign cur_deng = site.data.people | where: "status", "current" | where: "level", "deng" %}
+      {% assign cur_meng = site.data.people | where: "status", "current" | where: "level", "meng" %}
+      {% assign cur_total = cur_post.size | plus: cur_deng.size | plus: cur_meng.size %}
+
+      {% if cur_total > 0 %}
+        {% if cur_post.size > 0 %}
+        <h3 class="people-sub">Postdoctoral researchers</h3>
+        <div class="folk" style="margin-bottom:40px">
+          {% for p in cur_post %}
+          <figure>
+            {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
+            <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+            <span class="n">{{ p.name }}</span>
+            <span class="r">{{ p.role | default: "Postdoctoral researcher" }}{% if p.since %} · since {{ p.since }}{% endif %}</span>
+            {% if p.topic %}<span class="t">{{ p.topic }}</span>{% endif %}
+            {% if p.link %}</a>{% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if cur_deng.size > 0 %}
+        <h3 class="people-sub">Doctoral students <span class="deg">D.Eng.</span></h3>
+        <div class="folk" style="margin-bottom:40px">
+          {% for p in cur_deng %}
+          <figure>
+            {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
+            <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+            <span class="n">{{ p.name }}</span>
+            <span class="r">{{ p.role | default: "Doctoral student" }}{% if p.since %} · since {{ p.since }}{% endif %}</span>
+            {% if p.topic %}<span class="t">{{ p.topic }}</span>{% endif %}
+            {% if p.link %}</a>{% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if cur_meng.size > 0 %}
+        <h3 class="people-sub">Master's students <span class="deg">M.Eng.</span></h3>
+        <div class="folk" style="margin-bottom:40px">
+          {% for p in cur_meng %}
+          <figure>
+            {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
+            <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+            <span class="n">{{ p.name }}</span>
+            <span class="r">{{ p.role | default: "Master's student" }}{% if p.since %} · since {{ p.since }}{% endif %}</span>
+            {% if p.topic %}<span class="t">{{ p.topic }}</span>{% endif %}
+            {% if p.link %}</a>{% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% else %}
+      <div class="note" style="margin-bottom:40px">Current postdocs and students are being added here as their profiles come in.</div>
+      {% endif %}
+
+      <div class="sec-head">
+        <div class="mono eyebrow">Alumni</div>
+        <h2>Where our people went</h2>
+      </div>
+      <p class="lede" style="margin-bottom:30px">Former group members hold positions at Shinshu University, Kyushu University, Mahidol University, Thammasat University, Alliance University in India, Cellforce Group (Porsche AG) in Germany, and within Chulalongkorn University.</p>
+
+      {% assign al_post = site.data.people | where: "status", "alumnus" | where_exp: "p", "p.postdoc" | sort: "postdoc" | reverse %}
+      {% if al_post.size > 0 %}
+      <h3 class="people-sub">Postdoctoral researchers</h3>
+      <div class="folk" style="margin-bottom:40px">
+        {% for p in al_post %}
+        <figure>
+          {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
+          <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+          <span class="n">{{ p.name }}</span>
+          <span class="r">Postdoc · {{ p.postdoc }}{% if p.deng %} · D.Eng. {{ p.deng }} here{% endif %}</span>
+          {% if p.now %}<span class="t" style="color:var(--prussian)">Now · {{ p.now }}</span>{% else %}<span class="t">Chulalongkorn University</span>{% endif %}
+          {% if p.link %}</a>{% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% assign al_deng = site.data.people | where_exp: "p", "p.deng" | sort: "deng" | reverse %}
+      {% if al_deng.size > 0 %}
+      <h3 class="people-sub">Doctoral graduates <span class="deg">D.Eng.</span></h3>
+      <div class="folk" style="margin-bottom:40px">
+        {% for p in al_deng %}
+        <figure>
+          {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
+          <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+          <span class="n">{{ p.name }}</span>
+          <span class="r">D.Eng. · {{ p.deng }}{% if p.postdoc %} · postdoc {{ p.postdoc }}{% endif %}</span>
+          {% if p.thesis %}<span class="t">{{ p.thesis }}</span>{% endif %}
+          {% if p.now %}<span class="t" style="color:var(--prussian)">Now · {{ p.now }}</span>{% endif %}
+          {% if p.link %}</a>{% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% assign al_meng = site.data.people | where_exp: "p", "p.meng" | sort: "meng" | reverse %}
+      {% if al_meng.size > 0 %}
+      <h3 class="people-sub">Master's graduates <span class="deg">M.Eng.</span></h3>
+      <div class="folk" style="margin-bottom:40px">
+        {% for p in al_meng %}
+        <figure>
+          {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
+          <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+          <span class="n">{{ p.name }}</span>
+          <span class="r">M.Eng. · {{ p.meng }}{% if p.deng %} · D.Eng. {{ p.deng }} here{% endif %}</span>
+          {% if p.thesis %}<span class="t">{{ p.thesis }}</span>{% endif %}
+          {% if p.now %}<span class="t" style="color:var(--prussian)">Now · {{ p.now }}</span>{% endif %}
+          {% if p.link %}</a>{% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    </section>
+  </div>
+</div>

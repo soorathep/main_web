@@ -1,0 +1,139 @@
+<div class="page on" id="home">
+  <div class="wrap">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-intro">
+        <p class="home-affiliation">Energy Storage Innovation Laboratory<br><span>Chulalongkorn University</span></p>
+        <h1 id="home-title">Durability is a chain, <em>not a number.</em></h1>
+        <p class="home-lede">We study why zinc-ion, sodium-ion and organic flow batteries fail. We combine electrochemical tests and operando synchrotron measurements to connect local coordination, transport and changes at the electrode interface.</p>
+        <div class="home-actions">
+          <a class="button" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="{{ '/people/' | relative_url }}">Meet the group</a>
+        </div>
+      </div>
+      {% assign home_activity = nil %}
+      {% for activity in site.data.activities %}
+        {% if activity.photos.size > 0 %}
+          {% assign home_activity = activity %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      {% if home_activity %}
+      <figure class="home-showcase" id="home-activity">
+        <noscript><img src="{{ '/img/activities/' | append: home_activity.photos.first | relative_url }}" alt="{{ home_activity.title | escape }}"></noscript>
+        <figcaption>
+          <span data-activity-caption>{{ home_activity.title | escape }}{% if home_activity.date %} · {{ home_activity.date | escape }}{% endif %}</span>
+          <a href="{{ '/activities/' | relative_url }}">View photos <span aria-hidden="true">→</span></a>
+        </figcaption>
+      </figure>
+      <template id="home-activity-albums">
+        {% for activity in site.data.activities %}
+          {% if activity.photos.size > 0 %}
+          <div data-title="{{ activity.title | escape }}" data-date="{{ activity.date | escape }}">
+            {% for photo in activity.photos %}
+            <img src="{{ '/img/activities/' | append: photo | relative_url }}" alt="{{ activity.title | escape }}">
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% endfor %}
+      </template>
+      <script src="{{ '/assets/home-activities.js' | relative_url }}?v=20261116"></script>
+      {% endif %}
+    </section>
+
+    <section class="home-method" aria-labelledby="home-method-title">
+      <div class="home-method-head">
+        <div>
+          <p class="home-kicker">Our framework</p>
+          <h2 id="home-method-title">Coordination, transport and interface</h2>
+        </div>
+        <svg class="spectrum" viewBox="0 0 1120 150" preserveAspectRatio="none" aria-hidden="true">
+          <line class="axis" x1="0" y1="75" x2="1120" y2="75"></line>
+          <path id="exafs" d=""></path>
+        </svg>
+      </div>
+      <ol class="home-chain">
+        <li>
+          <div class="home-chain-head"><span aria-hidden="true">C</span><h3>Coordination</h3></div>
+          <p>Which species surround the working ion, and how much free solvent remains available to react?</p>
+        </li>
+        <li>
+          <div class="home-chain-head"><span aria-hidden="true">T</span><h3>Transport</h3></div>
+          <p>How do transference number and ionic conductivity change with temperature?</p>
+        </li>
+        <li>
+          <div class="home-chain-head"><span aria-hidden="true">I</span><h3>Interface</h3></div>
+          <p>How do interfacial resistance, fracture energy and sensitivity to stack pressure shape cell lifetime?</p>
+        </li>
+      </ol>
+      <a class="home-text-link" href="{{ '/research/#cti' | relative_url }}">Read the CTI framework <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="home-covers" aria-labelledby="home-covers-title">
+      <div class="home-section-head">
+        <h2 id="home-covers-title">Journal covers</h2>
+        <a class="home-text-link" href="{{ '/publications/#recognition' | relative_url }}">All {{ site.data.covers | size }} covers and captions <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="home-cover-strip">
+        {% assign webp_paths = site.static_files | where: "extname", ".webp" | map: "path" | join: "|" %}
+        {% for c in site.data.covers limit: 4 %}
+        <li>
+          {% assign cw = c.file | replace: ".jpg", ".webp" %}{% capture cwp %}covers/{{ cw }}{% endcapture %}<picture>{% if webp_paths contains cwp %}<source srcset="{{ '/covers/' | append: cw | relative_url }}" type="image/webp">{% endif %}<img src="{{ '/covers/' | append: c.file | relative_url }}" alt="{{ c.alt }}" loading="lazy"></picture>
+          <p>{{ c.journal }} <span>· {{ c.year }}</span></p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <div class="home-writing">
+      <section aria-labelledby="home-news-title">
+        <div class="home-section-head">
+          <h2 id="home-news-title">Lab news</h2>
+          <a class="home-text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="post-list">
+          {% assign newsposts = site.posts | where: "kind", "news" %}
+          {% for post in newsposts limit: 2 %}
+          <a class="entry" href="{{ post.url | relative_url }}">
+            <div class="d">{{ post.date | date: "%-d %b %Y" }}</div>
+            <h3>{{ post.title }}</h3>
+            <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncate: 140 }}{% endif %}</p>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section aria-labelledby="home-essays-title">
+        <div class="home-section-head">
+          <h2 id="home-essays-title">Essays</h2>
+          <a class="home-text-link" href="{{ '/essays/' | relative_url }}">All essays <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="home-writing-intro">Reflections on the research life and the craft of doing science, grouped into series.</p>
+        <div class="post-list">
+          {% assign essayposts = site.posts | where: "kind", "essay" %}
+          {% for post in essayposts limit: 2 %}
+          <a class="entry" href="{{ post.url | relative_url }}">
+            <div class="d">{{ post.date | date: "%-d %b %Y" }}{% if post.series %} · {{ post.series }}{% endif %}</div>
+            <h3>{{ post.title }}</h3>
+            <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncate: 140 }}{% endif %}</p>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <div class="home-features">
+      <section class="home-paper" aria-labelledby="home-paper-title">
+        <p class="home-kicker">Featured paper · J. Mater. Chem. A, 2026</p>
+        <h2 id="home-paper-title">Why ionic conductivity does not predict durability</h2>
+        <p>Six design rules, a minimal set of descriptors and a method for diagnosing failure in sodium batteries. When stack pressure is matched, the usual ranking of sulfide and oxide electrolytes can reverse. Pressure-assisted contact accounts for part of the sulfide advantage.</p>
+        <a class="home-text-link" href="https://doi.org/10.1039/D6TA01969B">Read the paper <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="home-leadership" aria-labelledby="home-leadership-title">
+        <p class="home-kicker">Institutional leadership</p>
+        <h2 id="home-leadership-title">Founding Chair, ECS Thailand Section</h2>
+        <p>The Board of Directors of The Electrochemical Society chartered the section on 30 May 2024 with 27 members. It is the only ECS-designated entity supporting electrochemical professionals and students in Thailand.</p>
+        <p>Organizing Chair, 19th Asian Conference on Solid State Ionics (ACSSI-19), Chulalongkorn University, 13–16 September 2026. Chair, Local Organizing Committee, MCARE 2026, Bangkok, 14–18 December 2026, the conference’s first Southeast Asian edition.</p>
+      </section>
+    </div>
+  </div>
+</div>
