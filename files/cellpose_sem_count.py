@@ -74,7 +74,7 @@ try:
     lp.apply()
     C = lp.C
 except ImportError:  # palette file not found: fall back to plain matplotlib
-    C = {"teal": "#0F6E6B", "amber": "#E29A2D", "graphite": "#333F4A",
+    C = {"teal": "#0F6E6B", "amber": "#C98617", "graphite": "#333F4A",
          "slate": "#66727C", "sand": "#DFC98F"}
 
 

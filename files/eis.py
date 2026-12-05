@@ -134,7 +134,7 @@ def plot_nyquist_bode(f, Z, arcs=None, save="eis_drt_example.png"):
     try:
         import labpalette as lp; lp.apply(); teal, amber = lp.C["teal"], lp.C["amber"]
     except Exception:
-        teal, amber = "#0F6E6B", "#E29A2D"
+        teal, amber = "#0F6E6B", "#C98617"
     ncol = 3 if arcs is not None else 2
     fig, ax = plt.subplots(1, ncol, figsize=(3.2 * ncol, 3.2))
 

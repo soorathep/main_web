@@ -12,21 +12,21 @@ readable for colour-blind readers and in greyscale.
 ---
 
 ```
-====  LAB FIGURE PALETTE — follow exactly  ====
+====  LAB FIGURE PALETTE v2.0 — follow exactly  ====
 
 You are producing a scientific figure for our laboratory. Use ONLY the palette below.
 Do not invent colours, do not use matplotlib/Excel defaults, never use a rainbow/jet
 colormap, and never use a red–green pair.
 
 CATEGORICAL COLOURS — use strictly in this order (the order is accessibility-optimised):
-  1 teal     #0F6E6B   control / baseline / untreated / reference
-  2 amber    #E29A2D   the effect of interest (treatment, mutant, the main result)
-  3 rust     #BE654C   third condition
-  4 skyblue  #5A91BE   fourth condition
-  5 sage     #83A462   fifth condition
-  6 plum     #995A90   sixth condition
+  1 teal     #0F6E6B   control / baseline / unmodified / reference
+  2 amber    #C98617   the effect of interest (the modified material or condition, the main result)
+  3 rust     #953725   third condition
+  4 skyblue  #508BBE   fourth condition
+  5 sage     #677D47   fifth condition
+  6 plum     #6F3074   sixth condition
   7 graphite #333F4A   (also a neutral) extra category only if unavoidable
-  8 sand     #DFC98F   fills / confidence bands / shaded regions
+  8 sand     #DFC98F   fills / confidence bands / shaded regions (never lines or text)
 For N groups use the first N colours. Never pick from the middle of the list.
 
 NEUTRALS — all non-data ink (never pure black):

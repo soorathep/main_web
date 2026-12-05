@@ -170,7 +170,7 @@ def plot_fit(f, Z, res, save="eis-fit-example.png"):
     try:
         import labpalette as lp; lp.apply(); teal, amber, rust = lp.cat(3)
     except Exception:
-        teal, amber, rust = "#0F6E6B", "#E29A2D", "#BE654C"
+        teal, amber, rust = "#0F6E6B", "#C98617", "#953725"
     Zf = res["Zfit"]
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
     ax[0].plot(Z.real, -Z.imag, "o", color=teal, ms=3, label="data")

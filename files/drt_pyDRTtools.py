@@ -190,7 +190,7 @@ def plot_drt(tau, gamma, lam, peaks, scan=None, k=None, how="L-curve", save="drt
         import labpalette as lp; lp.apply()
         teal, amber, ink, slate = lp.C["teal"], lp.C["amber"], lp.C["ink"], lp.C["slate"]
     except Exception:
-        teal, amber, ink, slate = "#0F6E6B", "#E29A2D", "#1C242B", "#66727C"
+        teal, amber, ink, slate = "#0F6E6B", "#C98617", "#1C242B", "#66727C"
 
     if scan is None:
         fig, ax = plt.subplots(figsize=(5.4, 3.6))

@@ -126,7 +126,7 @@ def plot_gcd(save="gcd_example.png"):
     try:
         import labpalette as lp; lp.apply(); teal, amber = lp.C["teal"], lp.C["amber"]
     except Exception:
-        teal, amber = "#0F6E6B", "#E29A2D"
+        teal, amber = "#0F6E6B", "#C98617"
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
     q, Vc, Vd = _profile()
     ax[0].plot(q, Vc, color=teal, lw=1.3, label="charge")

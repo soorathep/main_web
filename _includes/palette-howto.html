@@ -4,11 +4,11 @@
     <div class="ph-label">Categorical — for discrete groups, used strictly in this order</div>
     <div class="ph-swatches">
       <div class="ph-sw"><span class="ph-chip" style="background:#0F6E6B"></span><b>teal</b><code>#0F6E6B</code><em>control / baseline</em></div>
-      <div class="ph-sw"><span class="ph-chip" style="background:#E29A2D"></span><b>amber</b><code>#E29A2D</code><em>the effect of interest</em></div>
-      <div class="ph-sw"><span class="ph-chip" style="background:#BE654C"></span><b>rust</b><code>#BE654C</code><em>3rd condition</em></div>
-      <div class="ph-sw"><span class="ph-chip" style="background:#5A91BE"></span><b>skyblue</b><code>#5A91BE</code><em>4th condition</em></div>
-      <div class="ph-sw"><span class="ph-chip" style="background:#83A462"></span><b>sage</b><code>#83A462</code><em>5th condition</em></div>
-      <div class="ph-sw"><span class="ph-chip" style="background:#995A90"></span><b>plum</b><code>#995A90</code><em>6th condition</em></div>
+      <div class="ph-sw"><span class="ph-chip" style="background:#C98617"></span><b>amber</b><code>#C98617</code><em>the effect of interest</em></div>
+      <div class="ph-sw"><span class="ph-chip" style="background:#953725"></span><b>rust</b><code>#953725</code><em>3rd condition</em></div>
+      <div class="ph-sw"><span class="ph-chip" style="background:#508BBE"></span><b>skyblue</b><code>#508BBE</code><em>4th condition</em></div>
+      <div class="ph-sw"><span class="ph-chip" style="background:#677D47"></span><b>sage</b><code>#677D47</code><em>5th condition</em></div>
+      <div class="ph-sw"><span class="ph-chip" style="background:#6F3074"></span><b>plum</b><code>#6F3074</code><em>6th condition</em></div>
       <div class="ph-sw"><span class="ph-chip" style="background:#333F4A"></span><b>graphite</b><code>#333F4A</code><em>axes, ticks, text</em></div>
       <div class="ph-sw"><span class="ph-chip" style="background:#DFC98F"></span><b>sand</b><code>#DFC98F</code><em>fills / CI bands</em></div>
     </div>
@@ -64,6 +64,7 @@ ax.imshow(Z, cmap=lp.cmap("teal"))</pre>
         <li>Use categorical colours <b>in order</b>; add marker shape or line style beyond 4 groups.</li>
         <li>Axes and text in <b>graphite</b> (#333F4A) — never pure black; gridlines in mist.</li>
         <li>Categorical for groups, ramps for continuous. Centre the diverging ramp on zero.</li>
+        <li>Sand, mist and paper are for fills and backgrounds only, never for lines or text.</li>
       </ul>
     </div>
   </div>
@@ -78,5 +79,5 @@ ax.imshow(Z, cmap=lp.cmap("teal"))</pre>
     has its own marker, so the plot still reads in greyscale. Synthetic data.</figcaption>
   </figure>
 
-  <p class="ph-more">Full rationale, accessibility validation, and setup for R, Illustrator, LaTeX and CSS are in the style guide below.</p>
+  <p class="ph-more">Version 2.0 (December 2026): every data colour, teal to plum, now has at least 3:1 contrast on a white background; the style guide lists what changed from version 1.0. Full rationale, accessibility validation, and setup for R, Illustrator, LaTeX and CSS are in the style guide below.</p>
 </div>

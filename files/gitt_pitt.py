@@ -217,7 +217,7 @@ def plot_pitt(steps, E, D, save="pitt_example.png"):
     try:
         import labpalette as lp; lp.apply(); teal, amber = lp.C["teal"], lp.C["amber"]
     except Exception:
-        teal, amber = "#0F6E6B", "#E29A2D"
+        teal, amber = "#0F6E6B", "#C98617"
     s = steps[len(steps) // 2]                       # a representative step
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
     ax[0].plot(s["t"], np.log(np.abs(s["I"])), color=teal, lw=1, label="measured current")
@@ -290,7 +290,7 @@ def plot_gitt(t, I, V, soc, D, save="gitt_example.png", soc_in=None, D_in=None):
     try:
         import labpalette as lp; lp.apply(); teal, amber = lp.C["teal"], lp.C["amber"]
     except Exception:
-        teal, amber = "#0F6E6B", "#E29A2D"
+        teal, amber = "#0F6E6B", "#C98617"
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
     ax[0].plot(t / 3600.0, V, color=teal, lw=1.2)
     ax[0].set_xlabel("time (h)"); ax[0].set_ylabel("voltage (V)")

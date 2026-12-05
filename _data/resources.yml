@@ -168,15 +168,15 @@
         The colour system for every figure we publish: papers, theses, posters, and slides.
         Drawing every figure from the same colours — in the same order and with the same
         meanings — is what makes our output recognisable, and it keeps figures readable for
-        colour-blind readers and in greyscale, which most journals require. Start with the
+        colour-blind readers and in greyscale, which many journals ask for. Start with the
         style guide, pin up the reference sheet, and apply it with the Python module or the
         AI prompt.
       files:
-        - label: Style guide
+        - label: Style guide (v2.0)
           file: lab_palette_guide.pdf
           kind: PDF
           desc: Full specification — exact colour values, semantic roles, accessibility validation, and per-tool setup (Python, R, Illustrator, LaTeX, CSS).
-        - label: Reference sheet
+        - label: Reference sheet (v2.0)
           file: lab_palette_sheet.pdf
           kind: PDF
           desc: One-page swatch card with every value and rule — print it and pin it up by your desk.

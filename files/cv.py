@@ -133,7 +133,7 @@ def plot_cv(save="cv_example.png"):
     try:
         import labpalette as lp; lp.apply(); cyc = lp.cat(5); amber = lp.C["amber"]; teal = lp.C["teal"]
     except Exception:
-        cyc = ["#0F6E6B", "#E29A2D", "#BE654C", "#5A91BE", "#83A462"]; amber = "#E29A2D"; teal = "#0F6E6B"
+        cyc = ["#0F6E6B", "#C98617", "#953725", "#508BBE", "#677D47"]; amber = "#C98617"; teal = "#0F6E6B"
     rates = np.array([0.01, 0.02, 0.05, 0.1, 0.2])              # V/s
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
     ip_list = []

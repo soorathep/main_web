@@ -21,7 +21,8 @@
 """
 labpalette.py — Teal–Amber Lab Palette for matplotlib / seaborn
 ================================================================
-Publication figure colour system v1.0 · CVD-safe, greyscale-separable.
+Publication figure colour system v2.0 · CVD-checked, greyscale-separable,
+every data colour (teal to plum) at least 3:1 against white.
 
 The whole point of this module is consistency: every figure the laboratory
 produces should be drawn from the same colours, with the same meanings, so that
@@ -34,10 +35,10 @@ Quick start
     lp.apply()                                  # house style (colours, fonts, 600 dpi)
 
     ax.plot(x, y1, label="control")             # cycles teal, amber, rust, ...
-    ax.plot(x, y2, label="treated")
+    ax.plot(x, y2, label="modified")
 
-    lp.cat(4)                                    # ['#0F6E6B', '#E29A2D', '#BE654C', '#5A91BE']
-    lp.C["amber"]                                # '#E29A2D'
+    lp.cat(4)                                    # ['#0F6E6B', '#C98617', '#953725', '#508BBE']
+    lp.C["amber"]                                # '#C98617'
 
     ax.imshow(Z, cmap=lp.cmap("teal"))           # sequential magnitude
     ax.imshow(D, cmap=lp.cmap("diverging"),      # signed, centred on zero
@@ -48,22 +49,28 @@ Quick start
 
 Semantic roles (fix these across every figure)
 ----------------------------------------------
-    teal    control / baseline / untreated / reference
-    amber   the effect of interest (treatment, mutant, the result the figure is about)
+    teal    control / baseline / unmodified / reference
+    amber   the effect of interest (the modified material, treatment or condition
+            the figure is about)
     rust    third condition        skyblue  fourth condition
     sage    fifth condition        plum     sixth condition
     graphite  axes, ticks, text, reference lines — never pure black
-    sand    confidence bands, shaded fills, non-data backgrounds
+    sand    confidence bands, shaded fills, non-data backgrounds (below 3:1:
+            never for lines, markers or text)
+
+Version 2.0 (2026) re-tuned amber, rust, skyblue, sage and plum so that each
+data colour reaches 3:1 contrast against white; teal, graphite, sand, the
+neutrals and the ramps are unchanged. Figures made with v1.0 need not be redrawn.
 """
 
 from matplotlib.colors import LinearSegmentedColormap
 
-__version__ = "1.0"
+__version__ = "2.0"
 
 # ── Categorical colours — USE IN THIS ORDER (the order encodes the CVD optimisation) ──
 CAT_NAMES = ["teal", "amber", "rust", "skyblue", "sage", "plum", "graphite", "sand"]
-CATEGORICAL = ["#0F6E6B", "#E29A2D", "#BE654C", "#5A91BE",
-               "#83A462", "#995A90", "#333F4A", "#DFC98F"]
+CATEGORICAL = ["#0F6E6B", "#C98617", "#953725", "#508BBE",
+               "#677D47", "#6F3074", "#333F4A", "#DFC98F"]
 
 # ── Neutrals — carry all non-data ink ──
 NEUTRALS = {
