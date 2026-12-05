@@ -9,10 +9,10 @@ url: "https://www.skhgroup.net"
 
 permalink: /news/:year/:month/:day/:title/
 
-# Visitor analytics (GoatCounter, no cookies). Leave empty to keep it off.
-# After creating a site at goatcounter.com, put its code here, e.g. "skhgroup"
-# for https://skhgroup.goatcounter.com
-goatcounter_code: ""
+# Visitor analytics (Cloudflare Web Analytics, no cookies). Leave empty to keep it off.
+# Cloudflare dashboard > Web Analytics > Add a site > www.skhgroup.net > Manage site,
+# then copy only the token from the JS snippet: data-cf-beacon='{"token": "THIS PART"}'
+cloudflare_analytics_token: ""
 
 defaults:
   - scope: {path: "", type: posts}

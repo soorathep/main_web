@@ -1,2 +1,5 @@
-{% comment %} Cookie-free visitor counts (GoatCounter). Stays off until goatcounter_code is set in _config.yml. {% endcomment %}
-{% if site.goatcounter_code and site.goatcounter_code != "" %}<script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>{% endif %}
+{% comment %} Cloudflare Web Analytics: no cookies, no local storage. Stays off until cloudflare_analytics_token is set in _config.yml.
+The site is served by GitHub Pages and is not proxied through Cloudflare, so the beacon is added here by hand
+(Cloudflare's "manual" setup). If the domain is ever proxied through Cloudflare with automatic setup on,
+empty the token here so visits are not counted twice. {% endcomment %}
+{% if site.cloudflare_analytics_token and site.cloudflare_analytics_token != "" %}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_analytics_token }}"}'></script>{% endif %}
