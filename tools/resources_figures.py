@@ -292,6 +292,7 @@ def fig_gcd():
     note(ax, "discharge", (t_ch / 60 + 27, 3.95), color=INK, size=8, ha="left")
     note(ax, "q = I·Δt$_{dis}$ / (3.6·m)\nCE = Δt$_{dis}$ / Δt$_{ch}$\n(same I in both halves)", (3, 4.06), size=7.5)
     note(ax, "area down to 0 V = ∫V dt\nE = I·∫V dt / (3.6·m)\nV̄ = E / q", (t_ch / 60 + 9, 2.98), size=7.5)
+    note(ax, "with I in A, Δt in s, m in g:\nq in mAh g⁻¹, E in mWh g⁻¹", (11.5, 2.93), color=SLATE, size=7)
     ax.set_xlim(-3, (t_ch + t_dis) / 60 + 4)
     ax.set_ylim(v_lo - 0.22, ya + 0.20)
     ax.set_xlabel("time (min)")
@@ -400,14 +401,14 @@ def fig_cv():
     ax.set_ylim(ymin, ymax)
     ax.set_xlabel("E (V vs reference)")
     ax.set_ylabel("i (µA)")
-    ax.set_title("Reading one voltammogram (reversible couple, 50 mV/s)", pad=8)
+    ax.set_title("Reading one voltammogram (reversible couple, 50 mV s$^{-1}$)", pad=8)
 
     mv = 1e3 * rates
     ax2.loglog(mv, uA * ip, "o", color=TEAL, ms=5, zorder=3, label=f"diffusion-controlled: b = {b:.2f}")
     ax2.loglog(mv, uA * ip, color=TEAL, lw=1.2)
     ref = uA * ip[0] * (rates / rates[0])
     ax2.loglog(mv, ref, "--", color=AMBER, lw=1.4, label="surface-controlled: b = 1")
-    ax2.set_xlabel("scan rate v (mV/s)")
+    ax2.set_xlabel("scan rate v (mV s$^{-1}$)")
     ax2.set_ylabel("i$_p$ (µA)")
     ax2.set_title("b-value: slope of log i$_p$ against log v", pad=8)
     ax2.legend(fontsize=7, loc="upper left", frameon=False)
@@ -468,8 +469,9 @@ def fig_eis():
     note(ax, "R$_{ct}$ = diameter of the arc", (Rs + Rct / 2, yd - 4.0), ha="center")
     za = Zf[ja]
     ax.plot([za.real], [-za.imag], "o", color=AMBER, mec=INK, mew=0.7, ms=6.5, zorder=5)
-    note(ax, f"apex of the arc: f = {f_apex:.1f} Hz\nτ = 1/(2πf) = {1e3 / (2 * np.pi * f_apex):.0f} ms\nC$_{{dl}}$ = τ / R$_{{ct}}$",
-         (za.real, -za.imag - 4.0), ha="center", va="top")
+    f_shown = round(float(f_apex), 1)             # the text shows one decimal; τ is computed from that value
+    note(ax, f"apex of the arc: f = {f_shown:.1f} Hz\nτ = 1/(2πf) = {1e3 / (2 * np.pi * f_shown):.0f} ms\nC$_{{dl}}$ = τ / R$_{{ct}}$",
+         (za.real + 1.5, -za.imag - 4.6), ha="center", va="top")
     note(ax, "diffusion (Warburg):\nline at about 45°", (77, 31.5), ha="center", va="center", color=INK)
     ax.annotate("", xy=(62, 38.5), xytext=(12, 38.5),
                 arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=0.9, mutation_scale=9))
@@ -637,20 +639,24 @@ def fig_shapes():
 # ───────────────────────── 8. Molecular simulation: the path through the validation gate ─────────────────────────
 def fig_md():
     """A diagram of the workflow that the Molecular simulation panel describes; it adds nothing to that text."""
-    fig, ax = plt.subplots(figsize=(9.0, 3.3))
-    ax.set_xlim(0, 100); ax.set_ylim(0, 10); ax.axis("off")
-    gap = 2.4
-    w = _flow(ax, ("QUESTION\n\nwhich descriptor\nlinks structure,\ntransport and\nthe measured\nresponse?",
-                   "BUILD THE MODEL\n\nsimulation box\n(Packmol); every\nparameter traced\nto a primary\nsource",
-                   "VALIDATION GATE\n\ndensity,\nion–solvent\ndistances,\ncoordination, RDF,\ndiffusion, and\ncomparison with\nexperiment",
-                   "PRODUCTION\n\nGROMACS or\nLAMMPS on\ncloud GPUs",
-                   "DESCRIPTORS\n\ncoordination,\ntransport,\ninterface\n(the CTI chain)",
-                   "COMPARE\n\nwith EIS/DRT,\nRaman, XAS and\nelectrochemical\ndata"),
-              y=6.2, h=6.4, gap=gap, size=6.9, highlight=2)
+    fig, ax = plt.subplots(figsize=(9.0, 3.0))
+    ax.set_xlim(0, 100); ax.set_ylim(1.0, 10); ax.axis("off")
+    gap, yc, h = 2.4, 6.5, 5.8
+    steps = (("QUESTION", "which descriptor\nlinks structure,\ntransport and\nthe measured\nresponse?"),
+             ("BUILD THE MODEL", "simulation box\n(Packmol); every\nparameter traced\nto a primary\nsource"),
+             ("VALIDATION GATE", "density,\nion–solvent\ndistances,\ncoordination, RDF,\ndiffusion, and\ncomparison with\nexperiment"),
+             ("PRODUCTION", "GROMACS or\nLAMMPS on\ncloud GPUs"),
+             ("DESCRIPTORS", "coordination,\ntransport,\ninterface:\nthe CTI chain"),
+             ("COMPARE", "with EIS/DRT,\nRaman, XAS and\nelectrochemical\ndata"))
+    w = _flow(ax, [""] * len(steps), y=yc, h=h, gap=gap, highlight=2)
+    for k, (head, body) in enumerate(steps):       # same heading line and same first text line in every box
+        xc = 0.5 + k * (w + gap) + w / 2
+        ax.text(xc, yc + h / 2 - 0.80, head, fontsize=6.7, fontweight="bold", color=INK, ha="center", va="center")
+        ax.text(xc, yc + h / 2 - 1.55, body, fontsize=6.9, color=INK, ha="center", va="top", linespacing=1.3)
     x0 = 0.5
     xb = x0 + 1 * (w + gap) + w / 2                # centre of "build the model"
     xg = x0 + 2 * (w + gap) + w / 2                # centre of the gate
-    yb = 6.2 - 6.4 / 2
+    yb = yc - h / 2
     ax.plot([xg, xg, xb], [yb, yb - 1.25, yb - 1.25], color=AMBER, lw=1.3, solid_capstyle="butt")
     ax.annotate("", xy=(xb, yb), xytext=(xb, yb - 1.3),
                 arrowprops=dict(arrowstyle="-|>", color=AMBER, lw=1.3, shrinkA=0, shrinkB=0, mutation_scale=9))
@@ -779,19 +785,29 @@ def fig_palette():
     ax.set_title("Groups: colour cycle, in order", pad=8)
     ax.legend(loc="lower left", fontsize=6.6, frameon=False, handlelength=2.2, borderaxespad=0.3)
 
-    x, y = np.meshgrid(np.linspace(-1, 1, 160), np.linspace(-1, 1, 160))
-    mag = np.exp(-((x - 0.25) ** 2 + (y + 0.15) ** 2) / 0.35)
-    im = ax2.imshow(mag, cmap=lp.cmap("teal"), vmin=0, vmax=1, origin="lower", extent=(-1, 1, -1, 1), aspect="auto")
+    # a diffraction peak that moves to lower angle during charge and back during discharge (synthetic)
+    two_theta, hours = np.linspace(18.3, 19.7, 240), np.linspace(0, 10, 200)
+    tt, hh = np.meshgrid(two_theta, hours)
+    centre = 19.25 - 0.45 * np.sin(np.pi * hh / 10) ** 2
+    inten = np.exp(-((tt - centre) ** 2) / (2 * 0.085**2))
+    change = inten - inten[0]                      # every scan minus the first scan
+    ext = (two_theta[0], two_theta[-1], hours[0], hours[-1])
+    im = ax2.imshow(inten, cmap=lp.cmap("teal"), vmin=0, vmax=1, origin="lower", extent=ext, aspect="auto")
     ax2.set_title("Magnitude: teal ramp", pad=8)
-    fig.colorbar(im, ax=ax2, fraction=0.06, pad=0.04, ticks=[0, 0.5, 1])
-    signed = 3 * np.tanh(2.2 * x * (0.4 + y))
-    im3 = ax3.imshow(signed, cmap=lp.cmap("diverging"), vmin=-3, vmax=3, origin="lower", extent=(-1, 1, -1, 1),
-                     aspect="auto")
+    cb = fig.colorbar(im, ax=ax2, fraction=0.06, pad=0.04, ticks=[0, 0.5, 1])
+    cb.set_label("normalised intensity", fontsize=7, labelpad=3)
+    im3 = ax3.imshow(change, cmap=lp.cmap("diverging"), vmin=-1, vmax=1, origin="lower", extent=ext, aspect="auto")
     ax3.set_title("Signed: diverging ramp", pad=8)
-    fig.colorbar(im3, ax=ax3, fraction=0.06, pad=0.04, ticks=[-3, 0, 3])
+    cb3 = fig.colorbar(im3, ax=ax3, fraction=0.06, pad=0.04, ticks=[-1, 0, 1])
+    cb3.set_label("change from the first scan", fontsize=7, labelpad=1)
     for a in (ax2, ax3):
-        a.set_xticks([]); a.set_yticks([])
-        a.set_xlabel("variable 1"); a.set_ylabel("variable 2")
+        a.set_xticks([18.5, 19.0, 19.5]); a.set_yticks([0, 5, 10])
+        a.set_xlabel("2θ (°)")
+    ax2.set_ylabel("time (h)")
+    ax3.set_yticklabels([])
+    if abs(float(change.max()) - 1.0) > 0.02 or abs(float(change.min()) + 1.0) > 0.02:
+        raise SystemExit("check failed: the change map no longer spans −1 to 1")
+    print(f"    check  change from the first scan spans {change.min():.2f} to {change.max():.2f}")
     save(fig, "palette-in-use.png")
 
 

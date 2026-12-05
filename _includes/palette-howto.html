@@ -38,7 +38,7 @@
       </div>
       <div class="ph-ramp">
         <span class="ph-bar" style="background:linear-gradient(90deg,#007372,#008C8B,#53A6A5,#86C0BF,#B6D9D9,#F3F0EB,#ECCF9F,#DDAD68,#CC8C36,#BA6A00,#A84500)"></span>
-        <span class="ph-rlabel">Diverging — signed values, centred on zero (log2FC, z-score)</span>
+        <span class="ph-rlabel">Diverging — signed values, centred on zero (difference map, fit residual, log2FC, z-score)</span>
       </div>
     </div>
   </div>
@@ -69,12 +69,13 @@ ax.imshow(Z, cmap=lp.cmap("teal"))</pre>
   </div>
 
   <figure class="gp-fig" style="margin:18px 0 16px">
-    <a href="{{ site.baseurl }}/img/resources/palette-in-use.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/palette-in-use.png" alt="Three example plots in the lab palette. Left: capacity retention against cycle number for four groups drawn in teal, amber, rust and sky blue, each with its own marker, and a sand-coloured band around the control. Centre: a map of a magnitude in the sequential teal ramp. Right: a map of signed values in the diverging ramp, with the neutral colour at zero." loading="lazy"></a>
+    <a href="{{ site.baseurl }}/img/resources/palette-in-use.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/palette-in-use.png" alt="Three example plots in the lab palette. Left: capacity retention against cycle number for four groups drawn in teal, amber, rust and sky blue, each with its own marker, and a sand-coloured band around the control. Centre: a diffraction peak that shifts with time, drawn as a map of normalised intensity in the sequential teal ramp. Right: the same data as the change from the first scan, drawn in the diverging ramp with the neutral colour at zero." loading="lazy"></a>
     <figcaption><b>The palette in use.</b> Drawn with <code>labpalette.py</code> alone: <code>lp.apply()</code> sets the
     style, the colour cycle gives the four groups their colours in order (teal = control, amber = the effect of
     interest), <code>lp.C["sand"]</code> fills the band, and <code>lp.cmap("teal")</code> and
-    <code>lp.cmap("diverging")</code> colour the maps. Each group also has its own marker, so the plot still reads
-    in greyscale. Synthetic data.</figcaption>
+    <code>lp.cmap("diverging")</code> colour the two maps: a diffraction peak that shifts with time (intensity, an
+    unsigned magnitude) and its change from the first scan (a signed value, centred on zero). Each group also
+    has its own marker, so the plot still reads in greyscale. Synthetic data.</figcaption>
   </figure>
 
   <p class="ph-more">Full rationale, accessibility validation, and setup for R, Illustrator, LaTeX and CSS are in the style guide below.</p>
