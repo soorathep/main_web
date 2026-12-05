@@ -9,7 +9,7 @@
   function choose(items) { return items[Math.floor(Math.random() * items.length)]; }
   function show(image, title, date) {
     image.decoding = 'async';
-    image.setAttribute('fetchpriority', 'high');
+    image.loading = 'lazy'; // The showcase now sits below the first screen.
     if (current) current.replaceWith(image);
     else figure.insertBefore(image, figure.firstChild);
     current = image;

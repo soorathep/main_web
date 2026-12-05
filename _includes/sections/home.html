@@ -10,34 +10,16 @@
           <a class="button button-secondary" href="{{ '/people/' | relative_url }}">Meet the group</a>
         </div>
       </div>
-      {% assign home_activity = nil %}
-      {% for activity in site.data.activities %}
-        {% if activity.photos.size > 0 %}
-          {% assign home_activity = activity %}
-          {% break %}
-        {% endif %}
-      {% endfor %}
-      {% if home_activity %}
-      <figure class="home-showcase" id="home-activity">
-        <noscript><img src="{{ '/img/activities/' | append: home_activity.photos.first | relative_url }}" alt="{{ home_activity.title | escape }}"></noscript>
+      <figure class="home-showcase home-science">
+        <div class="home-science-art">
+{% include figures/flow-cell.svg %}
+{% include figures/interface.svg %}
+        </div>
         <figcaption>
-          <span data-activity-caption>{{ home_activity.title | escape }}{% if home_activity.date %} · {{ home_activity.date | escape }}{% endif %}</span>
-          <a href="{{ '/activities/' | relative_url }}">View photos <span aria-hidden="true">→</span></a>
+          <span>Two research directions: organic flow batteries and electrode–electrolyte interfaces</span>
+          <a href="{{ '/research/' | relative_url }}">Our research <span aria-hidden="true">→</span></a>
         </figcaption>
       </figure>
-      <template id="home-activity-albums">
-        {% for activity in site.data.activities %}
-          {% if activity.photos.size > 0 %}
-          <div data-title="{{ activity.title | escape }}" data-date="{{ activity.date | escape }}">
-            {% for photo in activity.photos %}
-            <img src="{{ '/img/activities/' | append: photo | relative_url }}" alt="{{ activity.title | escape }}">
-            {% endfor %}
-          </div>
-          {% endif %}
-        {% endfor %}
-      </template>
-      <script src="{{ '/assets/home-activities.js' | relative_url }}?v=20261116"></script>
-      {% endif %}
     </section>
 
     <section class="home-method" aria-labelledby="home-method-title">
@@ -83,6 +65,43 @@
         {% endfor %}
       </ul>
     </section>
+
+      {% assign home_activity = nil %}
+      {% for activity in site.data.activities %}
+        {% if activity.photos.size > 0 %}
+          {% assign home_activity = activity %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      {% if home_activity %}
+    <section class="home-life" aria-labelledby="home-life-title">
+      <div class="home-life-text">
+        <p class="home-kicker">Group life</p>
+        <h2 id="home-life-title">Group activities</h2>
+        <p>A photo from the group's activity albums, chosen at random on each visit.</p>
+        <a class="home-text-link" href="{{ '/activities/' | relative_url }}">All activities <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="home-showcase" id="home-activity">
+        <noscript><img loading="lazy" src="{{ '/img/activities/' | append: home_activity.photos.first | relative_url }}" alt="{{ home_activity.title | escape }}"></noscript>
+        <figcaption>
+          <span data-activity-caption>{{ home_activity.title | escape }}{% if home_activity.date %} · {{ home_activity.date | escape }}{% endif %}</span>
+          <a href="{{ '/activities/' | relative_url }}">View photos <span aria-hidden="true">→</span></a>
+        </figcaption>
+      </figure>
+      <template id="home-activity-albums">
+        {% for activity in site.data.activities %}
+          {% if activity.photos.size > 0 %}
+          <div data-title="{{ activity.title | escape }}" data-date="{{ activity.date | escape }}">
+            {% for photo in activity.photos %}
+            <img src="{{ '/img/activities/' | append: photo | relative_url }}" alt="{{ activity.title | escape }}">
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% endfor %}
+      </template>
+      <script src="{{ '/assets/home-activities.js' | relative_url }}?v=20261205"></script>
+          </section>
+      {% endif %}
 
     <div class="home-writing">
       <section aria-labelledby="home-news-title">

@@ -53,6 +53,19 @@
 }
 .home-showcase figcaption a { color: #fff; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
 .home-showcase figcaption a:hover { color: var(--sodium); }
+.home-science-art { display: grid; background: #fff; border: 1px solid var(--line); border-bottom: 0; }
+.home-science-art svg { display: block; width: 100%; height: auto; }
+#home .home-life {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(2.1rem, 5vw, 3.5rem);
+  padding-top: 1.4rem;
+}
+.home-life-text p:not(.home-kicker) { margin: .8rem 0 1rem; color: var(--ink-soft); }
+.home-life .home-showcase img { max-height: 24rem; }
 .home-text-link {
   display: inline-flex;
   gap: .45em;
@@ -123,6 +136,7 @@
 #home .home-features h2 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
 @media (max-width: 780px) {
   #home .home-hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  #home .home-life { grid-template-columns: 1fr; gap: 1.2rem; }
   .home-showcase img { max-height: 22rem; }
   .home-intro h1 { margin-top: 1.25rem; }
   .home-method-head { grid-template-columns: 1fr; gap: .4rem; }

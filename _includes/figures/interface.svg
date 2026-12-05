@@ -1,0 +1,18 @@
+<svg viewBox="0 0 400 184" role="img" aria-labelledby="rf-interface-title rf-interface-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="rf-interface-title">Electrode–electrolyte interface</title><desc id="rf-interface-desc">A schematic cross-section shows solvated ions in an electrolyte approaching the electrode, where an interphase may form and change during operation.</desc>
+<defs><marker id="rf-ion-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#27677b"/></marker></defs>
+<rect width="400" height="184" fill="#faf4e9"/>
+<rect x="27" y="38" width="346" height="104" rx="6" fill="#fff" stroke="#cbb998"/>
+<path d="M33 39H226V141H33Q28 141 28 136V44Q28 39 33 39Z" fill="#e4f0f4"/>
+<path d="M254 39H367Q372 39 372 44V136Q372 141 367 141H254Z" fill="#d4dde5"/>
+<path d="M226 39 Q235 52 230 63 T233 86 T231 111 T231 141 H254 V39Z" fill="#ddaf63"/>
+<path d="M254 39V141" stroke="#804e20" stroke-width="2"/>
+<g fill="none" stroke="#97b9c7" stroke-width="1.6" stroke-dasharray="3 4">
+<circle cx="83" cy="95" r="22"/><circle cx="152" cy="77" r="20"/>
+</g>
+<g fill="#27677b"><circle cx="83" cy="95" r="8"/><circle cx="152" cy="77" r="7"/><circle cx="194" cy="103" r="6"/></g>
+<path d="M165 77H210 M202 103H223" stroke="#27677b" stroke-width="2" marker-end="url(#rf-ion-tip)"/>
+<g fill="#788c9d"><circle cx="284" cy="65" r="5"/><circle cx="310" cy="65" r="5"/><circle cx="336" cy="65" r="5"/><circle cx="297" cy="89" r="5"/><circle cx="323" cy="89" r="5"/><circle cx="284" cy="113" r="5"/><circle cx="310" cy="113" r="5"/><circle cx="336" cy="113" r="5"/></g>
+<path d="M242 141V151" stroke="#804e20" stroke-width="1.5"/>
+<g fill="#153349" font-family="Archivo, sans-serif" font-size="14" font-weight="600" text-anchor="middle"><text x="200" y="22">Interface during cycling</text><text x="100" y="165">Electrolyte</text><text x="242" y="165">Interphase</text><text x="322" y="165">Electrode</text></g>
+</svg>

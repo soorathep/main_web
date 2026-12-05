@@ -1,0 +1,23 @@
+<svg viewBox="0 0 400 184" role="img" aria-labelledby="rf-flow-title rf-flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="rf-flow-title">Flow-through organic redox flow cell</title><desc id="rf-flow-desc">Separate electrolyte loops connect two tanks to porous electrodes on either side of a membrane. Arrows indicate flow through the electrodes.</desc>
+<defs>
+  <pattern id="rf-felt" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M0 7 Q4 1 10 4 M4 9L7 0" fill="none" stroke="#65818c" stroke-width="1.1" opacity=".65"/></pattern>
+  <marker id="rf-flow-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#1b6373"/></marker>
+  <marker id="rf-flow-tip-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#586b91"/></marker>
+</defs>
+<rect width="400" height="184" fill="#eef5f5"/>
+<g fill="#153349" font-family="Archivo, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+  <text x="200" y="22">Flow-through cell</text><text x="63" y="158">Tank A</text><text x="337" y="158">Tank B</text><text x="200" y="165">Membrane</text>
+</g>
+<rect x="35" y="62" width="56" height="73" rx="8" fill="#fff" stroke="#1b6373" stroke-width="2"/>
+<path d="M37 94 Q48 88 64 94 T89 94 V126 Q89 133 81 133 H44 Q37 133 37 126Z" fill="#afdce1"/>
+<rect x="309" y="62" width="56" height="73" rx="8" fill="#fff" stroke="#586b91" stroke-width="2"/>
+<path d="M311 94 Q322 88 336 94 T363 94 V126 Q363 133 355 133 H318 Q311 133 311 126Z" fill="#cdd7e8"/>
+<rect x="149" y="38" width="102" height="101" rx="5" fill="#fff" stroke="#153349" stroke-width="2"/>
+<path d="M156 45H194V132H156Z M206 45H244V132H206Z" fill="url(#rf-felt)"/>
+<path d="M200 40V137" stroke="#aa7428" stroke-width="4"/><path d="M200 140V151" stroke="#aa7428" stroke-width="1.5"/>
+<path d="M91 80H118V125H175V52H118V63H91" fill="none" stroke="#1b6373" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#rf-flow-tip)"/>
+<path d="M309 80H282V125H225V52H282V63H309" fill="none" stroke="#586b91" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#rf-flow-tip-b)"/>
+<path d="M175 108V74" stroke="#1b6373" stroke-width="2.7" marker-end="url(#rf-flow-tip)"/>
+<path d="M225 108V74" stroke="#586b91" stroke-width="2.7" marker-end="url(#rf-flow-tip-b)"/>
+</svg>
