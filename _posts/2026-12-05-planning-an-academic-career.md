@@ -1,44 +1,48 @@
 ---
 title: "Planning an Academic Career: Six Things Not to Leave to Chance"
 date: 2026-12-05 23:30:00 +0700
-description: "Advisor, postdoc, publications, profile, societies and network. Six parts of an academic career that are worth planning, and why each matters."
+description: "Advisor, postdoc, publications, profile, societies and network: six choices that shape the training, evidence and relationships of an academic career, and how to plan each."
 tag: Perspective
 kind: essay
 series: "The Craft of Research"
 image: /img/og/planning-an-academic-career.jpg
 ---
 
-Many capable researchers do not fail for lack of talent. They drift. Each year brings a new project, a new collaboration, a new paper, and each is reasonable on its own. Then a transition arrives, an application for a postdoc, a faculty position or a promotion, and the record does not tell a clear story. The work is good, but the training, visibility and relationships that the next stage expects were never built on purpose.
+Talent is rarely what holds an academic career back. Drift is. Each year brings a new project, a new collaboration, a new paper, and each makes sense on its own. Then a transition arrives: an application for a postdoc, a faculty position or a promotion. At that moment the record is read as a whole, and it has to answer three questions. How well were you trained? What have you shown? Who knows and trusts your work?
 
-Planning does not remove uncertainty from an academic career. It makes sure that whatever happens, the years add up to something. Six parts of a career are worth planning rather than leaving to chance.
+Careers that answer these questions well are rarely accidental. They rest on six choices, made early and revisited often: the advisor and the postdoc, which shape your training; publications and an academic profile, which carry your evidence; and professional societies and a network, which build the relationships that open doors. None of them can be planned in detail. All of them can be planned in direction.
 
-## Choosing an advisor
+## Training: the advisor and the postdoc
 
-The first and most consequential choice is the advisor. An advisor shapes far more than a thesis. They set the standards you will take as normal, they decide how much independence you are given, and their network becomes your first network. Your first papers carry their name beside yours.
+### Choosing an advisor
 
-Look beyond the topic. Talk to current and former students. Ask how often they meet their advisor, how authorship is decided, how mistakes are handled, and where graduates go next. Look at whether the group's papers are backed by data that can be checked. A topic can change during a PhD. The habits learned in the first group usually do not.
+The advisor is the most consequential choice of an early career, because an advisor shapes far more than a thesis. Their standards become the ones you take as normal. Their way of working decides how much independence you learn. Their network becomes your first network, and their name stands beside yours on your first papers.
 
-The choice also runs both ways. A good advisor will ask what you want to learn, not only what you can do for the project.
+So look beyond the topic. Look at the advisor's record and reach: how many strong papers they have published, and how broad their network is. Talk to current and former students, and ask how authorship is decided, how mistakes are handled and where graduates go next. Check whether the group's papers are backed by data that can be verified. A topic can change during a PhD. The habits learned in a first group usually do not.
 
-## Doing a postdoc
+The choice runs both ways. A good advisor asks what you want to learn, not only what you can do for the project.
 
-A PhD trains you to complete one project under supervision. A postdoc is where you show that you can do research on your own terms.
+### Doing a postdoc
 
-A good postdoc does three things. It **adds a new skill or method** that the PhD did not give you, so that later work combines two toolkits rather than repeating one. It **moves you into a new environment**, another group, institution or country, with different standards and ideas. And it **gives you room to start your own line of work**, a question that is recognisably yours by the time you apply for a faculty position.
+If the PhD shows that you can complete a project under supervision, the postdoc shows that you can do research on your own terms. It is the bridge between being trained and being independent, so it is worth choosing for what it adds rather than for where it is.
 
-Choose a postdoc for what it will add, not only for where it is. Before accepting, ask what you will be able to do at the end that you cannot do now, and which papers will carry your name as the person who led the work.
+A good postdoc does three things. It **adds a skill or method** that your PhD did not give you, so that your later work combines two toolkits instead of repeating one. It **places you in a new environment**, another group, institution or country, with different standards and ideas. And it **gives you room to start a line of work** that is recognisably yours by the time you apply for a faculty position.
 
-## Publishing
+Before accepting, ask two questions. What will I be able to do at the end that I cannot do now? Which papers will show that I led the work?
 
-Publications are how the scientific community learns what you have found. A result that is not published has, for most purposes, not happened. Publications are also the main evidence that hiring committees, funders and promotion panels read.
+## Evidence: publications and profile
 
-What matters is not only how many papers you publish but what they say together. A list of papers shows activity. A line of papers shows a contribution. When each study answers a question raised by the previous one, the record explains itself. Most papers should serve that line, and side projects should add a method, a partner or a perspective that the line needs.
+### Publishing
 
-Quality protects the record. A paper backed by raw data and careful checks, as described in [Keeping the Record]({{ site.baseurl }}/news/2026/12/05/keeping-the-record/), keeps its value for years. A paper that cannot be defended can damage the whole list.
+Training becomes visible only when it produces results that others can read. Publications are how the scientific community learns what you have found; a result that stays in a notebook has, for most purposes, not happened. They are also the main evidence that hiring committees, funders and promotion panels examine.
 
-## Building an academic profile
+What convinces those readers is not only how many papers you have, but what the papers say together. A list of papers shows activity. A line of papers shows a contribution. When each study answers a question raised by the previous one, the record explains itself. Let most papers serve that line, and choose side projects for the method, partner or perspective they bring to it.
 
-Your work is read by people who have never met you. Before they invite you to review, speak, collaborate or apply, they look you up. An academic profile is what they find.
+Quality protects the whole record. A paper backed by raw data and careful checks, as described in [Keeping the Record]({{ site.baseurl }}/news/2026/12/05/keeping-the-record/), keeps its value for years. One that cannot be defended casts doubt on all the others.
+
+### Building an academic profile
+
+Good papers still need to be found. Most people who will invite you to review, speak, collaborate or apply have never met you, and before they decide, they look you up. Your academic profile is what they find. It should make the line of your work clear within a minute.
 
 A useful profile is accurate, complete and consistent:
 
@@ -47,36 +51,38 @@ A useful profile is accurate, complete and consistent:
 - a short institutional or group page that states your research line in one or two sentences;
 - an up-to-date CV that you could send within an hour.
 
-Keeping these current takes an hour or two a year. Leaving them wrong or incomplete costs opportunities you never hear about.
+Maintaining these takes an hour or two a year. Neglecting them costs opportunities you never hear about.
 
-## Joining professional societies
+## Relationships: societies and network
 
-Professional societies are where a field meets. Membership gives access to conferences, journals, awards and early-career programmes, and to people working on the same questions in other countries.
+### Joining professional societies
 
-The larger value comes from taking part rather than only paying a fee. Present at the society's meetings, review for its journals, help with a session or a student chapter. These roles make you known as a reliable colleague, and they teach how a field organises itself: how reviews are judged, how awards are decided, how standards are set.
+Evidence opens doors only when people in the field know you. Professional societies are where a field meets. Membership brings conferences, journals, awards and early-career programmes, and it connects you with people working on the same questions in other countries.
 
-## Building a network
+The real value comes from taking part, not only from paying a fee. Present at the society's meetings, review for its journals, help organise a session or a student chapter. These roles make you known as a reliable colleague, and they show you how a field works from the inside: how papers are judged, how awards are decided and how standards are set.
 
-Science is collective work. Collaborators bring methods and samples you do not have. Colleagues review your proposals, write your reference letters, invite you to speak and tell you about positions before they are advertised. A network is not a list of contacts. It is a set of people who know your work and trust you.
+### Building a network
 
-Networks grow from small, repeated acts: a thoughtful question after a talk, a follow-up email, a shared dataset, a review delivered on time. Deliver what you promise, credit others fairly, and be clear about authorship from the start. Reputations travel faster than papers.
+Science is collective work, and so are careers. Collaborators bring methods and samples you do not have. Colleagues review your proposals, write your reference letters, invite you to speak and tell you about positions before they are advertised. A network is not a list of contacts. It is a group of people who know your work and trust you.
 
-Build the network in both directions. Senior colleagues can open doors. Peers at the same stage will become the editors, reviewers and collaborators of the next twenty years.
+That trust grows from small, repeated acts: a thoughtful question after a talk, a follow-up email, a shared dataset, a review delivered on time. Deliver what you promise, credit others fairly and agree on authorship early. Reputations travel faster than papers.
 
-## Putting it together once a year
+Build in both directions. Senior colleagues can open doors today. Peers at your own stage will become the editors, reviewers and collaborators of the next twenty years.
 
-A plan that is never revisited becomes a wish. Once a year, write one page:
+## Review the plan once a year
+
+Each of these six parts takes years to build, which is why none of them can wait until the next application. A plan that is never revisited becomes a wish. Once a year, write one page:
 
 - your research line, in one sentence;
 - your next career step, and what it will be judged on;
 - progress on each of the six parts;
-- what to start, what to stop, and what to continue next year.
+- what to start, what to stop and what to continue next year.
 
-Discuss it with your advisor or a mentor. Leave room for change. A good plan is not a contract with yourself. It is a way of making each change a choice rather than a drift.
+Discuss it with your advisor or a mentor, and leave room for change. Fields move, opportunities appear and circumstances shift. A good plan is not a contract with yourself. It is what turns each change into a choice rather than a drift.
 
 ## A short checklist
 
-- Does my advisor, or the one I am choosing, set the standards I want to learn?
+- Does my advisor, or the one I am choosing, have the record, reach and standards I want to learn from?
 - Do I know what my postdoc, or my next position, should add to my skills?
 - Can I state the line that connects my papers in one sentence?
 - Are my ORCID, Scopus and Google Scholar records correct and complete?
