@@ -1,5 +1,6 @@
 <!-- Site navigation: the ONLY copy. Used by index.html and _layouts/default.html.
-     To add or move a menu item, edit this file only. -->
+     To add or move a menu item, edit this file only. The Resources sub-menu lists the
+     categories in _data/resources.yml. -->
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="{{ site.baseurl }}/">SKH <span>Research Group</span></a>
@@ -28,12 +29,20 @@
           <a href="{{ site.baseurl }}/publications/#recognition">Recognition</a>
         </div>
       </div>
+      <div class="nav-group" data-also="/files/">
+        <a class="nav-top" href="{{ site.baseurl }}/resources/">Resources</a>
+        <div class="nav-sub">
+          <a href="{{ site.baseurl }}/resources/">All resources</a>
+          {%- for c in site.data.resources %}
+          <a href="{{ site.baseurl }}/resources/#{{ c.id | default: c.category | slugify }}">{{ c.category }}</a>
+          {%- endfor %}
+        </div>
+      </div>
       <div class="nav-group">
         <a class="nav-top" href="{{ site.baseurl }}/teaching/">Teaching</a>
         <div class="nav-sub">
           <a href="{{ site.baseurl }}/teaching/">Courses</a>
           <a href="https://soorathep.github.io/seminars/teaching/seminars/">Seminars</a>
-          <a href="{{ site.baseurl }}/resources/">Resources</a>
         </div>
       </div>
       <div class="nav-group">
@@ -58,7 +67,8 @@
   function mark(){
     var here = norm(location.pathname), hash = location.hash || (here === '{{ site.baseurl }}/' ? '#home' : '');
     groups.forEach(function(g){
-      var hit = false;
+      var hit = false, also = g.getAttribute('data-also');
+      if (also && here.indexOf('{{ site.baseurl }}' + also) === 0) hit = true; // e.g. guide pages under /files/ belong to Resources
       g.querySelectorAll('.nav-sub a').forEach(function(a){
         var p = norm(a.pathname);
         if (a.hash ? (p === here && a.hash === hash) : (here.indexOf(p) === 0)) hit = true;
