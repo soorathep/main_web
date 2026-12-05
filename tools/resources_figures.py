@@ -553,7 +553,114 @@ def fig_map():
     save(fig, "technique-map.png")
 
 
-FIGURES = {"gitt": fig_gitt, "pitt": fig_pitt, "gcd": fig_gcd, "cv": fig_cv, "eis": fig_eis, "map": fig_map}
+# ───────────────────────── 7. Particle counting: what the shape filter keeps ─────────────────────────
+def _flow(ax, boxes, y, h, x0=0.5, x1=99.5, gap=3.2, size=7.5, fc="#F4F5F3", highlight=None):
+    """A row of text boxes joined by arrows, on an axis that runs 0–100 in x."""
+    n = len(boxes)
+    w = (x1 - x0 - gap * (n - 1)) / n
+    for k, text in enumerate(boxes):
+        x = x0 + k * (w + gap)
+        hot = highlight is not None and k == highlight
+        ax.add_patch(Rectangle((x, y - h / 2), w, h, fc="white" if hot else fc, ec=AMBER if hot else MIST,
+                               lw=1.6 if hot else 0.8))
+        ax.text(x + w / 2, y, text, fontsize=size, color=INK, ha="center", va="center", linespacing=1.3)
+        if k < n - 1:
+            ax.annotate("", xy=(x + w + gap - 0.3, y), xytext=(x + w + 0.3, y),
+                        arrowprops=dict(arrowstyle="-|>", color=SLATE, lw=0.9, shrinkA=0, shrinkB=0, mutation_scale=8))
+    return w
+
+
+def fig_shapes():
+    """Circularity of test shapes, measured with the same scikit-image call as cellpose_sem_count.py."""
+    try:
+        from skimage import measure
+    except ImportError:
+        print("  shape filter: scikit-image is not installed, figure skipped")
+        return
+    from matplotlib.colors import ListedColormap
+    N, c = 200, 100
+    yy, xx = np.mgrid[:N, :N]
+    th, r = np.arctan2(yy - c, xx - c), np.hypot(xx - c, yy - c)
+    rod = (np.abs(yy - c) <= 16) & (np.abs(xx - c) <= 60)
+    rod |= ((xx - (c - 60)) ** 2 + (yy - c) ** 2 <= 16**2) | ((xx - (c + 60)) ** 2 + (yy - c) ** 2 <= 16**2)
+    shapes = (
+        ("disc", r <= 45),
+        ("ellipse", ((xx - c) / 58) ** 2 + ((yy - c) / 42) ** 2 <= 1),
+        ("long ellipse", ((xx - c) / 72) ** 2 + ((yy - c) / 33) ** 2 <= 1),
+        ("two fused\nparticles", ((xx - (c - 27)) ** 2 + (yy - c) ** 2 <= 34**2) | ((xx - (c + 27)) ** 2 + (yy - c) ** 2 <= 34**2)),
+        ("rod", rod),
+        ("rough\nparticle", r <= 46 * (1 + 0.22 * np.sin(5 * th) + 0.10 * np.sin(11 * th + 1.0))),
+    )
+
+    def measure_shape(mask):                      # the two lines of the script that matter here
+        p = measure.regionprops_table(mask.astype(int), properties=("area", "perimeter",
+                                                                    "major_axis_length", "minor_axis_length"))
+        return 4.0 * np.pi * p["area"][0] / p["perimeter"][0] ** 2, p["major_axis_length"][0] / p["minor_axis_length"][0]
+
+    threshold = 0.7                               # the value in the script's own example
+    results = [(name, mask) + measure_shape(mask) for name, mask in shapes]
+    discs = [measure_shape(np.hypot(xx - c, yy - c) <= rad)[0] for rad in range(8, 91, 2)]
+    print("  particle shape filter")
+    print(f"    digitised discs of radius 8 to 90 px score {min(discs):.2f} to {max(discs):.2f}")
+    if not (0.86 < min(discs) and max(discs) < 0.97):
+        raise SystemExit("check failed: disc circularity outside the range quoted in the caption")
+    kept = [circ >= threshold for _, _, circ, _ in results]
+    print("    kept at 0.7:", ", ".join(n.replace("\n", " ") for (n, *_), k in zip(results, kept) if k))
+    if kept != [True, True, True, False, False, False]:
+        raise SystemExit("check failed: kept/removed pattern differs from the caption")
+
+    fig = plt.figure(figsize=(9.0, 4.0))
+    gs = fig.add_gridspec(2, 6, height_ratios=[1.0, 2.5], hspace=0.30, wspace=0.08,
+                          left=0.02, right=0.98, top=0.93, bottom=0.03)
+    axp = fig.add_subplot(gs[0, :])
+    axp.set_xlim(0, 100); axp.set_ylim(0, 10); axp.axis("off")
+    axp.set_title("What cellpose_sem_count.py does, step by step", pad=6)
+    _flow(axp, ("SEM image; cut off the\ninfo banner (--crop-bottom)",
+                "Cellpose-SAM draws one\nmask per particle",
+                "filter by size and shape\n(--min-area, --min-circularity)",
+                "measure each particle\nin nm (--pixel-size)",
+                "CSV, outline overlay,\nsize histogram"), y=5, h=7.6, gap=2.2, size=7.2, highlight=2)
+    for k, (name, mask, circ, aspect) in enumerate(results):
+        ax = fig.add_subplot(gs[1, k])
+        ax.imshow(np.where(mask, 1.0, np.nan), cmap=ListedColormap([TEAL if kept[k] else MIST]), interpolation="nearest")
+        ax.set_xlim(0, N); ax.set_ylim(N + 150, -42); ax.axis("off")
+        ax.text(c, -22, name, ha="center", va="center", fontsize=8, color=INK, linespacing=1.15)
+        ax.text(c, N + 28, f"circularity {circ:.2f}", ha="center", va="center", fontsize=8, color=INK)
+        ax.text(c, N + 66, f"aspect ratio {aspect:.1f}", ha="center", va="center", fontsize=7.5, color=SLATE)
+        ax.text(c, N + 108, "kept" if kept[k] else "removed", ha="center", va="center", fontsize=8.5,
+                color=TEAL if kept[k] else GRAPHITE, fontweight="bold")
+    fig.text(0.5, 0.675, "The shape filter at --min-circularity 0.7   (circularity = 4πA / P², from the mask area A and perimeter P)",
+             ha="center", va="center", fontsize=8.5, color=INK)
+    save(fig, "sem-shape-filter.png")
+
+
+# ───────────────────────── 8. Molecular simulation: the path through the validation gate ─────────────────────────
+def fig_md():
+    """A diagram of the workflow that the Molecular simulation panel describes; it adds nothing to that text."""
+    fig, ax = plt.subplots(figsize=(9.0, 3.3))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 10); ax.axis("off")
+    gap = 2.4
+    w = _flow(ax, ("QUESTION\n\nwhich descriptor\nlinks structure,\ntransport and\nthe measured\nresponse?",
+                   "BUILD THE MODEL\n\nsimulation box\n(Packmol); every\nparameter traced to\na primary source",
+                   "VALIDATION GATE\n\ndensity, ion–solvent\ndistances,\ncoordination, RDF,\ndiffusion, and\ncomparison with\nexperiment",
+                   "PRODUCTION\n\nGROMACS or\nLAMMPS on\ncloud GPUs",
+                   "DESCRIPTORS\n\ncoordination,\ntransport, interface\n(the CTI chain)",
+                   "COMPARE\n\nwith EIS/DRT,\nRaman, XAS and\nelectrochemical\ndata"),
+              y=6.2, h=6.4, gap=gap, size=6.9, highlight=2)
+    x0 = 0.5
+    xb = x0 + 1 * (w + gap) + w / 2                # centre of "build the model"
+    xg = x0 + 2 * (w + gap) + w / 2                # centre of the gate
+    yb = 6.2 - 6.4 / 2
+    ax.plot([xg, xg, xb], [yb, yb - 1.25, yb - 1.25], color=AMBER, lw=1.3, solid_capstyle="butt")
+    ax.annotate("", xy=(xb, yb), xytext=(xb, yb - 1.3),
+                arrowprops=dict(arrowstyle="-|>", color=AMBER, lw=1.3, shrinkA=0, shrinkB=0, mutation_scale=9))
+    ax.text(xb - w / 2, yb - 2.25, "not passed: revise the model. Only a model that passes goes on to production.",
+            ha="left", va="center", fontsize=7.2, color=INK)
+    save(fig, "md-validation-workflow.png")
+
+
+FIGURES = {"gitt": fig_gitt, "pitt": fig_pitt, "gcd": fig_gcd, "cv": fig_cv, "eis": fig_eis, "map": fig_map,
+           "shapes": fig_shapes, "md": fig_md}
 
 
 def main():

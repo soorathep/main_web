@@ -12,6 +12,9 @@
 #       - title: Resource name
 #         howto: palette                             # optional — shows a rich how-to panel
 #         description: What it is and when to use it.
+#         figure: name.png                           # optional — a figure from  img/resources/
+#         figure_alt: What the figure shows, for screen readers.
+#         figure_caption: Caption under the figure.
 #         files:
 #           - label: Short name
 #             file: filename.pdf                     # must sit inside  files/
@@ -135,6 +138,19 @@
         and writes a CSV of per-particle measurements together with a figure in the lab
         palette. Always record the pixel size: the script needs it to convert pixels to
         nanometres, and without it nothing can be compared between images.
+      figure: sem-shape-filter.png
+      figure_alt: >-
+        The five steps of the script as a row of boxes, and six test shapes with their
+        circularity and aspect ratio. With a minimum circularity of 0.7 the disc and the
+        two ellipses are kept, and the two fused particles, the rod and the rough particle
+        are removed.
+      figure_caption: >-
+        The path of the script (top) and what its shape filter keeps (bottom). Circularity is
+        4πA/P², measured on six test shapes with the same scikit-image call as the script.
+        A disc drawn on a pixel grid scores about 0.9, not 1.0, so a threshold close to 1
+        removes everything. Circularity and aspect ratio are different measures: the rough
+        particle has an aspect ratio of 1.0 but a circularity of 0.46. These are test shapes,
+        not SEM data, and the Cellpose model was not run for this figure.
       files:
         - label: "Python script: cellpose_sem_count.py"
           file: cellpose_sem_count.py
