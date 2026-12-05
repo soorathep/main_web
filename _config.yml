@@ -9,6 +9,11 @@ url: "https://www.skhgroup.net"
 
 permalink: /news/:year/:month/:day/:title/
 
+# Visitor analytics (GoatCounter, no cookies). Leave empty to keep it off.
+# After creating a site at goatcounter.com, put its code here, e.g. "skhgroup"
+# for https://skhgroup.goatcounter.com
+goatcounter_code: ""
+
 defaults:
   - scope: {path: "", type: posts}
     values: {layout: post}

@@ -1,12 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}SKH Research Group — Energy Storage Innovation Laboratory, Chulalongkorn University{% endif %}</title>
 {% capture home_desc %}Energy Storage Innovation Laboratory at Chulalongkorn University. We study why zinc-ion, sodium-ion and aqueous organic flow batteries fail, through the Coordination–Transport–Interface framework and operando synchrotron characterization. Led by Assoc. Prof. Dr. Soorathep Kheawhom.{% endcapture %}<meta name="description" content="{{ page.description | default: home_desc }}">
 <meta name="author" content="Soorathep Kheawhom">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{% for alt in page.alternates %}<link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url | absolute_url }}">
+{% endfor %}
 <meta name="theme-color" content="#0E3B5C">
 <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/favicon.png' | relative_url }}">
@@ -20,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SKH Research Group — Durability is a chain, not a number.">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{% if page.lang == 'th' %}th_TH{% else %}en_US{% endif %}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}Durability is a chain, not a number.{% endif %}">
@@ -66,7 +65,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% if page.lang == "th" %}<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+{% endif %}<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <style>
 #research .rf-figure{margin:30px 0 0;color:#101c26}
@@ -88,4 +88,4 @@
 #research .rf-cap{font-size:.84rem;color:#51636d;margin:10px 0 0}
 @media(max-width:720px){#research .rf-grid,#research .rf-cti ol{grid-template-columns:1fr}}
 </style>
-</head>
+{% include analytics.html %}
