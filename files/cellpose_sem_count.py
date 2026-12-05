@@ -23,6 +23,17 @@ connection and takes longer than later runs. A GPU is used automatically when on
 available; pass --cpu to force the processor.
 
 Tested with cellpose 4.2.1 (Cellpose-SAM).
+
+Before you trust the numbers
+    The model was trained on images of cells, not on SEM particles. Look at the outline
+    overlay of every image, and count a few fields by hand to check the result.
+
+If you publish numbers from this script, cite the segmentation model
+    M. Pachitariu, M. Rariden, C. Stringer, "Cellpose-SAM: superhuman generalization for
+    cellular segmentation", bioRxiv (2025). https://doi.org/10.1101/2025.04.28.651001
+    C. Stringer, T. Wang, M. Michaelos, M. Pachitariu, "Cellpose: a generalist algorithm for
+    cellular segmentation", Nat. Methods 18, 100–106 (2021).
+    https://doi.org/10.1038/s41592-020-01018-x
 """
 
 import argparse

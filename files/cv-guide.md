@@ -125,7 +125,8 @@ C = (∮ i dV) / (2 · v · ΔV)          C_specific = C / m
    The reference text — CV theory, Randles–Ševčík, reversibility.
 3. **J. Wang, B. Dunn et al., "Pseudocapacitive contributions to electrochemical energy storage in
    TiO₂ (anatase) nanoparticles," *J. Phys. Chem. C* 111, 14925 (2007).** The k1·v + k2·√v separation.
-4. **The Randles–Ševčík equation** — overview and the exact constant/derivation:
+4. **The Randles–Ševčík equation** — derivation and the exact constant: Bard & Faulkner (item 2),
+   2nd ed., Chapter 6, "Potential Sweep Methods". Quick overview:
    https://en.wikipedia.org/wiki/Randles%E2%80%93Sevcik_equation
 5. For pseudocapacitance vs battery behaviour: **T. Brousse, D. Bélanger, J. W. Long, "To Be or Not
    To Be Pseudocapacitive?" *J. Electrochem. Soc.* 162, A5185 (2015).**
