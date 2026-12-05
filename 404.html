@@ -15,8 +15,8 @@ sitemap: false
     <p>Try one of these:</p>
     <ul>
       <li><a href="{{ site.baseurl }}/{{ site.home_url }}">The main page</a></li>
-      <li><a href="{{ site.baseurl }}/{{ site.home_url }}#research">Research</a> — zinc-ion, sodium-ion, and organic flow batteries</li>
-      <li><a href="{{ site.baseurl }}/{{ site.home_url }}#publications">Publications</a></li>
+      <li><a href="{{ site.baseurl }}/research/">Research</a> — zinc-ion, sodium-ion, and organic flow batteries</li>
+      <li><a href="{{ site.baseurl }}/publications/">Publications</a></li>
       <li><a href="{{ site.baseurl }}/news/">News</a></li>
     </ul>
     <p>If a link on this site sent you here, please tell us:
@@ -27,7 +27,7 @@ sitemap: false
   const courseDownloads = {{ site.data.course_release_downloads | jsonify }};
   const legacyCoursePath = window.location.pathname;
   const downloadUrl = courseDownloads[legacyCoursePath];
-  const migratedCourse = legacyCoursePath.match(/^\/teaching\/(2105620|2105315|2105623|seminar3)(?:\/|$)/);
+  const migratedCourse = legacyCoursePath.match(/^\/teaching\/(2105603|2105620|2105315|2105623|seminar3)(?:\/|$)/);
   const migratedFiles = legacyCoursePath.match(/^\/files\/(2105623)\//);
   const moveTo = (url, title, label) => {
     document.querySelector(".post-head h1").textContent = title;

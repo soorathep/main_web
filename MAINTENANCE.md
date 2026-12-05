@@ -71,7 +71,7 @@ means duplicating a `<div class="item">` line. Adding a cover means duplicating 
 | Instruments | rare | `id="facilities"` | MRBS instrument booking calendar |
 | Activity photos | whenever | Home + `/activities/` | `_data/activities.yml` + `img/activities/` |
 | **Blog posts** | **whenever** | **`_posts/*.md`** | **You** |
-| Seminars and invited talks | a few / year | `/teaching/seminars/` catalog | `soorathep/seminars` for source and publication |
+| Seminars and invited talks | a few / year | dedicated site (menu link) | `soorathep/seminars` for source and publication |
 
 **The CV is upstream of the site.** When the CV changes, the site follows, never the
 reverse. Anything on the site that is not traceable to the CV, Scopus, or a file from a
@@ -168,10 +168,10 @@ Follow the new repository README and its _teaching-src/seminars publishing
 instructions. Keep public-profile safeguards for Conferences and ACSSI.
 MMS3 retains its already-authorized published notes/script exception.
 
-The main site keeps _data/seminars.yml and teaching/seminars/index.html as its
-catalog; add new entries here only to keep that catalog synchronized with the
-dedicated site. All material links point to the dedicated site. Do not regenerate
-or restore duplicate seminar sources/assets in main_web.
+The main site no longer keeps a seminars catalog or any course material
+(removed December 2026; everything lives in the seminars and course-* repositories).
+The menu links to the dedicated sites, and 404.html forwards old /teaching/... paths.
+Do not restore seminar or course sources/assets in main_web.
 
 Legacy HTML entry pages are small redirects preserving query strings and
 fragments. Deleted direct PDF/ZIP/asset URLs return HTTP 404; the 404 page can

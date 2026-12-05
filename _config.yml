@@ -12,21 +12,6 @@ permalink: /news/:year/:month/:day/:title/
 defaults:
   - scope: {path: "", type: posts}
     values: {layout: post}
-  # 2027 drafts: reachable by link only, kept out of the sitemap (pages also carry noindex)
-  - scope: {path: "teaching/2105603/preview-2027"}
-    values: {sitemap: false}
-  - scope: {path: "teaching/2105603/slides-2027"}
-    values: {sitemap: false}
-  # Course figures, downloads and vendored libraries are not landing pages.
-  - scope: {path: "teaching/2105603/figures"}
-    values: {sitemap: false}
-  - scope: {path: "teaching/2105603/files"}
-    values: {sitemap: false}
-  - scope: {path: "teaching/2105603/site_libs"}
-    values: {sitemap: false}
-  # Seminar pages here are forwarding stubs; the live copies are on the seminars site.
-  - scope: {path: "teaching/seminars"}
-    values: {sitemap: false}
 
 plugins:
   - jekyll-feed      # /feed.xml
@@ -37,9 +22,6 @@ plugins:
 # jekyll-optional-front-matter, so any .md file left in scope is rendered, and a
 # stray Liquid tag inside a guide can break the whole build.
 exclude:
-  # 2105603 worked solutions: unpublished until released to students.
-  # To release: delete this entry and run tools/toggle_2105603_solutions.py release.
-  - teaching/2105603/files/week0*-solutions.pdf
   - MAINTENANCE.md
   - NEW_PAPER_GUIDE.md
   - PEOPLE_GUIDE.md
@@ -51,34 +33,13 @@ exclude:
   - Gemfile.lock
   - vendor/
   - node_modules/
-  - teaching/seminars/Beyond_the_Summary_Updated.qmd
-  - teaching/seminars/Beyond_the_Summary_TH_Script_Updated.qmd
-  - teaching/seminars/worksheets/MMS3_Battery_Recycling_Worked_Worksheets.qmd
 
-  # Course downloads are served by GitHub Releases. Keep source copies in Git.
-  - teaching/2105603/files/EOS_Lecture_Notes.pdf
-  - teaching/2105603/files/EOS_Python_Toolkit.zip
-  - teaching/2105603/files/eos-slides.pdf
-  - teaching/2105603/files/fugacity-slides.pdf
-  - teaching/2105603/files/reaction-slides.pdf
-  - teaching/2105603/files/solution-slides.pdf
-  - teaching/2105603/files/stability-slides.pdf
-  - teaching/2105603/files/thermodynamics-offline.zip
-  - teaching/2105603/files/vle-slides.pdf
 
   # Debug-only Reveal.js source maps stay in Git, not the published site.
   - teaching/2105315/slides/s01_files/libs/revealjs/dist/reveal.esm.js.map
   - teaching/2105315/slides/s01_files/libs/revealjs/dist/reveal.js.map
-  - teaching/2105603/site_libs/revealjs/dist/reveal.esm.js.map
-  - teaching/2105603/site_libs/revealjs/dist/reveal.js.map
-  - teaching/2105603/slides-2027/s01_files/libs/revealjs/dist/reveal.esm.js.map
-  - teaching/2105603/slides-2027/s01_files/libs/revealjs/dist/reveal.js.map
-  - teaching/2105603/slides-2027/s02_files/libs/revealjs/dist/reveal.esm.js.map
-  - teaching/2105603/slides-2027/s02_files/libs/revealjs/dist/reveal.js.map
   - teaching/seminar3/site_libs/revealjs/dist/reveal.esm.js.map
   - teaching/seminar3/site_libs/revealjs/dist/reveal.js.map
-  - teaching/seminars/site_libs/revealjs/dist/reveal.esm.js.map
-  - teaching/seminars/site_libs/revealjs/dist/reveal.js.map
 
   # Unused Reveal ES-module alternatives stay in Git; slides use classic bundles.
   - teaching/2105315/slides/s01_files/libs/revealjs/dist/reveal.esm.js
@@ -88,27 +49,6 @@ exclude:
   - teaching/2105315/slides/s01_files/libs/revealjs/plugin/notes/notes.esm.js
   - teaching/2105315/slides/s01_files/libs/revealjs/plugin/search/search.esm.js
   - teaching/2105315/slides/s01_files/libs/revealjs/plugin/zoom/zoom.esm.js
-  - teaching/2105603/site_libs/revealjs/dist/reveal.esm.js
-  - teaching/2105603/site_libs/revealjs/plugin/highlight/highlight.esm.js
-  - teaching/2105603/site_libs/revealjs/plugin/markdown/markdown.esm.js
-  - teaching/2105603/site_libs/revealjs/plugin/math/math.esm.js
-  - teaching/2105603/site_libs/revealjs/plugin/notes/notes.esm.js
-  - teaching/2105603/site_libs/revealjs/plugin/search/search.esm.js
-  - teaching/2105603/site_libs/revealjs/plugin/zoom/zoom.esm.js
-  - teaching/2105603/slides-2027/s01_files/libs/revealjs/dist/reveal.esm.js
-  - teaching/2105603/slides-2027/s01_files/libs/revealjs/plugin/highlight/highlight.esm.js
-  - teaching/2105603/slides-2027/s01_files/libs/revealjs/plugin/markdown/markdown.esm.js
-  - teaching/2105603/slides-2027/s01_files/libs/revealjs/plugin/math/math.esm.js
-  - teaching/2105603/slides-2027/s01_files/libs/revealjs/plugin/notes/notes.esm.js
-  - teaching/2105603/slides-2027/s01_files/libs/revealjs/plugin/search/search.esm.js
-  - teaching/2105603/slides-2027/s01_files/libs/revealjs/plugin/zoom/zoom.esm.js
-  - teaching/2105603/slides-2027/s02_files/libs/revealjs/dist/reveal.esm.js
-  - teaching/2105603/slides-2027/s02_files/libs/revealjs/plugin/highlight/highlight.esm.js
-  - teaching/2105603/slides-2027/s02_files/libs/revealjs/plugin/markdown/markdown.esm.js
-  - teaching/2105603/slides-2027/s02_files/libs/revealjs/plugin/math/math.esm.js
-  - teaching/2105603/slides-2027/s02_files/libs/revealjs/plugin/notes/notes.esm.js
-  - teaching/2105603/slides-2027/s02_files/libs/revealjs/plugin/search/search.esm.js
-  - teaching/2105603/slides-2027/s02_files/libs/revealjs/plugin/zoom/zoom.esm.js
   - teaching/seminar3/site_libs/revealjs/dist/reveal.esm.js
   - teaching/seminar3/site_libs/revealjs/plugin/highlight/highlight.esm.js
   - teaching/seminar3/site_libs/revealjs/plugin/markdown/markdown.esm.js
@@ -116,10 +56,3 @@ exclude:
   - teaching/seminar3/site_libs/revealjs/plugin/notes/notes.esm.js
   - teaching/seminar3/site_libs/revealjs/plugin/search/search.esm.js
   - teaching/seminar3/site_libs/revealjs/plugin/zoom/zoom.esm.js
-  - teaching/seminars/site_libs/revealjs/dist/reveal.esm.js
-  - teaching/seminars/site_libs/revealjs/plugin/highlight/highlight.esm.js
-  - teaching/seminars/site_libs/revealjs/plugin/markdown/markdown.esm.js
-  - teaching/seminars/site_libs/revealjs/plugin/math/math.esm.js
-  - teaching/seminars/site_libs/revealjs/plugin/notes/notes.esm.js
-  - teaching/seminars/site_libs/revealjs/plugin/search/search.esm.js
-  - teaching/seminars/site_libs/revealjs/plugin/zoom/zoom.esm.js
