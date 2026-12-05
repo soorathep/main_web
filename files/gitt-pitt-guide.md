@@ -89,8 +89,8 @@ the quick start at the top of the script shows how.
 - A **staircase of small potential steps**; hold each step until the current decays to a small
   cut-off, then step again. Integrate the current over a step to get the charge ΔQ (→ incremental
   capacity dQ/dE and the OCV curve).
-- Keep steps **small** — `ΔE ≪ RT/F ≈ 25 mV` (commonly 5–20 mV) — so the response is linear and D
-  can be read almost continuously vs potential.
+- Keep steps **small** against `RT/F ≈ 25 mV` — commonly 5–10 mV; go up to 20 mV only where D changes
+  slowly with potential — so the response is linear and D can be read almost continuously vs potential.
 - Run charge and discharge over the full window.
 
 ### How to calculate D (current transient of each step)

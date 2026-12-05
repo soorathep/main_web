@@ -10,7 +10,7 @@
     <ul class="gp-ul">
       <li><b>Reference electrode</b> — state it; quote all potentials against it</li>
       <li><b>Window</b> — inside electrolyte stability; only wide enough to capture the peaks</li>
-      <li><b>Scan-rate range</b> — cover ≥ a decade (e.g. 5–100 mV/s) so the slopes are well defined</li>
+      <li><b>Scan-rate range</b> — cover ≥ a decade so the slopes are well defined: e.g. 5–100 mV/s for a dissolved couple, typically 0.1–2 mV/s for an insertion (battery) electrode</li>
       <li><b>Cycles</b> — report a <b>stabilised</b> cycle (3rd–5th), not the first (formation)</li>
       <li><b>iR compensation</b> at high rates; 3-electrode cell; state area / active mass / temperature</li>
     </ul>
@@ -57,7 +57,8 @@ Capacitance:    C = (∮ i dV) / (2·v·ΔV) ;   C_specific = C / m</pre>
     <ul>
       <li><b>Cycles:</b> report which cycle you show; use a stabilised one for quantitative reads; overlay cycle 1 → N to show activation</li>
       <li><b>Samples:</b> fix window/rate set/reference/cycle; <b>normalise</b> current (mA cm⁻² or A g⁻¹); report E_p, i_p, D, C, b as <b>mean ± SD with n</b>; overlay CVs thin + representative bold</li>
-      <li><b>b-value first</b> — Randles–Ševčík is for diffusion-controlled reversible couples; capacitive current inflates i_p and it gives only an <em>apparent</em> D on porous electrodes</li>
+      <li><b>b-value first</b> — Randles–Ševčík is for diffusion-controlled reversible couples; capacitive current inflates i_p and it gives only an <em>apparent</em> D on porous electrodes. For an insertion electrode, C is the ion concentration in the solid; the constant 2.69e5 holds at 25 °C</li>
+      <li><b>Dunn split</b> — use scan rates over which the peaks hardly shift, and correct for iR first; peak shift and ohmic polarisation at high v can inflate the capacitive share</li>
       <li>iR drop distorts peaks at high v · geometric vs BET area shifts D · the first cycle is not steady state</li>
     </ul>
   </div>

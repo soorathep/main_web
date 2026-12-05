@@ -30,8 +30,10 @@ peak positions, peak currents, and how they change with `v` you get: **redox pot
 - **Reference electrode** — state it (Ag/AgCl, SCE, Li/Li⁺, Hg/HgO…) and quote all potentials against it.
 - **Potential window** — inside the electrolyte's stability; extend only far enough to capture the
   peaks. Going too far adds side reactions and irreversible damage.
-- **Scan-rate range** — cover **at least a decade**, e.g. 5, 10, 20, 50, 100 (mV/s), so slopes
-  (i_p vs √v, log–log) are well defined. Low rates → near-equilibrium; high rates → kinetics + more iR.
+- **Scan-rate range** — cover **at least a decade**, so slopes (i_p vs √v, log–log) are well defined:
+  e.g. 5, 10, 20, 50, 100 mV/s for a dissolved couple; for an insertion (battery) electrode use much lower
+  rates, typically 0.1, 0.2, 0.5, 1, 2 mV/s, because diffusion in the solid is slow.
+  Low rates → near-equilibrium; high rates → kinetics + more iR.
 - **Start potential & equilibration** — start at OCV (or a defined potential) and let the cell settle.
 - **Number of cycles** — run several and **report a stabilised cycle** (often the 3rd–5th), not the
   first (formation/activation). Show cycle 1 vs stabilised if they differ.
@@ -52,6 +54,9 @@ Plot **i_p vs √v** (a straight line through ~0 confirms diffusion control) and
 D = ( slope / (2.69e5 · n^(3/2) · A · C) )²
 ```
 `n` electrons, `A` electrode area (cm²), `C` bulk concentration (mol cm⁻³; 1 mM = 1e-6), `v` (V s⁻¹).
+For an insertion electrode, `C` is the concentration of the inserted ion in the solid (mol cm⁻³) and D is
+an apparent value. The constant 2.69e5 holds at 25 °C; at another temperature use
+`i_p = 0.4463 · n·F·A·C · (n·F·v·D / (R·T))^(1/2)`.
 For quasi-reversible/irreversible systems this constant changes (use the α-dependent form).
 
 ### Reversibility diagnostics
@@ -71,6 +76,9 @@ At a **fixed potential**, across scan rates:
 i(V) = k1·v + k2·√v      (k1·v = capacitive,  k2·√v = diffusion)
 i(V)/√v = k1·√v + k2      → fit vs √v to get k1, k2 ; integrate the capacitive part over the sweep
 ```
+Use scan rates over which the peaks hardly shift, and correct for iR first. The fit assumes that the current
+at a fixed potential changes only through v; peak shift and ohmic polarisation at the higher rates break that
+assumption and can inflate the capacitive share.
 
 ### Capacitance from the CV loop
 ```

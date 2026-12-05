@@ -9,7 +9,7 @@
     <ul class="gp-ul">
       <li><b>Current</b> — give C-rate <b>and</b> density (mA cm⁻²/g), and define what 1C means</li>
       <li><b>Voltage window</b> (cut-offs); <b>CC vs CC–CV</b> — state the CV cut-off current</li>
-      <li><b>Formation cycles</b> — report a steady cycle, not the first</li>
+      <li><b>Formation cycles</b> — report the first cycle <em>and</em> a steady cycle, each with its cycle number</li>
       <li>Temperature, cycle count, cell format, and <b>mass loading</b></li>
     </ul>
   </div>
@@ -18,11 +18,14 @@
     <div class="bc-h">Calculations</div>
     <pre>Specific capacity   q  = I·Δt / (3.6·m)          [mAh/g]   (I[A], Δt[s], m[g])
 Coulombic eff.      CE = Q_dis/Q_ch = Δt_dis/Δt_ch (constant I)   [%]
+                    plating/stripping half-cell (e.g. Zn||Cu):  CE = Q_strip/Q_plate
 Specific energy     E  = I·∫V dt /(3.6·m) [mWh/g];  V̄ = E/q
 Retention           = Q_N / Q_1 × 100 %
 
 Supercapacitor:  C = I / |dV/dt|  → C_spec = C/m [F/g]   (fit discharge slope, exclude IR)
-                 ESR = ΔV_IR / (2·I) [Ω];   E = ½ C ΔV² ;   P = E/Δt_dis</pre>
+                 ESR = ΔV_IR / (2·I) [Ω];   E = ½ C ΔV² ;   P = E/Δt_dis
+                 C is the cell value; symmetric cell: C_electrode [F/g] = 4·C/m_total (both electrodes)
+                 ESR: ΔV_IR/(2·I) at a current reversal; ΔV_IR/I for a step from rest</pre>
     <figure class="gp-fig">
       <a href="{{ site.baseurl }}/img/resources/gcd-annotated.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gcd-annotated.png" alt="Left: voltage against time for one constant-current cycle of a battery-type cell, with the charge and discharge times, the cut-off voltages, the drop at current reversal and the area under the discharge curve marked. Right: the triangular voltage curve of a capacitor-type cell, with the voltage step at current reversal and the slope of the discharge marked." loading="lazy"></a>
       <figcaption><b>Where each quantity comes from.</b> Left: one cycle of a battery-type cell. The two times

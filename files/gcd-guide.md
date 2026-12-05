@@ -31,7 +31,8 @@ capacitors, **capacitance** and **ESR**.
 - **Voltage window** — the cut-offs; inside the safe range for the chemistry.
 - **CC vs CC–CV** — say whether you hold at the top (constant-voltage step) and give the **CV cut-off
   current**; a CC–CV charge adds capacity that a CC-only discharge will not return (affects CE).
-- **Formation cycles** — run a few and **report a steady cycle**, not the first.
+- **Formation cycles** — run a few. **Report both the first cycle and a steady cycle**, each with its
+  cycle number: the first-cycle CE is a result in its own right (see the Battery reporting checklist).
 - **Rest / relaxation** between charge and discharge, if any.
 - **Temperature** (and whether controlled); **number of cycles**; cell format and **mass loading**.
 
@@ -44,6 +45,7 @@ capacitors, **capacitance** and **ESR**.
 Specific capacity   q   = I·Δt / (3.6·m)              [mAh/g]   (I in A, Δt in s, m in g)
 Areal capacity      q_A = I·Δt / (3600·A)             [mAh/cm²]
 Coulombic eff.      CE  = Q_dis / Q_ch  = Δt_dis/Δt_ch  (constant I)   [%]
+                    plating/stripping half-cell (e.g. Zn||Cu):  CE = Q_strip / Q_plate
 Specific energy     E   = I·∫V dt / (3.6·m)           [mWh/g]
 Average voltage     V̄   = E / q
 Capacity retention  = Q_N / Q_1 × 100 %
@@ -53,16 +55,21 @@ Capacity retention  = Q_N / Q_1 × 100 %
 ```
 Capacitance (discharge slope)   C = I / |dV/dt|        → C_specific = C/m   [F/g]
    (fit dV/dt on the linear 10–90 % of the discharge, EXCLUDING the IR drop)
-ESR (from the IR drop at reversal)  ESR = ΔV_IR / (2·I)   [Ω]
+ESR (from the IR drop at reversal)  ESR = ΔV_IR / (2·I)   [Ω]     (step from rest: ESR = ΔV_IR / I)
 Energy  E = ½ C ΔV²        Power  P = E / Δt_dis
 ```
 Use the **discharge** branch and a **two-electrode** cell for device-relevant capacitor numbers.
+
+`C` from the slope is the **cell** capacitance. In a symmetric two-electrode cell the two electrodes are in
+series, so the specific capacitance of one electrode is `C_electrode = 4·C_cell / m_total` (m_total = active
+mass of both electrodes): four times `C_cell / m_total`. **State which one you report and the mass basis.**
 
 ---
 
 ## Running several cycles
 
-- **Report which cycle** the capacity/CE come from — a steady cycle, not formation.
+- **Report which cycle** each capacity/CE value comes from — give the first cycle and a steady cycle, and
+  do not present a formation cycle as the steady value.
 - Plot **capacity vs cycle** and **CE vs cycle**; show **voltage profiles at selected cycles**
   (e.g. 1st, 10th, Nth) to reveal how the shape changes.
 - **Do not point-by-point average voltage profiles** across cycles or cells — it smears plateaus.
