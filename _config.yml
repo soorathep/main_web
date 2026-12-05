@@ -12,7 +12,7 @@ permalink: /news/:year/:month/:day/:title/
 # Visitor analytics (Cloudflare Web Analytics, no cookies). Leave empty to keep it off.
 # Cloudflare dashboard > Web Analytics > Add a site > www.skhgroup.net > Manage site,
 # then copy only the token from the JS snippet: data-cf-beacon='{"token": "THIS PART"}'
-cloudflare_analytics_token: ""
+cloudflare_analytics_token: "84d93d52dc1946d38c53cb57b11cae82"
 
 defaults:
   - scope: {path: "", type: posts}
