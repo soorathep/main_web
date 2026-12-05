@@ -113,7 +113,10 @@ and report λ.
 
 Quantitative EIS means fitting a circuit and reporting its elements. The script `eis_fit.py`
 (in the downloads) fits `Rs–(R∥CPE)–…–Warburg` circuits by complex non-linear least squares and
-returns each value **± uncertainty** and a reduced **χ²**, with a data-vs-fit + residual plot.
+returns each value **± uncertainty** and **χ²**, with a data-vs-fit + residual plot. Its χ² is the sum of
+the squared relative residuals (each divided by |Z|) per degree of freedom, so √χ² is the typical relative
+misfit: χ² = 1e-4 means about 1 %. The script also lists any parameter that ends on a limit of its search
+range (for example a CPE exponent of exactly 1); such a value is set by the limit, not by the data.
 
 **Elements.** `R` resistance; `CPE` (constant-phase element) `Z = 1/(Q(jω)^a)` — `a=1` is an ideal
 capacitor, `a<1` a depressed arc; `Warburg` `Z = Aw(1−j)/√ω` for semi-infinite diffusion.
@@ -131,7 +134,7 @@ capacitor, `a<1` a depressed arc; `Warburg` `Z = Aw(1−j)/√ω` for semi-infin
 4. **Add a Warburg only** if there is a low-frequency ~45° tail.
 5. **Keep it as simple as the data justify (Occam).** More elements always lower χ², so watch for the
    signs of over-fitting: huge parameter uncertainties, parameters that change with the initial guess,
-   or physically impossible values.
+   a value that ends on a limit of the search range, or physically impossible values.
 6. **Judge by the residuals** — they should be small and *unstructured* vs frequency. A rising or
    oscillating residual means the circuit is missing something. χ² alone is not enough.
 7. **Report** the circuit drawn out, every value ± uncertainty, and χ². Tie each element to a physical

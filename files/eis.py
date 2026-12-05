@@ -22,6 +22,8 @@ Quick start
     Z = Zr + 1j*Zi
     print(eis.read_Rs_Rct(f, Z))
     eis.plot_nyquist_bode(f, Z, save="eis.png")
+
+Tested with Python 3.13, NumPy 2.5 and Matplotlib 3.11.
 """
 import numpy as np
 
@@ -81,13 +83,17 @@ def read_Rs_Rct(f, Z):
 
 
 def illustrative_drt(ax, arcs, Rs=0.0):
-    """Draw a DRT-style γ(τ) with one peak per arc (area ∝ R). Illustrative:
-    the real thing comes from pyDRTtools on measured data."""
+    """Draw a DRT-style γ(τ) with one peak per arc. Each peak is a Gaussian on the
+    ln τ axis whose area equals the R of the arc (γ is per unit ln τ); it is broader
+    for a lower phi. Illustrative: the real thing comes from pyDRTtools on measured data."""
     tau = np.logspace(-4, 0.5, 800)
     gamma = np.zeros_like(tau)
+    heights = []
     for (R, t0, phi) in arcs:
-        width = 0.20 / phi                       # broader for lower phi
-        gamma += R * np.exp(-0.5 * (np.log10(tau) - np.log10(t0))**2 / width**2)
+        width = 0.20 / phi                       # standard deviation in decades; broader for lower phi
+        peak = R / (width * np.log(10) * np.sqrt(2 * PI))   # height that makes the area in ln τ equal R
+        gamma += peak * np.exp(-0.5 * (np.log10(tau) - np.log10(t0))**2 / width**2)
+        heights.append(peak)
     try:
         import labpalette as lp; teal = lp.C["teal"]
     except Exception:
@@ -96,9 +102,9 @@ def illustrative_drt(ax, arcs, Rs=0.0):
     ax.fill_between(tau, gamma, color=teal, alpha=0.12)
     ax.set_xscale("log"); ax.set_xlabel("τ (s)"); ax.set_ylabel("γ(τ)  (Ω)")
     ax.set_ylim(0, gamma.max() * 1.5)                 # headroom so labels clear the title
-    ax.set_title("DRT — one peak per process", pad=10)
-    for (R, t0, phi) in arcs:
-        ax.annotate(f"τ ≈ {t0:g} s\nR ≈ {R:g} Ω", (t0, R),
+    ax.set_title("DRT: one peak per process", pad=10)
+    for (R, t0, phi), peak in zip(arcs, heights):
+        ax.annotate(f"τ ≈ {t0:g} s\narea: R ≈ {R:g} Ω", (t0, peak),
                     textcoords="offset points", xytext=(0, 6),
                     ha="center", va="bottom", fontsize=7)
 

@@ -29,6 +29,8 @@ Quick start
     ip = np.array([...])                          # A, anodic peak per scan rate
     print(cv.randles_sevcik_D(v, ip, n=1, A=1.0, C=1e-6))
     print(cv.b_value(v, ip))
+
+Tested with Python 3.13, NumPy 2.5 and Matplotlib 3.11.
 """
 import numpy as np
 
@@ -100,6 +102,12 @@ def _synthetic_cv(v, D_true=1e-6, n=1, A=1.0, C=1e-6, E0=0.20, E_start=-0.10, E_
     return E, np.convolve(m, w)[:E.size] / np.sqrt(dE / v)
 
 
+def _sci(x, digits=1):
+    """Format a number for a plot label: 2.2e-11 becomes 2.2×10⁻¹¹ (matplotlib mathtext)."""
+    m, e = f"{x:.{digits}e}".split("e")
+    return rf"${m}\times10^{{{int(e)}}}$"
+
+
 def plot_cv(save="cv_example.png"):
     import matplotlib.pyplot as plt
     try:
@@ -112,17 +120,17 @@ def plot_cv(save="cv_example.png"):
     for k, vr in enumerate(rates):
         E, i = _synthetic_cv(vr)
         col = cyc[k % len(cyc)]
-        ax[0].plot(E, i * 1e6, color=col, lw=1.1, label=f"{vr*1000:.0f} mV/s")
+        ax[0].plot(E, i * 1e6, color=col, lw=1.1, label=f"{vr*1000:.0f} mV s⁻¹")
         ip_list.append(i.max())                                  # anodic peak, read from the curve
-    ax[0].set_xlabel("E (V vs ref)"); ax[0].set_ylabel("i (µA)")
-    ax[0].set_title("CV at several scan rates"); ax[0].legend(fontsize=6, ncol=2)
+    ax[0].set_xlabel("E (V vs. reference)"); ax[0].set_ylabel("i (µA)")
+    ax[0].set_title("CV at several scan rates"); ax[0].legend(fontsize=7, frameon=False)
     ipa = np.array(ip_list)
     res = randles_sevcik_D(rates, ipa, n=1, A=1.0, C=1e-6)
     ax[1].plot(np.sqrt(rates), ipa * 1e6, "o", color=amber, ms=6)
     xf = np.linspace(0, np.sqrt(rates.max()) * 1.05, 50)
     ax[1].plot(xf, res["slope"] * xf * 1e6, color=teal, lw=1.2)
-    ax[1].set_xlabel("√v  (V/s)^0.5"); ax[1].set_ylabel("i_p (µA)")
-    ax[1].set_title(f"Randles–Ševčík → D ≈ {res['D']:.1e} cm²/s")
+    ax[1].set_xlabel("√v  (V$^{1/2}$ s$^{-1/2}$)"); ax[1].set_ylabel("i$_p$ (µA)")
+    ax[1].set_title(f"Randles–Ševčík: D ≈ {_sci(res['D'])} cm² s⁻¹")
     fig.tight_layout(); fig.savefig(save, dpi=150)
     return save, res
 

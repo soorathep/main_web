@@ -71,9 +71,10 @@
     R<sub>ct,total</sub> ≈ 85 Ω. Each gives a capacitance <code>C = τ/R</code>: ≈ 80 µF and ≈ 830 µF.
     The low-frequency 45° tail is diffusion (Warburg).</p>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/eis-drt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/eis-drt-example.png" alt="Nyquist, Bode and DRT of an example spectrum" loading="lazy"></a>
-      <figcaption>Nyquist (equal axes), Bode, and the DRT — one peak per process — from <code>eis.py</code>.
-      For real DRT on measured data use pyDRTtools and report λ.</figcaption>
+      <a href="{{ site.baseurl }}/img/resources/eis-drt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/eis-drt-example.png" alt="Three plots of one synthetic spectrum. Left: Nyquist plot with equal axes, two overlapping arcs and a diffusion tail. Centre: Bode plot of the modulus and the phase against frequency. Right: an illustrative DRT with two peaks, at 2 ms and 50 ms, whose areas are 25 and 60 ohms." loading="lazy"></a>
+      <figcaption>Nyquist (equal axes), Bode, and an illustrative DRT with one peak per process, from <code>eis.py</code>.
+      Each peak is drawn so that its area on the ln τ axis equals the R of its arc. For a real DRT of measured
+      data use pyDRTtools and report λ.</figcaption>
     </figure>
   </div>
 
@@ -86,14 +87,16 @@
       <li><b>Validate first</b> (Lin-KK) — a bad spectrum can't be rescued by a circuit</li>
       <li><b>Let physics set the count:</b> run the DRT — the number of peaks = number of R∥CPE arcs you need</li>
       <li><b>CPE, not ideal C</b>, for depressed arcs; add a <b>Warburg</b> only if there's a low-frequency 45° tail</li>
-      <li><b>Keep it simple (Occam):</b> more elements always lower χ², but huge parameter uncertainties, or values that wander with the initial guess, mean over-fitting / a non-unique circuit</li>
+      <li><b>Keep it simple (Occam):</b> more elements always lower χ², but huge parameter uncertainties, values that wander with the initial guess, or a value that ends on a limit of the search range (the script lists these) mean over-fitting / a non-unique circuit</li>
       <li><b>Judge by the residuals</b> (small &amp; unstructured vs frequency), not χ² alone; tie every element to a physical process</li>
     </ul>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/eis-fit-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/eis-fit-example.png" alt="ECM fit overlaid on Nyquist, and residuals" loading="lazy"></a>
+      <a href="{{ site.baseurl }}/img/resources/eis-fit-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/eis-fit-example.png" alt="Left: Nyquist plot of the synthetic spectrum with the fitted circuit drawn through the points. Right: relative residuals of the real and imaginary parts against frequency, scattered around zero within about 4 percent." loading="lazy"></a>
       <figcaption>Data vs an Rs–(R∥CPE)–(R∥CPE)–Warburg fit (left) and the residuals (right), from
       <code>eis_fit.py</code>. Small, unstructured residuals = a trustworthy fit; a good fit to the
-      <em>wrong</em> circuit is still wrong.</figcaption>
+      <em>wrong</em> circuit is still wrong. The χ² of the script is the sum of the squared relative residuals
+      per degree of freedom, so 1.1 × 10⁻⁴ means a typical misfit of about 1 %. The scatter grows at high
+      frequency because the demo adds noise of constant size (0.15 Ω) while |Z| falls to 8 Ω; it shows no trend.</figcaption>
     </figure>
   </div>
 

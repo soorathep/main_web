@@ -79,7 +79,9 @@ geometric or BET — BET can shift D by orders of magnitude).
 **Do not do this by hand for 50 steps.** Use `gitt_pitt.py` (in the Resources downloads): it finds
 each pulse, extracts E1–E4, computes D vs SOC, checks that E is linear in √t during each pulse, and
 plots it; run `python gitt_pitt.py` for a demo. Load your run as arrays (time, current, voltage) first;
-the quick start at the top of the script shows how.
+the quick start at the top of the script shows how. The SOC axis of the script is the share of the charge
+passed in the run, counted from the start of the file, so analyse a charge run and a discharge run as two
+separate calls (for a discharge run the axis is the depth of discharge).
 
 ---
 

@@ -10,7 +10,7 @@
     <ul class="gp-ul">
       <li><b>Reference electrode</b> — state it; quote all potentials against it</li>
       <li><b>Window</b> — inside electrolyte stability; only wide enough to capture the peaks</li>
-      <li><b>Scan-rate range</b> — cover ≥ a decade so the slopes are well defined: e.g. 5–100 mV/s for a dissolved couple, typically 0.1–2 mV/s for an insertion (battery) electrode</li>
+      <li><b>Scan-rate range</b> — cover ≥ a decade so the slopes are well defined: e.g. 5–100 mV s⁻¹ for a dissolved couple, typically 0.1–2 mV s⁻¹ for an insertion (battery) electrode</li>
       <li><b>Cycles</b> — report a <b>stabilised</b> cycle (3rd–5th), not the first (formation)</li>
       <li><b>iR compensation</b> at high rates; 3-electrode cell; state area / active mass / temperature</li>
     </ul>
@@ -39,14 +39,14 @@ Capacitance:    C = (∮ i dV) / (2·v·ΔV) ;   C_specific = C / m</pre>
 
   <div class="gp-block">
     <div class="bc-h">Worked example (D from Randles–Ševčík)</div>
-    <p>Redox couple: n = 1, A = 1 cm², C = 1 mM = 1×10⁻⁶ mol cm⁻³. The plot of i_p vs √v is linear with
-    <b>slope = 2.69×10⁻⁴ A/(V s⁻¹)^½</b>. Then:</p>
+    <p>Redox couple: n = 1, A = 1 cm², C = 1 mM = 1×10⁻⁶ mol cm⁻³. The plot of i<sub>p</sub> against √v is linear with
+    <b>slope = 2.69×10⁻⁴ A (V s⁻¹)<sup>−1/2</sup></b>. Then:</p>
     <pre>D = ( 2.69e-4 / (2.69e5 · 1 · 1 · 1e-6) )²  =  (1e-3)²  =  1×10⁻⁶ cm² s⁻¹</pre>
     <p class="gp-def">The script <code>cv.py</code> (downloads) does this from your (v, i_p) data, plus the
     b-value, Dunn split, and capacitance — its demo produced the figure below.</p>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/cv-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/cv-example.png" alt="CV at several scan rates and the Randles–Sevcik plot" loading="lazy"></a>
-      <figcaption>CV at several scan rates (left) and i_p vs √v giving D (right), from <code>cv.py</code>.
+      <a href="{{ site.baseurl }}/img/resources/cv-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/cv-example.png" alt="Left: simulated voltammograms of one reversible couple at five scan rates from 10 to 200 mV per second. Right: the anodic peak current against the square root of the scan rate, with the straight-line fit that gives D." loading="lazy"></a>
+      <figcaption>CV at several scan rates (left) and i<sub>p</sub> against √v, which gives D (right), from <code>cv.py</code>.
       The demo couple is simulated for planar diffusion (ΔE<sub>p</sub> = 58 mV); the peak currents are read
       from the curves, and the fit returns the D that was put in.</figcaption>
     </figure>

@@ -33,6 +33,8 @@ Quick start
 The functions work on numbers and arrays. They do not read cycler file formats
 or split a long run into cycles: export each half-cycle (or the per-cycle
 capacities) from your cycler software first. The demo figure is synthetic.
+
+Tested with Python 3.13, NumPy 2.5 and Matplotlib 3.11.
 """
 import numpy as np
 
@@ -110,7 +112,7 @@ def plot_gcd(save="gcd_example.png"):
     ax[0].plot(q, Vc, color=teal, lw=1.3, label="charge")
     ax[0].plot(q, Vd, color=amber, lw=1.3, label="discharge")
     ax[0].set_xlabel("specific capacity (mAh g⁻¹)"); ax[0].set_ylabel("voltage (V)")
-    ax[0].set_title("GCD voltage profile"); ax[0].legend(fontsize=7)
+    ax[0].set_title("GCD voltage profile"); ax[0].legend(fontsize=7, frameon=False)
     cyc, Qd, CE = _cycling()
     ax[1].plot(cyc, Qd, "o", color=amber, ms=3.5)
     ax[1].set_xlabel("cycle number"); ax[1].set_ylabel("discharge capacity (mAh g⁻¹)", color=amber)
@@ -118,7 +120,7 @@ def plot_gcd(save="gcd_example.png"):
     a2 = ax[1].twinx(); a2.plot(cyc, CE, "-", color=teal, lw=1.2)
     a2.set_ylabel("Coulombic efficiency (%)", color=teal); a2.tick_params(axis="y", colors=teal)
     a2.set_ylim(95, 100.5)
-    ax[1].set_title("Capacity & CE vs cycle")
+    ax[1].set_title("Capacity and Coulombic efficiency per cycle")
     fig.tight_layout(); fig.savefig(save, dpi=150)
     return save
 

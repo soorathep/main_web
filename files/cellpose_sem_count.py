@@ -27,6 +27,9 @@ Tested with cellpose 4.2.1 (Cellpose-SAM).
 Before you trust the numbers
     The model was trained on images of cells, not on SEM particles. Look at the outline
     overlay of every image, and count a few fields by hand to check the result.
+    A particle that touches the edge of the image is cut off, so it is measured too small.
+    The CSV marks these in the column touches_border; pass --drop-border to leave them out
+    of the count and the size distribution.
 
 If you publish numbers from this script, cite the segmentation model
     M. Pachitariu, M. Rariden, C. Stringer, "Cellpose-SAM: superhuman generalization for
@@ -69,6 +72,8 @@ def parse_args():
                    help="discard objects smaller than this area in pixels")
     p.add_argument("--min-circularity", type=float, default=0.0,
                    help="keep only particles at or above this circularity, 1.0 being a perfect disc")
+    p.add_argument("--drop-border", action="store_true",
+                   help="discard particles that touch the edge of the image (after the crop)")
     p.add_argument("--flow-threshold", type=float, default=0.4)
     p.add_argument("--cellprob-threshold", type=float, default=0.0)
     p.add_argument("--cpu", action="store_true", help="use the CPU even when a GPU is available")
@@ -99,15 +104,23 @@ def segment(img, args):
     return masks
 
 
-def measure_particles(masks, pixel_size_nm, min_area, min_circularity):
-    """One row per particle, in nanometres. Circularity is 4 pi A / P^2."""
+def measure_particles(masks, pixel_size_nm, min_area, min_circularity, drop_border=False):
+    """One row per particle, in nanometres. Circularity is 4 pi A / P^2.
+
+    touches_border marks a particle whose bounding box reaches the edge of the image;
+    with drop_border these particles are removed.
+    """
     props = measure.regionprops_table(
         masks,
         properties=("label", "area", "perimeter", "equivalent_diameter_area",
                     "major_axis_length", "minor_axis_length",
-                    "eccentricity", "solidity", "centroid"),
+                    "eccentricity", "solidity", "centroid", "bbox"),
     )
     df = pd.DataFrame(props)
+    h, w = masks.shape                       # a particle at the edge is cut off: its size is too small
+    df["touches_border"] = ((df["bbox-0"] == 0) | (df["bbox-1"] == 0) |
+                            (df["bbox-2"] == h) | (df["bbox-3"] == w))
+    df = df.drop(columns=["bbox-0", "bbox-1", "bbox-2", "bbox-3"])
     df = df[df["area"] >= min_area].copy()
 
     perim = df["perimeter"].replace(0, np.nan)
@@ -122,6 +135,8 @@ def measure_particles(masks, pixel_size_nm, min_area, min_circularity):
 
     if min_circularity > 0:
         df = df[df["circularity"] >= min_circularity]
+    if drop_border:
+        df = df[~df["touches_border"]]
 
     return df.reset_index(drop=True)
 
@@ -159,13 +174,16 @@ def main():
 
     img = load_grayscale(args.image, args.crop_bottom)
     masks = segment(img, args)
-    df = measure_particles(masks, args.pixel_size, args.min_area, args.min_circularity)
+    df = measure_particles(masks, args.pixel_size, args.min_area, args.min_circularity,
+                           args.drop_border)
 
     df.to_csv(f"{stem}_particles.csv", index=False)
     make_figure(img, masks, df, stem, args.pixel_size)
 
     d = df["equivalent_diameter_area_nm"]
     print(f"particles kept      : {len(df)}")
+    if not args.drop_border:
+        print(f"touching the edge   : {int(df['touches_border'].sum())} (kept; --drop-border removes them)")
     print(f"equivalent diameter : {d.mean():.1f} +/- {d.std():.1f} nm")
     print(f"circularity         : {df['circularity'].mean():.2f}")
     print(f"written             : {stem}_particles.csv, {stem}_analysis.pdf/.png")

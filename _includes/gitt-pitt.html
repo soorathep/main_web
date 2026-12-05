@@ -61,7 +61,7 @@ Homogeneous sphere (radius R; fixed surface):       s = −π²D/R²     → D =
     <p>The transient shape or a dip in apparent D can suggest a change worth investigating, but neither identifies a phase transition without independent evidence.</p>
     <p><code>gitt_pitt.py</code>: The current script uses only the one-sided planar-film prefactor for PITT. Do not use a particle radius as its input length. Its synthetic demo has a prescribed dip in D.</p>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/pitt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/pitt-example.png" alt="PITT ln I fit and D vs potential" loading="lazy"></a>
+      <a href="{{ site.baseurl }}/img/resources/pitt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/pitt-example.png" alt="Synthetic PITT example. Left: the logarithm of the current against time for one potential step, with the straight long-time fit. Right: the apparent diffusion coefficient against potential, with a dip near 3.75 V." loading="lazy"></a>
       <figcaption>Synthetic planar-film PITT example: the long-time ln|I| fit of one step (left) and apparent D across potential
       (right), from <code>gitt_pitt.py</code>.</figcaption>
     </figure>
@@ -81,7 +81,7 @@ D = (4 / π·600) · (2.77e-4)² · (8/40)²  ≈  6.5 × 10⁻¹²  cm² s⁻¹
     the figure below.</p>
     <figure class="gp-fig">
       <a href="{{ site.baseurl }}/img/resources/gitt-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gitt-example.png" alt="Synthetic GITT run of sixteen pulses and rests, and the apparent D against state of charge compared with the D put into the model" loading="lazy"></a>
-      <figcaption>GITT pulses &amp; rests (left) and the apparent D across SOC (right), from <code>gitt_pitt.py</code>.
+      <figcaption>GITT pulses and rests (left) and the apparent D across SOC (right), from <code>gitt_pitt.py</code>.
       The demo run is computed from a planar-diffusion model with a prescribed dip in D (dashed line); the
       analysis recovers it within 5 %. Its first step has the numbers of the worked example above.</figcaption>
     </figure>

@@ -119,7 +119,7 @@
         - label: "eis_fit.py: equivalent-circuit fit"
           file: eis_fit.py
           kind: PY
-          desc: "Fits Rs–(R∥CPE)–…–Warburg circuits (complex least-squares) with values ± uncertainty and χ², plus a data-vs-fit + residual plot and model-selection guidance. Demo: python eis_fit.py"
+          desc: "Fits Rs–(R∥CPE)–…–Warburg circuits (complex least-squares) with values ± uncertainty and χ², lists any parameter that ends on a limit of the search range, and draws a data-vs-fit + residual plot. Model-selection guidance in the file header. Demo: python eis_fit.py"
         - label: "drt_pyDRTtools.py: real DRT"
           file: drt_pyDRTtools.py
           kind: PY
@@ -155,7 +155,7 @@
         - label: "Python script: cellpose_sem_count.py"
           file: cellpose_sem_count.py
           kind: PY
-          desc: "Segment, filter by shape, measure. Outputs a per-particle CSV plus an outline overlay and size distribution in the lab palette. Install with: pip install cellpose scikit-image pandas matplotlib. The --pixel-size option (nm per pixel) is required, so every length is reported in nanometres. Keep labpalette.py in the same folder for the lab palette."
+          desc: "Segment, filter by shape, measure. Outputs a per-particle CSV plus an outline overlay and size distribution in the lab palette. Install with: pip install cellpose scikit-image pandas matplotlib. The --pixel-size option (nm per pixel) is required, so every length is reported in nanometres. The CSV marks particles cut by the edge of the image, and --drop-border leaves them out. Keep labpalette.py in the same folder for the lab palette."
     - title: Molecular simulation &amp; cloud computing
       howto: computational
 

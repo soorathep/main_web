@@ -29,6 +29,8 @@ Quick start
     P = gp.PARAMS(m_B=1.5e-3, M_B=96.0, V_M=20.0, S=1.13)            # EDIT THESE
     soc, D, steps = gp.analyse_gitt(t, I, V, P)
     gp.plot_gitt(t, I, V, soc, D, save="gitt.png")
+
+Tested with Python 3.13, NumPy 2.5 and Matplotlib 3.11.
 """
 from dataclasses import dataclass
 import numpy as np
@@ -80,6 +82,10 @@ def analyse_gitt(t, I, V, P):
     skipped, because its E1 is not known. Each step also carries r2_sqrt,
     the R² of a straight-line fit of E against √t during the pulse: the equation
     assumes that line, so treat a step with R² well below 0.99 with suspicion.
+
+    soc_fraction is the share of the charge passed in this run (0 to 1), counted
+    from the start of the file. Analyse a charge run and a discharge run as two
+    separate calls; for a discharge run the value is the depth of discharge.
     """
     t, I, V = map(lambda x: np.asarray(x, float), (t, I, V))
     segs = _segments(I)
@@ -180,6 +186,12 @@ def _synthetic_pitt(L, D_of_E, E1=3.3, E2=4.2, dE=0.02, dt=0.5):
     return np.array(t_all), np.array(I_all), np.array(V_all)
 
 
+def _sci(x, digits=1):
+    """Format a number for a plot label: 2.2e-11 becomes 2.2×10⁻¹¹ (matplotlib mathtext)."""
+    m, e = f"{x:.{digits}e}".split("e")
+    return rf"${m}\times10^{{{int(e)}}}$"
+
+
 def plot_pitt(steps, E, D, save="pitt_example.png"):
     import matplotlib.pyplot as plt
     try:
@@ -188,14 +200,14 @@ def plot_pitt(steps, E, D, save="pitt_example.png"):
         teal, amber = "#0F6E6B", "#E29A2D"
     s = steps[len(steps) // 2]                       # a representative step
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
-    ax[0].plot(s["t"], np.log(np.abs(s["I"])), color=teal, lw=1, label="ln|I|")
+    ax[0].plot(s["t"], np.log(np.abs(s["I"])), color=teal, lw=1, label="measured current")
     ax[0].plot(s["t_fit"], s["lnI_fit"], color=amber, lw=1.6, label="long-time fit")
-    ax[0].set_xlabel("time (s)"); ax[0].set_ylabel("ln |I|  (A)")
-    ax[0].set_title(f"PITT step at {s['E']:.2f} V  →  D = {s['D']:.1e} cm²/s")
-    ax[0].legend(fontsize=7)
+    ax[0].set_xlabel("time (s)"); ax[0].set_ylabel("ln(|I| / A)")
+    ax[0].set_title(f"PITT step at {s['E']:.2f} V: D = {_sci(s['D'])} cm² s⁻¹")
+    ax[0].legend(fontsize=7, frameon=False)
     ax[1].semilogy(E, D, "o-", color=amber, ms=5, lw=1.1)
     ax[1].set_xlabel("potential (V)"); ax[1].set_ylabel("D (cm² s⁻¹)")
-    ax[1].set_title("Apparent D vs potential")
+    ax[1].set_title("Apparent D against potential")
     fig.tight_layout(); fig.savefig(save, dpi=150)
     return save
 
@@ -262,7 +274,7 @@ def plot_gitt(t, I, V, soc, D, save="gitt_example.png", soc_in=None, D_in=None):
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
     ax[0].plot(t / 3600.0, V, color=teal, lw=1.2)
     ax[0].set_xlabel("time (h)"); ax[0].set_ylabel("voltage (V)")
-    ax[0].set_title("GITT — pulses & rests")
+    ax[0].set_title("GITT: pulses and rests")
     if D_in is not None:                             # demo only: the D that went into the model
         ax[1].semilogy(np.asarray(soc_in) * 100, D_in, "--", color="#66727C", lw=1.0, label="D put into the model")
     ax[1].semilogy(soc * 100, D, "o-", color=amber, ms=5, lw=1.2, label="D from the analysis")

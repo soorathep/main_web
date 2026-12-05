@@ -39,6 +39,8 @@ Quick start
     f, Zr, Zi = np.loadtxt("eis.csv", delimiter=",", unpack=True)
     r = eis_fit.fit_eis(f, Zr + 1j*Zi, model="two_RC_W")
     print(r["params"], r["perr"], r["chi2"])
+
+Tested with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11.
 """
 import numpy as np
 from scipy.optimize import least_squares
@@ -91,7 +93,17 @@ def _guess(model, f, Z):
 def fit_eis(f, Z, model="two_RC_W", p0=None):
     """Fit `model` to (f, Z). Proportional weighting (residual/|Z|).
 
-    Returns dict: names, params, perr (1σ), chi2 (reduced), Zfit, model.
+    Returns dict: names, params, perr (1σ), chi2, at_bound, Zfit, model.
+
+    chi2 is the sum of the squared relative residuals (real and imaginary parts,
+    each divided by |Z|) per degree of freedom. √chi2 is therefore the typical
+    relative misfit of one point: chi2 = 1e-4 means about 1 %. It equals a
+    statistical reduced χ² only if the measurement error is known and used as weight.
+
+    at_bound lists the parameters that ended on a limit of the search range
+    (for example a CPE exponent of exactly 1). Such a value is set by the limit,
+    not by the data: its uncertainty is not meaningful, and the circuit or the
+    starting values need another look.
     """
     f = np.asarray(f, float); Z = np.asarray(Z, complex)
     names, func = MODELS[model]
@@ -103,12 +115,16 @@ def fit_eis(f, Z, model="two_RC_W", p0=None):
         Zm = func(p, f)
         return np.concatenate([(Zm.real - Z.real) / w, (Zm.imag - Z.imag) / w])
 
-    lb = [1e-6] * len(p0)
+    lb = [1e-6] * len(p0)                  # R (Ω) and Aw (Ω s^-1/2) stay positive
     ub = [np.inf] * len(p0)
-    for i, n in enumerate(names):          # CPE exponents bounded 0..1
-        if n.startswith("a"):
+    for i, n in enumerate(names):
+        if n.startswith("a"):              # CPE exponents bounded 0..1
             ub[i] = 1.0
-    sol = least_squares(resid, p0, bounds=(lb, ub), method="trf", max_nfev=20000)
+        elif n.startswith("Q"):            # small electrodes reach Q of 1e-7 and below
+            lb[i] = 1e-12
+    sol = least_squares(resid, p0, bounds=(lb, ub), method="trf", x_scale="jac", max_nfev=20000)
+    at_bound = [n for n, v, lo, hi in zip(names, sol.x, lb, ub)
+                if v <= lo * (1 + 1e-6) or (np.isfinite(hi) and v >= hi * (1 - 1e-6))]
 
     # uncertainties from the Jacobian: cov = (JᵀJ)⁻¹ · s²
     dof = max(len(sol.fun) - len(p0), 1)
@@ -119,8 +135,14 @@ def fit_eis(f, Z, model="two_RC_W", p0=None):
     except np.linalg.LinAlgError:
         perr = np.full(len(p0), np.nan)
     chi2 = 2 * sol.cost / dof
-    return dict(names=names, params=sol.x, perr=perr, chi2=chi2,
+    return dict(names=names, params=sol.x, perr=perr, chi2=chi2, at_bound=at_bound,
                 Zfit=func(sol.x, f), model=model)
+
+
+def _sci(x, digits=1):
+    """Format a number for a plot label: 2.2e-11 becomes 2.2×10⁻¹¹ (matplotlib mathtext)."""
+    m, e = f"{x:.{digits}e}".split("e")
+    return rf"${m}\times10^{{{int(e)}}}$"
 
 
 def plot_fit(f, Z, res, save="eis-fit-example.png"):
@@ -135,14 +157,16 @@ def plot_fit(f, Z, res, save="eis-fit-example.png"):
     ax[0].plot(Zf.real, -Zf.imag, "-", color=amber, lw=1.4, label="fit")
     ax[0].set_aspect("equal", adjustable="datalim")
     ax[0].set_xlabel("Z′ (Ω)"); ax[0].set_ylabel("−Z″ (Ω)")
-    ax[0].set_title(f"{res['model']} fit  ·  χ²={res['chi2']:.1e}"); ax[0].legend(fontsize=7)
+    ax[0].set_title(f"Fit of the {res['model']} circuit (χ² = {_sci(res['chi2'])})")
+    ax[0].legend(fontsize=7, frameon=False)
     rr = (Zf.real - Z.real) / np.abs(Z) * 100
     ri = (Zf.imag - Z.imag) / np.abs(Z) * 100
     ax[1].semilogx(f, rr, "o-", color=teal, ms=3, lw=1, label="Re")
     ax[1].semilogx(f, ri, "o-", color=rust, ms=3, lw=1, label="Im")
     ax[1].axhline(0, color="#999", lw=0.6)
     ax[1].set_xlabel("f (Hz)"); ax[1].set_ylabel("relative residual (%)")
-    ax[1].set_title("Residuals (want small & unstructured)"); ax[1].legend(fontsize=7)
+    ax[1].set_title("Residuals (aim: small, without a trend)")
+    ax[1].legend(fontsize=7, frameon=False)
     fig.tight_layout(); fig.savefig(save, dpi=150)
     return save
 
@@ -158,6 +182,8 @@ def main():
     print(f"model: {res['model']}   χ² = {res['chi2']:.2e}")
     for n, v, e in zip(res["names"], res["params"], res["perr"]):
         print(f"  {n:>3} = {v:.4g} ± {e:.2g}")
+    if res["at_bound"]:
+        print("  at a limit of the search range (not set by the data):", ", ".join(res["at_bound"]))
     print("wrote", plot_fit(f, Z, res))
 
 

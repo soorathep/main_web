@@ -7,7 +7,7 @@
   <div class="gp-block">
     <div class="bc-h">Choosing parameters</div>
     <ul class="gp-ul">
-      <li><b>Current</b> — give C-rate <b>and</b> density (mA cm⁻²/g), and define what 1C means</li>
+      <li><b>Current</b> — give the C-rate <b>and</b> the current density (mA cm⁻² or mA g⁻¹), and define what 1C means</li>
       <li><b>Voltage window</b> (cut-offs); <b>CC vs CC–CV</b> — state the CV cut-off current</li>
       <li><b>Formation cycles</b> — report the first cycle <em>and</em> a steady cycle, each with its cycle number</li>
       <li>Temperature, cycle count, cell format, and <b>mass loading</b></li>
@@ -46,8 +46,9 @@ If charge took 3600 s and discharge 3560 s:  CE = 3560/3600 = 98.9 %</pre>
     retention, and supercap C/ESR from numbers and arrays that you load yourself (it does not read
     cycler file formats). Its demo, on synthetic data, produced the figure below.</p>
     <figure class="gp-fig">
-      <a href="{{ site.baseurl }}/img/resources/gcd-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gcd-example.png" alt="GCD voltage profile and capacity/CE vs cycle" loading="lazy"></a>
-      <figcaption>GCD voltage profile (left) and capacity &amp; CE vs cycle (right), from <code>gcd.py</code>.</figcaption>
+      <a href="{{ site.baseurl }}/img/resources/gcd-example.png" target="_blank" rel="noopener" title="Open the figure at full size"><img src="{{ site.baseurl }}/img/resources/gcd-example.png" alt="Synthetic GCD example. Left: charge and discharge voltage against specific capacity. Right: discharge capacity and Coulombic efficiency against cycle number over 60 cycles." loading="lazy"></a>
+      <figcaption>GCD voltage profile (left) and discharge capacity and Coulombic efficiency per cycle (right), from
+      <code>gcd.py</code>. Synthetic data.</figcaption>
     </figure>
   </div>
 

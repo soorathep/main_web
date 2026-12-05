@@ -145,6 +145,21 @@ def find_drt_peaks(tau, gamma, min_fraction=MIN_PEAK_FRACTION):
     return out
 
 
+def _sci(x, digits=1):
+    """Format a number for a plot label: 1e-4 becomes 10⁻⁴, 3.2e-4 becomes 3.2×10⁻⁴ (mathtext)."""
+    m, e = f"{x:.{digits}e}".split("e")
+    m = m.rstrip("0").rstrip(".")
+    return rf"$10^{{{int(e)}}}$" if m == "1" else rf"${m}\times10^{{{int(e)}}}$"
+
+
+def _eng(x, unit):
+    """Two significant figures with an SI prefix: (1.6e3, "Hz") becomes 1.6 kHz, (1e-4, "s") 100 µs."""
+    for scale, prefix in ((1e6, "M"), (1e3, "k"), (1.0, ""), (1e-3, "m"), (1e-6, "µ"), (1e-9, "n")):
+        if abs(x) >= scale:
+            return f"{float(f'{x / scale:.2g}'):g} {prefix}{unit}"
+    return f"{x:.1e} {unit}"
+
+
 def plot_drt(tau, gamma, lam, peaks, scan=None, k=None, how="L-curve", save="drt-real-example.png"):
     """Left: the L-curve with the chosen λ. Right: γ(τ) at λ, with λ/10 and 10·λ for comparison.
 
@@ -163,7 +178,7 @@ def plot_drt(tau, gamma, lam, peaks, scan=None, k=None, how="L-curve", save="drt
         fig, (axL, ax) = plt.subplots(1, 2, figsize=(9.0, 3.5), gridspec_kw={"width_ratios": [1, 1.35]})
         axL.loglog(scan["rho"], scan["eta"], "-o", color=slate, lw=1.0, ms=3)
         axL.loglog(scan["rho"][k], scan["eta"][k], "o", color=amber, ms=9, mec=ink, mew=0.8, zorder=3)
-        axL.annotate(f"corner\nλ = {lam:.1e}", (scan["rho"][k], scan["eta"][k]),
+        axL.annotate(f"corner\nλ = {_sci(lam)}", (scan["rho"][k], scan["eta"][k]),
                      textcoords="offset points", xytext=(16, 6), va="bottom", fontsize=8, color=ink)
         axL.annotate("small λ:\nfits the noise", (scan["rho"][0], scan["eta"][0]),
                      textcoords="offset points", xytext=(-12, 0), ha="right", va="top", fontsize=7, color=slate)
@@ -184,14 +199,14 @@ def plot_drt(tau, gamma, lam, peaks, scan=None, k=None, how="L-curve", save="drt
                 t2, g2 = scan["drt"][k + dk]
                 ax.plot(t2, g2, ls, color=slate, lw=1.0, label=lab)
 
-    ax.plot(tau, gamma, color=teal, lw=1.8, label=f"λ = {lam:.1e}")
+    ax.plot(tau, gamma, color=teal, lw=1.8, label=f"λ = {_sci(lam)}")
     ax.fill_between(tau, gamma, color=teal, alpha=0.12)
     ax.set_xscale("log"); ax.set_xlabel("τ (s)"); ax.set_ylabel("γ(τ)  (Ω)")
     ax.set_ylim(0, gamma.max() * 1.5)
-    ax.set_title(f"DRT (pyDRTtools, {how} λ = {lam:.1e})", pad=10)
+    ax.set_title(f"DRT (pyDRTtools, {how} λ = {_sci(lam)})", pad=10)
     for (tp, fp, R) in peaks:
         gp = gamma[np.argmin(np.abs(tau - tp))]
-        ax.annotate(f"τ ≈ {tp:.1e} s\nf ≈ {fp:.0f} Hz\nR ≈ {R:.0f} Ω",
+        ax.annotate(f"τ ≈ {_eng(tp, 's')}\nf ≈ {_eng(fp, 'Hz')}\nR ≈ {R:.0f} Ω",
                     (tp, gp), textcoords="offset points", xytext=(0, 6),
                     ha="center", va="bottom", fontsize=7, color=ink)
     ax.legend(fontsize=7, loc="upper right", frameon=False)
