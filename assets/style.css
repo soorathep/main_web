@@ -80,7 +80,11 @@ header.nav{
 
 section{padding:64px 0}
 .sec-head{border-top:1px solid var(--line);padding-top:16px;margin-bottom:34px}
-.sec-head h2{font-size:clamp(1.65rem,3vw,2.1rem);margin-top:8px}
+.sec-head h2,.sec-head h1{font-size:clamp(1.65rem,3vw,2.1rem);margin-top:8px}
+.essays-head h1{font-size:1.5em}
+/* Long DOIs and patent numbers wrap instead of widening the page on phones */
+.item>div{min-width:0}
+.item p{overflow-wrap:anywhere}
 
 /* ---------- hero ---------- */
 .hero{padding:70px 0 30px;position:relative;overflow:hidden}
@@ -197,7 +201,9 @@ footer h4{font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.05em;text
 
 /* ---------- covers ---------- */
 .covers{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px}
-.cover{margin:0}
+.cover{margin:0;min-width:0}
+.cover figcaption{overflow-wrap:anywhere}
+@media(max-width:900px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cover img{width:100%;display:block;border:1px solid var(--line);background:var(--paper-2)}
 .cover figcaption{margin-top:11px}
 .cover .j{font-family:"Archivo";font-weight:600;font-size:.95rem;display:block}

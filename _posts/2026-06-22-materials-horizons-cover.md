@@ -13,7 +13,7 @@ issue cover.
 ![Materials Horizons cover, 22 June 2026]({{ site.baseurl }}/covers/Materials_Horizons_2026.jpg)
 
 All twelve of the group's covers are collected on the
-[Recognition]({{ site.baseurl }}/{{ site.home_url }}#recognition) page.
+[Recognition]({{ site.baseurl }}/publications/#recognition) page.
 
 <!--
   ── This is a worked example. Delete it once you have posted something real. ──

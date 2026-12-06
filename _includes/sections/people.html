@@ -3,7 +3,7 @@
     <section>
       <div class="sec-head">
         <div class="mono eyebrow">04 — People</div>
-        <h2>Principal Investigator</h2>
+        <h1>Principal Investigator</h1>
       </div>
 
       <div class="pi">
@@ -24,7 +24,7 @@
           <div class="facts">
             <div class="fact"><div class="k">Appointment</div><div>Associate Professor since April 2015 · Faculty member since 1997</div></div>
             <div class="fact"><div class="k">Administration</div><div>Head, Department of Chemical Engineering, Chulalongkorn University, October 2022 – September 2026</div></div>
-            <div class="fact"><div class="k">Teaching</div><div>Optimization (graduate) · Advanced Thermodynamics (graduate)</div></div>
+            <div class="fact"><div class="k">Teaching</div><div>Graduate and undergraduate courses in chemical engineering, listed on the <a href="{{ '/teaching/' | relative_url }}">Teaching</a> page</div></div>
             <div class="fact"><div class="k">Ph.D.</div><div>Chemical System Engineering, The University of Tokyo, 2004 — <em>Multi-criteria Process Design with Uncertainty Consideration</em></div></div>
             <div class="fact"><div class="k">M.Eng.</div><div>Chemical System Engineering, The University of Tokyo, 2001 — <em>Environmentally Benign Process Design</em></div></div>
             <div class="fact"><div class="k">B.Eng.</div><div>Chemical Engineering, Chulalongkorn University, 1997</div></div>
@@ -101,7 +101,7 @@
         <div class="mono eyebrow">Alumni</div>
         <h2>Where our people went</h2>
       </div>
-      <p class="lede" style="margin-bottom:30px">Former group members hold positions at Shinshu University, Kyushu University, Mahidol University, Thammasat University, Alliance University in India, Cellforce Group (Porsche AG) in Germany, and within Chulalongkorn University.</p>
+      <p class="lede" style="margin-bottom:30px">Former group members hold positions at Shinshu University, Kyushu University, Mahidol University, Thammasat University, Alliance University in India, Cellforce Group (Porsche AG) in Germany, PTTEP, and within Chulalongkorn University.</p>
 
       {% assign al_post = site.data.people | where: "status", "alumnus" | where_exp: "p", "p.postdoc" | sort: "postdoc" | reverse %}
       {% if al_post.size > 0 %}

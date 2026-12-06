@@ -6,6 +6,8 @@ tag: Perspective
 kind: essay
 series: "Letters to My Younger Self"
 image: /img/og/on-rejection.jpg
+redirect_from:
+  - /news/2026/12/05/on-rejection/
 ---
 
 Dear younger me,

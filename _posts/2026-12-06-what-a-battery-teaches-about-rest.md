@@ -6,6 +6,8 @@ tag: Perspective
 kind: essay
 series: "Lessons from Science"
 image: /img/og/what-a-battery-teaches-about-rest.jpg
+redirect_from:
+  - /news/2026/12/05/what-a-battery-teaches-about-rest/
 ---
 
 Every rechargeable battery has a finite life. Each time it is charged and discharged, a small part of what it can store is lost for good. Battery scientists call this capacity fade, and much of our field is devoted to slowing it down.

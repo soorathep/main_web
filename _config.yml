@@ -6,6 +6,7 @@ author: Soorathep Kheawhom
 baseurl: ""            # site is served at the ROOT of www.skhgroup.net (see CNAME)
 home_url: "index.html"    # the one-pager the nav links back to
 url: "https://www.skhgroup.net"
+timezone: Asia/Bangkok   # post dates and URLs follow Thai time (UTC+7)
 
 permalink: /news/:year/:month/:day/:title/
 
@@ -23,6 +24,7 @@ defaults:
 plugins:
   - jekyll-feed      # /feed.xml
   - jekyll-sitemap   # /sitemap.xml, so search engines can find every page
+  - jekyll-redirect-from   # old post addresses forward to the current ones
 
 # Internal working documents and tooling. They live in the repository, they are not
 # part of the published site. Also keeps them out of Liquid: GitHub Pages runs
@@ -33,6 +35,7 @@ exclude:
   - NEW_PAPER_GUIDE.md
   - PEOPLE_GUIDE.md
   - SKH_Writing_Program_Editorial_Map.md
+  - member_form.docx   # sent to new members by email, not published
   - tools/
   - "Open SKH Dashboard.command"
   - site-snapshot2.tgz
