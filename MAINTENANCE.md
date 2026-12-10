@@ -65,7 +65,7 @@ means duplicating a `<div class="item">` line. Adding a cover means duplicating 
 | Journal covers | 2–4 / year | `id="recognition"` gallery + home strip | Publisher email with the cover file |
 | Invited / plenary talks | 2–3 / year | `id="recognition"`, Talks | CV |
 | Selected publications | quarterly | `id="publications"` | Scopus |
-| Publication counts (322 / 7,085 / h-48) | yearly | `id="publications"` `<h2>` + note | Scopus |
+| Publication counts (349 / 7,585 / h-49, Dec 2026) | with each Scopus export | `/publications/` `<h1>` + note | Scopus |
 | People and alumni placements | yearly | `id="people"` | Your records |
 | Patents, awards, roles | rare | `id="recognition"`, home callout | CV |
 | Instruments | rare | `id="facilities"` | MRBS instrument booking calendar |
