@@ -113,6 +113,12 @@ section{padding:64px 0}
 .callout p{color:#B9C6D1;font-size:.98rem;max-width:70ch}
 .callout a{color:#fff;border-bottom:1px solid var(--sodium)}
 .callout-light a{color:var(--prussian)}
+/* Facilities uses a light callout; override the dark callout text and link colors. */
+#facilities .callout-light .eyebrow{color:var(--amber-ink)}
+#facilities .callout-light h3{color:var(--ink)}
+#facilities .callout-light p{color:var(--ink-soft)}
+#facilities .callout-light a.button{color:var(--paper);border-color:var(--prussian)}
+#facilities .callout-light a.button:hover{border-color:var(--prussian-deep)}
 
 .research-note{
   display:grid;grid-template-columns:minmax(220px,.72fr) 1.5fr;gap:34px;
