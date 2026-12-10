@@ -11,6 +11,7 @@
 
 - name: Chemistry for Semiconductor Engineering
   code: 2182209
+  upcoming: true
   level: Undergraduate
   url: /teaching/2182209/2027-draft/
   first_lesson:
@@ -32,6 +33,7 @@
 
 - name: Data Analytics in Chemical Engineering
   code: 2105315
+  upcoming: true
   level: Undergraduate
   url: /teaching/2105315/labs/
   first_lesson:

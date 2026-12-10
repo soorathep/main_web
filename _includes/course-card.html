@@ -1,0 +1,14 @@
+    {% assign course_parts = course.url | split: '/' %}
+    {% assign course_key = course_parts[2] %}
+    {% assign course_site = site.data.course_migration.courses[course_key] %}
+    <div class="course">
+      <h3 class="c-name">{% if course.url %}<a href="{{ course_site }}{{ course.url }}">{{ course.name }}</a>{% else %}{{ course.name }}{% endif %}{% if course.code %} <span class="c-code">{{ course.code }}</span>{% endif %}</h3>
+      <div class="c-level mono">{{ course.level }}</div>
+      {% if course.url contains "draft" %}<span class="course-status mono">Draft materials</span>{% endif %}
+      {% if course.note %}<div class="c-note">{{ course.note }}</div>{% endif %}
+      <div class="course-links">
+        {% if course.first_lesson %}<a class="course-first" href="{{ course_site }}{{ course.first_lesson.url }}">{{ course.first_lesson.label }}</a>{% endif %}
+        {% if course.url %}<a href="{{ course_site }}{{ course.url }}" aria-label="{{ course.name }} course overview">Course overview</a>{% endif %}
+      </div>
+      {% if course.quick_links %}<p class="c-extra">{% for link in course.quick_links %}<a href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ course_site }}{{ link.url }}{% endif %}">{{ link.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
+    </div>

@@ -10,7 +10,7 @@
 <style>
 /* Layout: two-column instrument panel (inputs left, verdict + decision map right), stacking to one column on phones */
 :root{
-  --bg:#F6F4EF; --panel:#FFFFFF; --ink:#1C242B; --muted:#66727C; --rule:#D9DDE0; --grid:#E6E9EB;
+  --bg:#F6F4EF; --panel:#FFFFFF; --ink:#1C242B; --muted:#525E68; --rule:#D9DDE0; --grid:#E6E9EB;
   --teal:#0F6E6B; --teal-soft:#DCEBEA; --amber:#E29A2D; --amber-fill:#F6E3C2; --rust:#BE654C; --sand:#DFC98F; --graphite:#333F4A;
   --good:#0F6E6B; --bad:#BE654C; --warn:#B7791F;
   --f-display:"Space Grotesk", "Inter", system-ui, sans-serif; --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -54,9 +54,9 @@ details fieldset{margin-top:12px}
 .verdict .chip{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:6px;color:var(--panel);white-space:nowrap}
 .verdict h3{font-family:var(--f-display);font-size:20px;margin:0;line-height:1.2}
 .verdict p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
-.v-B{background:var(--amber-fill)} .v-B .chip{background:var(--amber)}
+.v-B{background:var(--amber-fill)} .v-B .chip{background:var(--amber);color:#12171B}
 .v-D{background:var(--teal-soft)} .v-D .chip{background:var(--teal)}
-.v-A{background:var(--teal-soft)} .v-A .chip{background:var(--rust)}
+.v-A{background:var(--teal-soft)} .v-A .chip{background:var(--rust);color:#101418}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 @media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-width:0}
