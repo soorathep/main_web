@@ -10,6 +10,10 @@
   --amber-ink:#795800;
   --focus:#986800;
   --line:#D3D8D6;
+  --lab-teal:#0F6E6B;
+  --lab-teal-deep:#075855;
+  --lab-amber:#C98617;
+  --lab-ink:#1C242B;
   --maxw:1180px;
   --header-height:76px;
 }
@@ -64,10 +68,6 @@ header.nav{
 .nav-links a.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
   color:var(--prussian-deep);background:var(--sodium);padding:8px 15px;border-bottom:0;border-radius:6px;font-weight:600}
 .nav-links a.nav-cta:hover{background:#D99B00;color:var(--prussian-deep)}
-.nav-links a.nav-booking{display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;color:var(--paper);background:var(--prussian);border:1px solid var(--prussian);border-radius:6px;padding:8px 15px;font-weight:600}
-.nav-links a.nav-booking:hover{background:var(--prussian-deep)}
-.nav-links a.nav-booking.mobile-only{display:none}
 .burger{display:none;margin-left:auto;min-height:44px;background:none;border:1px solid var(--line);
   border-radius:6px;padding:8px 12px;cursor:pointer;font-family:"Archivo",system-ui,sans-serif;font-size:.85rem}
 
@@ -191,15 +191,13 @@ footer h4{font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.05em;text
   .fact{grid-template-columns:1fr;gap:4px}
   footer .fw{grid-template-columns:1fr}
 }
-@media(max-width:1000px){
+@media(max-width:1160px){
   .nav-links{display:none;position:absolute;top:var(--header-height);left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 28px 22px;gap:0;max-height:calc(100vh - var(--header-height));max-height:calc(100dvh - var(--header-height));overflow-y:auto}
   .nav-links.open{display:flex}
   .nav-group .nav-top{padding:14px 0 5px;color:var(--prussian);border-bottom:0;font-weight:600}
   .nav-sub{display:block;position:static;min-width:0;padding:0 0 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:none}
   .nav-sub a{padding:9px 0 9px 14px;font-size:.87rem}
   .nav-links a.nav-cta{margin-top:18px;text-align:center;padding:11px}
-  .nav-links a.nav-booking{margin-top:10px;padding:11px}
-  .nav-links a.nav-booking.mobile-only{display:inline-flex;margin-bottom:8px}
   .burger{display:block}
 }
 @media(prefers-reduced-motion:reduce){
@@ -632,3 +630,33 @@ footer h4{font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.05em;text
 .course-section-title{font-size:1.35rem;margin:34px 0 12px}
 .course-status{display:inline-block;color:var(--amber-ink);background:var(--paper-2);padding:2px 7px;border-radius:3px;margin:0 0 6px}
 @media(max-width:800px){.join-tracks{grid-template-columns:1fr}}
+
+/* Permanent, high-contrast booking access independent of the mobile menu. */
+.nav-in .nav-booking-link,.button.button-booking{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-height:44px;padding:8px 13px;
+  border:1px solid var(--lab-teal);border-radius:6px;
+  background:var(--lab-teal);color:#fff;
+  font:600 .83rem/1.15 "Archivo",system-ui,sans-serif;
+  text-align:center;text-decoration:none;white-space:nowrap
+}
+.nav-in .nav-booking-link:hover,.button.button-booking:hover{
+  border-color:var(--lab-teal-deep);background:var(--lab-teal-deep);color:#fff
+}
+.nav-in .nav-booking-link:focus-visible,.button.button-booking:focus-visible{
+  outline:3px solid var(--lab-ink);outline-offset:3px;box-shadow:0 0 0 2px var(--lab-amber)
+}
+.pi picture,.folk picture,.home-cover-strip picture,.home-showcase picture{display:block}
+.pi img{height:auto}
+@media(max-width:1160px){
+  .nav-in{gap:12px}
+  .nav-in .nav-booking-link{margin-left:auto}
+  .nav-in .burger{margin-left:0;color:var(--lab-ink)}
+}
+@media(max-width:760px){.pi picture{max-width:300px}}
+@media(max-width:600px){
+  .nav-in{padding-inline:14px;gap:8px}
+  .nav-in .brand span{display:none}
+  .nav-in .nav-booking-link{padding-inline:10px}
+  .nav-in .burger{padding-inline:8px}
+}

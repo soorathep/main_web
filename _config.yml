@@ -6,6 +6,7 @@ author: Soorathep Kheawhom
 baseurl: ""            # site is served at the ROOT of www.skhgroup.net (see CNAME)
 home_url: "index.html"    # the one-pager the nav links back to
 url: "https://www.skhgroup.net"
+instrument_booking_url: "https://m2.tail1b67a2.ts.net/app/"
 timezone: Asia/Bangkok   # post dates and URLs follow Thai time (UTC+7)
 
 permalink: /news/:year/:month/:day/:title/

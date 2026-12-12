@@ -8,7 +8,7 @@
 
       <div class="pi">
         <div>
-          <img src="{{ '/img/pi.jpg' | relative_url }}" alt="Assoc. Prof. Dr. Soorathep Kheawhom" loading="lazy">
+          {% include responsive-image.html path="/img/pi.jpg" alt="Assoc. Prof. Dr. Soorathep Kheawhom" loading="eager" sizes="(max-width: 760px) min(100vw - 56px, 300px), 260px" %}
           <div class="ids">
             <a href="https://orcid.org/0000-0002-3129-2750">ORCID 0000-0002-3129-2750</a>
             <a href="https://www.scopus.com/authid/detail.uri?authorId=55897360400">Scopus 55897360400</a>
@@ -54,7 +54,8 @@
           {% for p in cur_post %}
           <figure>
             {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
-            <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+            {% assign member_image = p.photo | default: "_placeholder.jpg" | prepend: "/img/people/" %}
+            {% include responsive-image.html path=member_image alt=p.name sizes="(max-width: 600px) calc((100vw - 78px) / 2), (max-width: 900px) calc((100vw - 100px) / 3), 265px" %}
             <span class="n">{{ p.name }}</span>
             <span class="r">{{ p.role | default: "Postdoctoral researcher" }}{% if p.since %} · since {{ p.since }}{% endif %}</span>
             {% if p.topic %}<span class="t">{{ p.topic }}</span>{% endif %}
@@ -69,7 +70,8 @@
           {% for p in cur_deng %}
           <figure>
             {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
-            <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+            {% assign member_image = p.photo | default: "_placeholder.jpg" | prepend: "/img/people/" %}
+            {% include responsive-image.html path=member_image alt=p.name sizes="(max-width: 600px) calc((100vw - 78px) / 2), (max-width: 900px) calc((100vw - 100px) / 3), 265px" %}
             <span class="n">{{ p.name }}</span>
             <span class="r">{{ p.role | default: "Doctoral student" }}{% if p.since %} · since {{ p.since }}{% endif %}</span>
             {% if p.topic %}<span class="t">{{ p.topic }}</span>{% endif %}
@@ -84,7 +86,8 @@
           {% for p in cur_meng %}
           <figure>
             {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
-            <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+            {% assign member_image = p.photo | default: "_placeholder.jpg" | prepend: "/img/people/" %}
+            {% include responsive-image.html path=member_image alt=p.name sizes="(max-width: 600px) calc((100vw - 78px) / 2), (max-width: 900px) calc((100vw - 100px) / 3), 265px" %}
             <span class="n">{{ p.name }}</span>
             <span class="r">{{ p.role | default: "Master's student" }}{% if p.since %} · since {{ p.since }}{% endif %}</span>
             {% if p.topic %}<span class="t">{{ p.topic }}</span>{% endif %}
@@ -110,7 +113,8 @@
         {% for p in al_post %}
         <figure>
           {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
-          <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+          {% assign member_image = p.photo | default: "_placeholder.jpg" | prepend: "/img/people/" %}
+            {% include responsive-image.html path=member_image alt=p.name sizes="(max-width: 600px) calc((100vw - 78px) / 2), (max-width: 900px) calc((100vw - 100px) / 3), 265px" %}
           <span class="n">{{ p.name }}</span>
           <span class="r">Postdoc · {{ p.postdoc }}{% if p.deng %} · D.Eng. {{ p.deng }} here{% endif %}</span>
           {% if p.now %}<span class="t" style="color:var(--prussian)">Now · {{ p.now }}</span>{% else %}<span class="t">Chulalongkorn University</span>{% endif %}
@@ -127,7 +131,8 @@
         {% for p in al_deng %}
         <figure>
           {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
-          <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+          {% assign member_image = p.photo | default: "_placeholder.jpg" | prepend: "/img/people/" %}
+            {% include responsive-image.html path=member_image alt=p.name sizes="(max-width: 600px) calc((100vw - 78px) / 2), (max-width: 900px) calc((100vw - 100px) / 3), 265px" %}
           <span class="n">{{ p.name }}</span>
           <span class="r">D.Eng. · {{ p.deng }}{% if p.postdoc %} · postdoc {{ p.postdoc }}{% endif %}</span>
           {% if p.thesis %}<span class="t">{{ p.thesis }}</span>{% endif %}
@@ -145,7 +150,8 @@
         {% for p in al_meng %}
         <figure>
           {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}
-          <img src="{{ site.baseurl }}/img/people/{% if p.photo %}{{ p.photo }}{% else %}_placeholder.jpg{% endif %}" alt="{{ p.name }}" loading="lazy">
+          {% assign member_image = p.photo | default: "_placeholder.jpg" | prepend: "/img/people/" %}
+            {% include responsive-image.html path=member_image alt=p.name sizes="(max-width: 600px) calc((100vw - 78px) / 2), (max-width: 900px) calc((100vw - 100px) / 3), 265px" %}
           <span class="n">{{ p.name }}</span>
           <span class="r">M.Eng. · {{ p.meng }}{% if p.deng %} · D.Eng. {{ p.deng }} here{% endif %}</span>
           {% if p.thesis %}<span class="t">{{ p.thesis }}</span>{% endif %}

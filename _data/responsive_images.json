@@ -1,0 +1,1049 @@
+{
+  "/img/pi.jpg": {
+    "width": 760,
+    "height": 950,
+    "bytes": 77451,
+    "variants": [
+      {
+        "path": "/img/responsive/img/pi-240.webp",
+        "width": 240,
+        "bytes": 4876
+      },
+      {
+        "path": "/img/responsive/img/pi-480.webp",
+        "width": 480,
+        "bytes": 14024
+      },
+      {
+        "path": "/img/responsive/img/pi-600.webp",
+        "width": 600,
+        "bytes": 20214
+      },
+      {
+        "path": "/img/responsive/img/pi-760.webp",
+        "width": 760,
+        "bytes": 31094
+      }
+    ]
+  },
+  "/img/people/_placeholder.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 4507,
+    "variants": [
+      {
+        "path": "/img/responsive/people/_placeholder-240.webp",
+        "width": 240,
+        "bytes": 342
+      },
+      {
+        "path": "/img/responsive/people/_placeholder-360.webp",
+        "width": 360,
+        "bytes": 574
+      },
+      {
+        "path": "/img/responsive/people/_placeholder-480.webp",
+        "width": 480,
+        "bytes": 812
+      }
+    ]
+  },
+  "/img/people/abdulkadeem-sanni.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 38533,
+    "variants": [
+      {
+        "path": "/img/responsive/people/abdulkadeem-sanni-240.webp",
+        "width": 240,
+        "bytes": 4114
+      },
+      {
+        "path": "/img/responsive/people/abdulkadeem-sanni-360.webp",
+        "width": 360,
+        "bytes": 7072
+      },
+      {
+        "path": "/img/responsive/people/abdulkadeem-sanni-480.webp",
+        "width": 480,
+        "bytes": 10134
+      }
+    ]
+  },
+  "/img/people/ali-abbasi.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 34069,
+    "variants": [
+      {
+        "path": "/img/responsive/people/ali-abbasi-240.webp",
+        "width": 240,
+        "bytes": 3460
+      },
+      {
+        "path": "/img/responsive/people/ali-abbasi-360.webp",
+        "width": 360,
+        "bytes": 6016
+      },
+      {
+        "path": "/img/responsive/people/ali-abbasi-480.webp",
+        "width": 480,
+        "bytes": 9296
+      }
+    ]
+  },
+  "/img/people/durai-govindarajan.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 35163,
+    "variants": [
+      {
+        "path": "/img/responsive/people/durai-govindarajan-240.webp",
+        "width": 240,
+        "bytes": 3604
+      },
+      {
+        "path": "/img/responsive/people/durai-govindarajan-360.webp",
+        "width": 360,
+        "bytes": 6120
+      },
+      {
+        "path": "/img/responsive/people/durai-govindarajan-480.webp",
+        "width": 480,
+        "bytes": 9060
+      }
+    ]
+  },
+  "/img/people/getu-kassegn.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 47446,
+    "variants": [
+      {
+        "path": "/img/responsive/people/getu-kassegn-240.webp",
+        "width": 240,
+        "bytes": 4938
+      },
+      {
+        "path": "/img/responsive/people/getu-kassegn-360.webp",
+        "width": 360,
+        "bytes": 10346
+      },
+      {
+        "path": "/img/responsive/people/getu-kassegn-480.webp",
+        "width": 480,
+        "bytes": 16356
+      }
+    ]
+  },
+  "/img/people/ingon-sondit.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 35759,
+    "variants": [
+      {
+        "path": "/img/responsive/people/ingon-sondit-240.webp",
+        "width": 240,
+        "bytes": 3732
+      },
+      {
+        "path": "/img/responsive/people/ingon-sondit-360.webp",
+        "width": 360,
+        "bytes": 6350
+      },
+      {
+        "path": "/img/responsive/people/ingon-sondit-480.webp",
+        "width": 480,
+        "bytes": 9398
+      }
+    ]
+  },
+  "/img/people/jarukun-pornsuwan.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 36082,
+    "variants": [
+      {
+        "path": "/img/responsive/people/jarukun-pornsuwan-240.webp",
+        "width": 240,
+        "bytes": 3818
+      },
+      {
+        "path": "/img/responsive/people/jarukun-pornsuwan-360.webp",
+        "width": 360,
+        "bytes": 6338
+      },
+      {
+        "path": "/img/responsive/people/jarukun-pornsuwan-480.webp",
+        "width": 480,
+        "bytes": 9076
+      }
+    ]
+  },
+  "/img/people/jeremy-putra.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 35269,
+    "variants": [
+      {
+        "path": "/img/responsive/people/jeremy-putra-240.webp",
+        "width": 240,
+        "bytes": 3712
+      },
+      {
+        "path": "/img/responsive/people/jeremy-putra-360.webp",
+        "width": 360,
+        "bytes": 6722
+      },
+      {
+        "path": "/img/responsive/people/jeremy-putra-480.webp",
+        "width": 480,
+        "bytes": 10380
+      }
+    ]
+  },
+  "/img/people/kulandaivel-thirumoorthy.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 39564,
+    "variants": [
+      {
+        "path": "/img/responsive/people/kulandaivel-thirumoorthy-240.webp",
+        "width": 240,
+        "bytes": 4334
+      },
+      {
+        "path": "/img/responsive/people/kulandaivel-thirumoorthy-360.webp",
+        "width": 360,
+        "bytes": 7590
+      },
+      {
+        "path": "/img/responsive/people/kulandaivel-thirumoorthy-480.webp",
+        "width": 480,
+        "bytes": 11448
+      }
+    ]
+  },
+  "/img/people/kyaw-htet-oo.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 36624,
+    "variants": [
+      {
+        "path": "/img/responsive/people/kyaw-htet-oo-240.webp",
+        "width": 240,
+        "bytes": 3710
+      },
+      {
+        "path": "/img/responsive/people/kyaw-htet-oo-360.webp",
+        "width": 360,
+        "bytes": 6208
+      },
+      {
+        "path": "/img/responsive/people/kyaw-htet-oo-480.webp",
+        "width": 480,
+        "bytes": 9690
+      }
+    ]
+  },
+  "/img/people/mohammad-etesami.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 41170,
+    "variants": [
+      {
+        "path": "/img/responsive/people/mohammad-etesami-240.webp",
+        "width": 240,
+        "bytes": 3394
+      },
+      {
+        "path": "/img/responsive/people/mohammad-etesami-360.webp",
+        "width": 360,
+        "bytes": 6844
+      },
+      {
+        "path": "/img/responsive/people/mohammad-etesami-480.webp",
+        "width": 480,
+        "bytes": 12112
+      }
+    ]
+  },
+  "/img/people/mohan-gopalakrishnan.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 41580,
+    "variants": [
+      {
+        "path": "/img/responsive/people/mohan-gopalakrishnan-240.webp",
+        "width": 240,
+        "bytes": 4902
+      },
+      {
+        "path": "/img/responsive/people/mohan-gopalakrishnan-360.webp",
+        "width": 360,
+        "bytes": 8324
+      },
+      {
+        "path": "/img/responsive/people/mohan-gopalakrishnan-480.webp",
+        "width": 480,
+        "bytes": 12262
+      }
+    ]
+  },
+  "/img/people/myo-thandar-hlaing.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 42253,
+    "variants": [
+      {
+        "path": "/img/responsive/people/myo-thandar-hlaing-240.webp",
+        "width": 240,
+        "bytes": 3828
+      },
+      {
+        "path": "/img/responsive/people/myo-thandar-hlaing-360.webp",
+        "width": 360,
+        "bytes": 6962
+      },
+      {
+        "path": "/img/responsive/people/myo-thandar-hlaing-480.webp",
+        "width": 480,
+        "bytes": 10948
+      }
+    ]
+  },
+  "/img/people/navneeth-nagesh.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 40787,
+    "variants": [
+      {
+        "path": "/img/responsive/people/navneeth-nagesh-240.webp",
+        "width": 240,
+        "bytes": 4412
+      },
+      {
+        "path": "/img/responsive/people/navneeth-nagesh-360.webp",
+        "width": 360,
+        "bytes": 7658
+      },
+      {
+        "path": "/img/responsive/people/navneeth-nagesh-480.webp",
+        "width": 480,
+        "bytes": 11354
+      }
+    ]
+  },
+  "/img/people/phonnapha-tangthuam.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 34825,
+    "variants": [
+      {
+        "path": "/img/responsive/people/phonnapha-tangthuam-240.webp",
+        "width": 240,
+        "bytes": 3644
+      },
+      {
+        "path": "/img/responsive/people/phonnapha-tangthuam-360.webp",
+        "width": 360,
+        "bytes": 6146
+      },
+      {
+        "path": "/img/responsive/people/phonnapha-tangthuam-480.webp",
+        "width": 480,
+        "bytes": 9126
+      }
+    ]
+  },
+  "/img/people/pornchai-bumroongsri.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 36030,
+    "variants": [
+      {
+        "path": "/img/responsive/people/pornchai-bumroongsri-240.webp",
+        "width": 240,
+        "bytes": 4244
+      },
+      {
+        "path": "/img/responsive/people/pornchai-bumroongsri-360.webp",
+        "width": 360,
+        "bytes": 7238
+      },
+      {
+        "path": "/img/responsive/people/pornchai-bumroongsri-480.webp",
+        "width": 480,
+        "bytes": 10486
+      }
+    ]
+  },
+  "/img/people/pragasit-kaewprom.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 35278,
+    "variants": [
+      {
+        "path": "/img/responsive/people/pragasit-kaewprom-240.webp",
+        "width": 240,
+        "bytes": 3514
+      },
+      {
+        "path": "/img/responsive/people/pragasit-kaewprom-360.webp",
+        "width": 360,
+        "bytes": 6128
+      },
+      {
+        "path": "/img/responsive/people/pragasit-kaewprom-480.webp",
+        "width": 480,
+        "bytes": 8986
+      }
+    ]
+  },
+  "/img/people/ramin-khezri.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 31954,
+    "variants": [
+      {
+        "path": "/img/responsive/people/ramin-khezri-240.webp",
+        "width": 240,
+        "bytes": 3532
+      },
+      {
+        "path": "/img/responsive/people/ramin-khezri-360.webp",
+        "width": 360,
+        "bytes": 5904
+      },
+      {
+        "path": "/img/responsive/people/ramin-khezri-480.webp",
+        "width": 480,
+        "bytes": 8524
+      }
+    ]
+  },
+  "/img/people/sagar-ingavale.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 38117,
+    "variants": [
+      {
+        "path": "/img/responsive/people/sagar-ingavale-240.webp",
+        "width": 240,
+        "bytes": 3844
+      },
+      {
+        "path": "/img/responsive/people/sagar-ingavale-360.webp",
+        "width": 360,
+        "bytes": 7112
+      },
+      {
+        "path": "/img/responsive/people/sagar-ingavale-480.webp",
+        "width": 480,
+        "bytes": 10356
+      }
+    ]
+  },
+  "/img/people/shiva-rezaei.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 30675,
+    "variants": [
+      {
+        "path": "/img/responsive/people/shiva-rezaei-240.webp",
+        "width": 240,
+        "bytes": 3034
+      },
+      {
+        "path": "/img/responsive/people/shiva-rezaei-360.webp",
+        "width": 360,
+        "bytes": 5118
+      },
+      {
+        "path": "/img/responsive/people/shiva-rezaei-480.webp",
+        "width": 480,
+        "bytes": 7496
+      }
+    ]
+  },
+  "/img/people/sonti-khamsanga.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 34815,
+    "variants": [
+      {
+        "path": "/img/responsive/people/sonti-khamsanga-240.webp",
+        "width": 240,
+        "bytes": 3646
+      },
+      {
+        "path": "/img/responsive/people/sonti-khamsanga-360.webp",
+        "width": 360,
+        "bytes": 6156
+      },
+      {
+        "path": "/img/responsive/people/sonti-khamsanga-480.webp",
+        "width": 480,
+        "bytes": 8784
+      }
+    ]
+  },
+  "/img/people/sutham-eeamtak.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 40689,
+    "variants": [
+      {
+        "path": "/img/responsive/people/sutham-eeamtak-240.webp",
+        "width": 240,
+        "bytes": 4300
+      },
+      {
+        "path": "/img/responsive/people/sutham-eeamtak-360.webp",
+        "width": 360,
+        "bytes": 7728
+      },
+      {
+        "path": "/img/responsive/people/sutham-eeamtak-480.webp",
+        "width": 480,
+        "bytes": 11864
+      }
+    ]
+  },
+  "/img/people/thanawat-wisan.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 37941,
+    "variants": [
+      {
+        "path": "/img/responsive/people/thanawat-wisan-240.webp",
+        "width": 240,
+        "bytes": 3564
+      },
+      {
+        "path": "/img/responsive/people/thanawat-wisan-360.webp",
+        "width": 360,
+        "bytes": 6178
+      },
+      {
+        "path": "/img/responsive/people/thanawat-wisan-480.webp",
+        "width": 480,
+        "bytes": 9312
+      }
+    ]
+  },
+  "/img/people/vipada-aupama.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 34476,
+    "variants": [
+      {
+        "path": "/img/responsive/people/vipada-aupama-240.webp",
+        "width": 240,
+        "bytes": 3910
+      },
+      {
+        "path": "/img/responsive/people/vipada-aupama-360.webp",
+        "width": 360,
+        "bytes": 6666
+      },
+      {
+        "path": "/img/responsive/people/vipada-aupama-480.webp",
+        "width": 480,
+        "bytes": 9014
+      }
+    ]
+  },
+  "/img/people/wacharapisuth-thanapong.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 57675,
+    "variants": [
+      {
+        "path": "/img/responsive/people/wacharapisuth-thanapong-240.webp",
+        "width": 240,
+        "bytes": 3850
+      },
+      {
+        "path": "/img/responsive/people/wacharapisuth-thanapong-360.webp",
+        "width": 360,
+        "bytes": 9684
+      },
+      {
+        "path": "/img/responsive/people/wacharapisuth-thanapong-480.webp",
+        "width": 480,
+        "bytes": 20102
+      }
+    ]
+  },
+  "/img/people/wathanyu-kao-ian.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 35439,
+    "variants": [
+      {
+        "path": "/img/responsive/people/wathanyu-kao-ian-240.webp",
+        "width": 240,
+        "bytes": 4132
+      },
+      {
+        "path": "/img/responsive/people/wathanyu-kao-ian-360.webp",
+        "width": 360,
+        "bytes": 7090
+      },
+      {
+        "path": "/img/responsive/people/wathanyu-kao-ian-480.webp",
+        "width": 480,
+        "bytes": 10170
+      }
+    ]
+  },
+  "/img/people/woranunt-lao-atiman.jpg": {
+    "width": 600,
+    "height": 600,
+    "bytes": 36033,
+    "variants": [
+      {
+        "path": "/img/responsive/people/woranunt-lao-atiman-240.webp",
+        "width": 240,
+        "bytes": 4166
+      },
+      {
+        "path": "/img/responsive/people/woranunt-lao-atiman-360.webp",
+        "width": 360,
+        "bytes": 7140
+      },
+      {
+        "path": "/img/responsive/people/woranunt-lao-atiman-480.webp",
+        "width": 480,
+        "bytes": 10262
+      }
+    ]
+  },
+  "/img/activities/techsauce-2026-1.jpg": {
+    "width": 788,
+    "height": 1400,
+    "bytes": 241356,
+    "variants": [
+      {
+        "path": "/img/responsive/activities/techsauce-2026-1-480.webp",
+        "width": 480,
+        "bytes": 53942
+      },
+      {
+        "path": "/img/responsive/activities/techsauce-2026-1-788.webp",
+        "width": 788,
+        "bytes": 126402
+      }
+    ]
+  },
+  "/img/activities/techsauce-2026-2.jpg": {
+    "width": 1050,
+    "height": 1400,
+    "bytes": 285242,
+    "variants": [
+      {
+        "path": "/img/responsive/activities/techsauce-2026-2-480.webp",
+        "width": 480,
+        "bytes": 44198
+      },
+      {
+        "path": "/img/responsive/activities/techsauce-2026-2-800.webp",
+        "width": 800,
+        "bytes": 95956
+      },
+      {
+        "path": "/img/responsive/activities/techsauce-2026-2-1050.webp",
+        "width": 1050,
+        "bytes": 141170
+      }
+    ]
+  },
+  "/img/activities/techsauce-2026-3.jpg": {
+    "width": 788,
+    "height": 1400,
+    "bytes": 222067,
+    "variants": [
+      {
+        "path": "/img/responsive/activities/techsauce-2026-3-480.webp",
+        "width": 480,
+        "bytes": 58806
+      },
+      {
+        "path": "/img/responsive/activities/techsauce-2026-3-788.webp",
+        "width": 788,
+        "bytes": 118596
+      }
+    ]
+  },
+  "/img/activities/techsauce-2026-4.jpg": {
+    "width": 1050,
+    "height": 1400,
+    "bytes": 278698,
+    "variants": [
+      {
+        "path": "/img/responsive/activities/techsauce-2026-4-480.webp",
+        "width": 480,
+        "bytes": 47366
+      },
+      {
+        "path": "/img/responsive/activities/techsauce-2026-4-800.webp",
+        "width": 800,
+        "bytes": 95754
+      },
+      {
+        "path": "/img/responsive/activities/techsauce-2026-4-1050.webp",
+        "width": 1050,
+        "bytes": 138676
+      }
+    ]
+  },
+  "/img/activities/seminar-wiley-2026.jpg": {
+    "width": 1200,
+    "height": 1600,
+    "bytes": 269921,
+    "variants": [
+      {
+        "path": "/img/responsive/activities/seminar-wiley-2026-480.webp",
+        "width": 480,
+        "bytes": 29818
+      },
+      {
+        "path": "/img/responsive/activities/seminar-wiley-2026-800.webp",
+        "width": 800,
+        "bytes": 68834
+      },
+      {
+        "path": "/img/responsive/activities/seminar-wiley-2026-1200.webp",
+        "width": 1200,
+        "bytes": 137970
+      }
+    ]
+  },
+  "/img/activities/outing-chanon-2026-1.jpg": {
+    "width": 1477,
+    "height": 1108,
+    "bytes": 358913,
+    "variants": [
+      {
+        "path": "/img/responsive/activities/outing-chanon-2026-1-480.webp",
+        "width": 480,
+        "bytes": 36592
+      },
+      {
+        "path": "/img/responsive/activities/outing-chanon-2026-1-800.webp",
+        "width": 800,
+        "bytes": 81020
+      },
+      {
+        "path": "/img/responsive/activities/outing-chanon-2026-1-1200.webp",
+        "width": 1200,
+        "bytes": 148194
+      }
+    ]
+  },
+  "/img/activities/outing-chanon-2026-2.jpg": {
+    "width": 1108,
+    "height": 1477,
+    "bytes": 318709,
+    "variants": [
+      {
+        "path": "/img/responsive/activities/outing-chanon-2026-2-480.webp",
+        "width": 480,
+        "bytes": 48020
+      },
+      {
+        "path": "/img/responsive/activities/outing-chanon-2026-2-800.webp",
+        "width": 800,
+        "bytes": 104582
+      },
+      {
+        "path": "/img/responsive/activities/outing-chanon-2026-2-1108.webp",
+        "width": 1108,
+        "bytes": 182016
+      }
+    ]
+  },
+  "/img/activities/outing-chanon-2026-3.jpg": {
+    "width": 1108,
+    "height": 1477,
+    "bytes": 656316,
+    "variants": [
+      {
+        "path": "/img/responsive/activities/outing-chanon-2026-3-480.webp",
+        "width": 480,
+        "bytes": 123548
+      },
+      {
+        "path": "/img/responsive/activities/outing-chanon-2026-3-800.webp",
+        "width": 800,
+        "bytes": 312988
+      },
+      {
+        "path": "/img/responsive/activities/outing-chanon-2026-3-1108.webp",
+        "width": 1108,
+        "bytes": 567040
+      }
+    ]
+  },
+  "/img/activities/vipada-graduation-2025.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "bytes": 350486,
+    "variants": [
+      {
+        "path": "/img/responsive/activities/vipada-graduation-2025-480.webp",
+        "width": 480,
+        "bytes": 25202
+      },
+      {
+        "path": "/img/responsive/activities/vipada-graduation-2025-800.webp",
+        "width": 800,
+        "bytes": 57224
+      },
+      {
+        "path": "/img/responsive/activities/vipada-graduation-2025-1200.webp",
+        "width": 1200,
+        "bytes": 111520
+      }
+    ]
+  },
+  "/covers/Green_Chemistry_2026.jpg": {
+    "width": 760,
+    "height": 995,
+    "bytes": 100561,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Green_Chemistry_2026-240.webp",
+        "width": 240,
+        "bytes": 7972
+      },
+      {
+        "path": "/img/responsive/covers/Green_Chemistry_2026-480.webp",
+        "width": 480,
+        "bytes": 20216
+      }
+    ]
+  },
+  "/covers/Nanoscale_Horizons_2026.jpg": {
+    "width": 760,
+    "height": 995,
+    "bytes": 134535,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Nanoscale_Horizons_2026-240.webp",
+        "width": 240,
+        "bytes": 11840
+      },
+      {
+        "path": "/img/responsive/covers/Nanoscale_Horizons_2026-480.webp",
+        "width": 480,
+        "bytes": 30582
+      }
+    ]
+  },
+  "/covers/Materials_Horizons_2026.jpg": {
+    "width": 760,
+    "height": 995,
+    "bytes": 175936,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Materials_Horizons_2026-240.webp",
+        "width": 240,
+        "bytes": 15794
+      },
+      {
+        "path": "/img/responsive/covers/Materials_Horizons_2026-480.webp",
+        "width": 480,
+        "bytes": 53916
+      }
+    ]
+  },
+  "/covers/Batteries_and_Supercaps_2026.jpg": {
+    "width": 760,
+    "height": 999,
+    "bytes": 102832,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Batteries_and_Supercaps_2026-240.webp",
+        "width": 240,
+        "bytes": 11648
+      },
+      {
+        "path": "/img/responsive/covers/Batteries_and_Supercaps_2026-480.webp",
+        "width": 480,
+        "bytes": 29788
+      }
+    ]
+  },
+  "/covers/Small_Methods_2026.jpg": {
+    "width": 760,
+    "height": 999,
+    "bytes": 131201,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Small_Methods_2026-240.webp",
+        "width": 240,
+        "bytes": 8948
+      },
+      {
+        "path": "/img/responsive/covers/Small_Methods_2026-480.webp",
+        "width": 480,
+        "bytes": 27122
+      }
+    ]
+  },
+  "/covers/ACS_Applied_Materials_and_Interfaces_2025.jpg": {
+    "width": 760,
+    "height": 1011,
+    "bytes": 150724,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/ACS_Applied_Materials_and_Interfaces_2025-240.webp",
+        "width": 240,
+        "bytes": 15060
+      },
+      {
+        "path": "/img/responsive/covers/ACS_Applied_Materials_and_Interfaces_2025-480.webp",
+        "width": 480,
+        "bytes": 42322
+      }
+    ]
+  },
+  "/covers/Journal_of_Materials_Chemistry_A_2024.jpg": {
+    "width": 760,
+    "height": 995,
+    "bytes": 144022,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Journal_of_Materials_Chemistry_A_2024-240.webp",
+        "width": 240,
+        "bytes": 14600
+      },
+      {
+        "path": "/img/responsive/covers/Journal_of_Materials_Chemistry_A_2024-480.webp",
+        "width": 480,
+        "bytes": 43210
+      }
+    ]
+  },
+  "/covers/ACS_Applied_Materials_and_Interfaces_2024_2.jpg": {
+    "width": 760,
+    "height": 1011,
+    "bytes": 138116,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/ACS_Applied_Materials_and_Interfaces_2024_2-240.webp",
+        "width": 240,
+        "bytes": 19826
+      },
+      {
+        "path": "/img/responsive/covers/ACS_Applied_Materials_and_Interfaces_2024_2-480.webp",
+        "width": 480,
+        "bytes": 47774
+      }
+    ]
+  },
+  "/covers/Small_2024.jpg": {
+    "width": 760,
+    "height": 997,
+    "bytes": 167423,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Small_2024-240.webp",
+        "width": 240,
+        "bytes": 15824
+      },
+      {
+        "path": "/img/responsive/covers/Small_2024-480.webp",
+        "width": 480,
+        "bytes": 51072
+      }
+    ]
+  },
+  "/covers/ACS_Applied_Materials_and_Interfaces_2024.jpg": {
+    "width": 760,
+    "height": 1011,
+    "bytes": 147428,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/ACS_Applied_Materials_and_Interfaces_2024-240.webp",
+        "width": 240,
+        "bytes": 16516
+      },
+      {
+        "path": "/img/responsive/covers/ACS_Applied_Materials_and_Interfaces_2024-480.webp",
+        "width": 480,
+        "bytes": 45628
+      }
+    ]
+  },
+  "/covers/ChemCatChem_2023.jpg": {
+    "width": 760,
+    "height": 1010,
+    "bytes": 122369,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/ChemCatChem_2023-240.webp",
+        "width": 240,
+        "bytes": 12792
+      },
+      {
+        "path": "/img/responsive/covers/ChemCatChem_2023-480.webp",
+        "width": 480,
+        "bytes": 36198
+      }
+    ]
+  },
+  "/covers/Nanoscale_2023.jpg": {
+    "width": 760,
+    "height": 995,
+    "bytes": 116395,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Nanoscale_2023-240.webp",
+        "width": 240,
+        "bytes": 12992
+      },
+      {
+        "path": "/img/responsive/covers/Nanoscale_2023-480.webp",
+        "width": 480,
+        "bytes": 36074
+      }
+    ]
+  },
+  "/covers/Journal_of_Materials_Chemistry_A_2023.jpg": {
+    "width": 760,
+    "height": 995,
+    "bytes": 133904,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Journal_of_Materials_Chemistry_A_2023-240.webp",
+        "width": 240,
+        "bytes": 12150
+      },
+      {
+        "path": "/img/responsive/covers/Journal_of_Materials_Chemistry_A_2023-480.webp",
+        "width": 480,
+        "bytes": 39424
+      }
+    ]
+  },
+  "/covers/Nanoscale_2022.jpg": {
+    "width": 760,
+    "height": 995,
+    "bytes": 111027,
+    "variants": [
+      {
+        "path": "/img/responsive/covers/Nanoscale_2022-240.webp",
+        "width": 240,
+        "bytes": 9188
+      },
+      {
+        "path": "/img/responsive/covers/Nanoscale_2022-480.webp",
+        "width": 480,
+        "bytes": 29828
+      }
+    ]
+  }
+}

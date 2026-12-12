@@ -56,10 +56,10 @@
         <a class="home-text-link" href="{{ '/publications/#recognition' | relative_url }}">All {{ site.data.covers | size }} covers and captions <span aria-hidden="true">→</span></a>
       </div>
       <ul class="home-cover-strip">
-        {% assign webp_paths = site.static_files | where: "extname", ".webp" | map: "path" | join: "|" %}
         {% for c in site.data.covers limit: 4 %}
         <li>
-          {% assign cw = c.file | replace: ".jpg", ".webp" %}{% capture cwp %}covers/{{ cw }}{% endcapture %}<picture>{% if webp_paths contains cwp %}<source srcset="{{ '/covers/' | append: cw | relative_url }}" type="image/webp">{% endif %}<img src="{{ '/covers/' | append: c.file | relative_url }}" alt="{{ c.alt }}" loading="lazy"></picture>
+          {% assign cover_path = c.file | prepend: "/covers/" %}
+          {% include responsive-image.html path=cover_path alt=c.alt sizes="(max-width: 640px) calc((100vw - 78px) / 2), 265px" %}
           <p>{{ c.journal }} <span>· {{ c.year }}</span></p>
         </li>
         {% endfor %}
@@ -82,7 +82,8 @@
         <a class="home-text-link" href="{{ '/activities/' | relative_url }}">All activities <span aria-hidden="true">→</span></a>
       </div>
       <figure class="home-showcase" id="home-activity">
-        <noscript><img loading="lazy" src="{{ '/img/activities/' | append: home_activity.photos.first | relative_url }}" alt="{{ home_activity.title | escape }}"></noscript>
+          {% assign default_activity_path = home_activity.photos.first | prepend: "/img/activities/" %}
+          <noscript>{% include responsive-image.html path=default_activity_path alt=home_activity.title sizes="(max-width: 900px) calc(100vw - 56px), 620px" %}</noscript>
         <figcaption>
           <span data-activity-caption>{{ home_activity.title | escape }}{% if home_activity.date %} · {{ home_activity.date | escape }}{% endif %}</span>
           <a href="{{ '/activities/' | relative_url }}">View photos <span aria-hidden="true">→</span></a>
@@ -93,13 +94,14 @@
           {% if activity.photos.size > 0 %}
           <div data-title="{{ activity.title | escape }}" data-date="{{ activity.date | escape }}">
             {% for photo in activity.photos %}
-            <img src="{{ '/img/activities/' | append: photo | relative_url }}" alt="{{ activity.title | escape }}">
+            {% assign activity_path = photo | prepend: "/img/activities/" %}
+            {% include responsive-image.html path=activity_path alt=activity.title sizes="(max-width: 900px) calc(100vw - 56px), 620px" %}
             {% endfor %}
           </div>
           {% endif %}
         {% endfor %}
       </template>
-      <script src="{{ '/assets/home-activities.js' | relative_url }}?v=20261205"></script>
+      <script src="{{ '/assets/home-activities.js' | relative_url }}?v=20261212"></script>
           </section>
       {% endif %}
 
