@@ -44,3 +44,58 @@
 @media (max-width: 640px) {
   .course-links { align-items: flex-start; flex-direction: column; }
 }
+
+/* Course index. Keep each term in view while browsing its courses. */
+.teaching-catalog { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.catalog-head, .catalog-head nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem 2rem;
+}
+.catalog-head { justify-content: space-between; padding-bottom: 2rem; }
+.catalog-head nav { gap: .6rem; }
+.catalog-head h1 { font-size: clamp(2rem, 4vw, 2.65rem); }
+.catalog-head p, .term-intro p { color: var(--ink-soft); margin-top: .4rem; }
+.catalog-term {
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 5%;
+  border-top: 2px solid var(--prussian);
+  padding: 1.6rem 0 2.6rem;
+}
+.term-intro { position: sticky; top: calc(var(--header-height) + 1.5rem); }
+.term-intro h2 { color: var(--prussian); font-size: 1.6rem; }
+.term-intro p { font-size: .98rem; line-height: 1.55; }
+.past-term { border-color: var(--zinc); }
+.past-term h2 { color: var(--ink-soft); }
+.teaching-catalog .courses { border: none; margin: 0; }
+.teaching-catalog .course { display: grid; gap: .4rem; padding: 1.45rem 0; }
+.teaching-catalog .course:first-child { padding-top: 0; }
+.teaching-catalog .course:last-child { border: none; padding-bottom: 0; }
+.course-meta { color: var(--ink-soft); }
+.course-meta .c-code { margin: 0; color: var(--prussian); font-weight: 500; }
+.course-meta .course-status { color: var(--amber-ink); margin-left: .65rem; }
+.teaching-catalog .c-name { font-size: 1.28rem; }
+.teaching-catalog .c-note { font-size: 1rem; line-height: 1.5; max-width: 78ch; }
+.teaching-catalog .course-links { margin-top: .2rem; }
+.teaching-catalog .course-overview {
+  padding: .65rem .9rem;
+  border-radius: 6px;
+  font-weight: 600;
+  background: var(--prussian);
+  color: white;
+  text-decoration: none;
+}
+.teaching-catalog .course-overview:hover { text-decoration: underline; }
+.past-term .course-overview { background: var(--paper-2); color: var(--prussian); }
+.teaching-catalog .c-extra { margin: 0; font-size: .85rem; }
+.teaching-catalog .c-extra a { color: var(--ink-soft); }
+@media (max-width: 800px) {
+  .catalog-term { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .term-intro { position: static; }
+  .catalog-head .button { padding: .7rem .8rem; }
+  .teaching-catalog .course { grid-template-columns: minmax(0, 1fr); }
+  .teaching-catalog .course-meta { letter-spacing: .025em; }
+}

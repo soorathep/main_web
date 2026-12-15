@@ -1,32 +1,45 @@
 ---
 layout: default
-title: Teaching
+title: Teaching | 2027 classes and 2026 archive
 permalink: /teaching/
-description: Graduate and undergraduate courses taught by Assoc. Prof. Dr. Soorathep Kheawhom at Chulalongkorn University.
+description: Find chemical engineering classes beginning in January 2027 and materials from courses taught in 2026 at Chulalongkorn University.
+terms:
+  - year: 2027
+    label: 2027 classes
+    anchor: classes-2027
+    note: Classes start in January 2027. The university lists this term as Semester 2 of academic year 2026.
+  - year: 2026
+    label: 2026 archive
+    anchor: archive-2026
+    archived: true
+    note: These courses ended in 2026. The schedules, assignments and deadlines belong to those classes.
 ---
-<link rel="stylesheet" href="{{ '/assets/course-start.css' | relative_url }}">
-<section>
-  <div class="sec-head">
-    <div class="mono eyebrow">Teaching</div>
-    <h1>Courses</h1>
-  </div>
-  <p class="lede" style="margin-bottom:30px">Graduate and undergraduate courses in the Department of Chemical Engineering,
-  Faculty of Engineering, Chulalongkorn University.</p>
+<link rel="stylesheet" href="{{ '/assets/course-start.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<main class="teaching-catalog">
+  <header class="catalog-head">
+    <div>
+      <h1>Teaching</h1>
+      <p>Chemical Engineering · Chulalongkorn University</p>
+    </div>
+    <nav aria-label="Browse courses by year">
+      {% for term in page.terms %}
+        <a class="button{% if term.archived %} button-secondary{% endif %}" href="#{{ term.anchor }}">{{ term.label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
 
-  <p>Course sites contain lesson materials and schedules. Draft materials are marked before you open them. Older addresses on this site forward to the course sites.</p>
-  <h2 class="course-section-title">Upcoming teaching · Semester 2/2026</h2>
-  <div class="courses course-catalog">
-    {% assign upcoming_courses = site.data.courses | where: "upcoming", true %}
-    {% for course in upcoming_courses %}
-      {% include course-card.html %}
-    {% endfor %}
-  </div>
-  <h2 class="course-section-title">Other course materials and archives</h2>
-  <div class="courses course-catalog">
-    {% for course in site.data.courses %}
-      {% unless course.upcoming %}
-        {% include course-card.html %}
-      {% endunless %}
-    {% endfor %}
-  </div>
-</section>
+  {% for term in page.terms %}
+    {% assign courses = site.data.courses | where: "teaching_year", term.year | sort: "code" %}
+    <section class="catalog-term{% if term.archived %} past-term{% endif %}" id="{{ term.anchor }}" aria-labelledby="{{ term.anchor }}-title">
+      <div class="term-intro">
+        <h2 id="{{ term.anchor }}-title">{{ term.label }}</h2>
+        <p>{{ term.note }}</p>
+      </div>
+      <div class="courses course-catalog">
+        {% for course in courses %}
+          {% include course-card.html %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</main>
