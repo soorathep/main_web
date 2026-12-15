@@ -16,6 +16,6 @@ Congratulations to the researchers and teams recognized by Thailand’s National
 **Inventions**
 
 - **Phonnapha Tangthuam and team** developed electrolyte formulations and additives for a hybrid zinc–bromine flow battery.
-- **กิจชัย กาญจนประภากุล and team** developed **MagAir**, a backup power system for disaster response.
+- **Kijchai Kanjanaprapakul and team** developed **MagAir**, a backup power system for disaster response.
 
 [Faculty of Engineering, Chulalongkorn University announcement](https://www.eng.chula.ac.th/th/58177)
