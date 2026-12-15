@@ -20,5 +20,3 @@ This framing shifts electrode evaluation away from a single beginning-of-life pe
 ## Read the paper
 
 Sondit I., Tangthuam P., Chotigkrai N., An T. K., In I., Liu W.-R., Mohamad A. A., Tantaobharse V., **Kheawhom S.** *Durability-first engineering of carbon felt electrodes for aqueous redox flow batteries: Failure modes, stress tests, and evidence standards.* **Journal of Power Sources** 694 (2026) 241310. [DOI 10.1016/j.jpowsour.2026.241310](https://doi.org/10.1016/j.jpowsour.2026.241310)
-
-Free full-text access until 10 October 2026: [Elsevier Share Link](https://authors.elsevier.com/a/1neR%7E1M7w0mTFy)

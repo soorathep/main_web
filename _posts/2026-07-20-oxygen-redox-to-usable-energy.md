@@ -26,5 +26,3 @@ The work is an international collaboration led from the Department of Chemical E
 ## Read the review
 
 Gopalakrishnan M., Tangthuam P., Kao-ian W., In I., Liu W.-R., Zhang R., Yonezawa T., Kheawhom S. *From oxygen redox to usable energy: Evidence hierarchies, design principles, and reporting standards for Na-layered oxides.* **Journal of Energy Storage** 177 (2026) 123460. [DOI 10.1016/j.est.2026.123460](https://doi.org/10.1016/j.est.2026.123460)
-
-Free full-text access until 27 August 2026: [authors.elsevier.com share link](https://authors.elsevier.com/a/1nP9M,rUrF-aoD)

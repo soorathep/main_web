@@ -26,5 +26,3 @@ The aim is to move alloy selection away from empirical composition screening tow
 ## Read the review
 
 Kheawhom S. *Alloy-based zinc anodes for rechargeable zinc batteries: Composition-phase-interface design and practical benchmarking.* **Journal of Alloys and Compounds** 1079 (2026) 189950. [DOI 10.1016/j.jallcom.2026.189950](https://doi.org/10.1016/j.jallcom.2026.189950)
-
-Free full-text access until 9 September 2026: [Elsevier Share Link](https://authors.elsevier.com/a/1nTYl3IWkcM6k1)

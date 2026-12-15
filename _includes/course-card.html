@@ -9,7 +9,7 @@
   <h3 class="c-name"><a href="{{ course_site }}{{ course.url }}">{{ course.name }}</a></h3>
   {% if course.note %}<p class="c-note">{{ course.note }}</p>{% endif %}
   <div class="course-links">
-    {% capture action %}Semester {{ course.semester }}/{{ course.academic_year }}{% if term.archived %} archive{% endif %}{% endcapture %}
+    {% capture action %}{% if term.archived %}Open the archive{% else %}Open the course{% endif %}{% endcapture %}
     <a class="course-overview" href="{{ course_site }}{{ course.url }}" aria-label="{{ action }} for {{ course.name }}">{{ action }} <span aria-hidden="true">→</span></a>
     {% if course.first_lesson %}<a href="{{ course_site }}{{ course.first_lesson.url }}">{{ course.first_lesson.label }}</a>{% endif %}
   </div>
