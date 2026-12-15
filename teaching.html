@@ -1,18 +1,26 @@
 ---
 layout: default
-title: Teaching | 2027 classes and 2026 archive
+title: Teaching | Semester 2/2026, Semester 1/2027 and course archives
 permalink: /teaching/
-description: Find chemical engineering classes beginning in January 2027 and materials from courses taught in 2026 at Chulalongkorn University.
+description: Browse Chemical Engineering courses by academic term at Chulalongkorn University. Find Semester 2/2026 classes, Semester 1/2027 previews and the Semester 1/2026 archive.
 terms:
-  - year: 2027
-    label: 2027 classes
-    anchor: classes-2027
-    note: Classes start in January 2027. The university lists this term as Semester 2 of academic year 2026.
-  - year: 2026
-    label: 2026 archive
+  - academic_year: 2026
+    semester: 2
+    anchor: semester-2-2026
+    legacy_anchor: classes-2027
+    note: Classes begin in January 2027 as part of academic year 2026.
+  - academic_year: 2027
+    semester: 1
+    anchor: semester-1-2027
+    status: In preparation
+    preparing: true
+    note: Materials for the next offering will appear here as they become available.
+  - academic_year: 2026
+    semester: 1
     anchor: archive-2026
+    status: Archive
     archived: true
-    note: These courses ended in 2026. The schedules, assignments and deadlines belong to those classes.
+    note: These courses have ended. The schedules, assignments and deadlines apply only to Semester 1/2026.
 ---
 <link rel="stylesheet" href="{{ '/assets/course-start.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <main class="teaching-catalog">
@@ -21,23 +29,37 @@ terms:
       <h1>Teaching</h1>
       <p>Chemical Engineering · Chulalongkorn University</p>
     </div>
-    <nav aria-label="Browse courses by year">
+    <nav aria-label="Browse courses by academic term">
       {% for term in page.terms %}
-        <a class="button{% if term.archived %} button-secondary{% endif %}" href="#{{ term.anchor }}">{{ term.label }}</a>
+        <a class="button{% if term.status %} button-secondary{% endif %}" href="#{{ term.anchor }}">Semester {{ term.semester }}/{{ term.academic_year }}{% if term.status %} · {{ term.status }}{% endif %}</a>
       {% endfor %}
     </nav>
   </header>
 
   {% for term in page.terms %}
-    {% assign courses = site.data.courses | where: "teaching_year", term.year | sort: "code" %}
+    {% assign courses = site.data.courses | where: "academic_year", term.academic_year | where: "semester", term.semester | sort: "code" %}
+    {% if term.legacy_anchor %}<div id="{{ term.legacy_anchor }}" aria-hidden="true"></div>{% endif %}
     <section class="catalog-term{% if term.archived %} past-term{% endif %}" id="{{ term.anchor }}" aria-labelledby="{{ term.anchor }}-title">
       <div class="term-intro">
-        <h2 id="{{ term.anchor }}-title">{{ term.label }}</h2>
+        <h2 id="{{ term.anchor }}-title">Semester {{ term.semester }}/{{ term.academic_year }}</h2>
+        {% if term.status %}<div class="term-status mono">{{ term.status }}</div>{% endif %}
         <p>{{ term.note }}</p>
       </div>
       <div class="courses course-catalog">
         {% for course in courses %}
-          {% include course-card.html %}
+          {% if term.preparing %}
+            <article class="course planned-course">
+              <span class="c-code mono">{{ course.code }}</span>
+              <h3 class="c-name">{{ course.name }}</h3>
+              {% if course.url %}
+                {% assign course_parts = course.url | split: '/' %}
+                {% assign course_key = course_parts[2] %}
+                <a href="{{ site.data.course_migration.courses[course_key] }}{{ course.url }}" aria-label="Preview {{ course.name }} for Semester {{ term.semester }}/{{ term.academic_year }}">{% if course.draft %}Draft preview{% else %}Course site{% endif %} →</a>
+              {% endif %}
+            </article>
+          {% else %}
+            {% include course-card.html %}
+          {% endif %}
         {% endfor %}
       </div>
     </section>

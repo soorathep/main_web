@@ -55,6 +55,7 @@
 }
 .catalog-head { justify-content: space-between; padding-bottom: 2rem; }
 .catalog-head nav { gap: .6rem; }
+.catalog-head .button { padding-inline: .8rem; }
 .catalog-head h1 { font-size: clamp(2rem, 4vw, 2.65rem); }
 .catalog-head p, .term-intro p { color: var(--ink-soft); margin-top: .4rem; }
 .catalog-term {
@@ -98,4 +99,21 @@
   .catalog-head .button { padding: .7rem .8rem; }
   .teaching-catalog .course { grid-template-columns: minmax(0, 1fr); }
   .teaching-catalog .course-meta { letter-spacing: .025em; }
+}
+
+.term-status { margin-top: .55rem; color: var(--ink-soft); font-weight: 500; }
+.teaching-catalog .planned-course {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  justify-content: normal;
+  gap: .25rem 1rem;
+  padding: 1rem 0;
+}
+.planned-course .c-code { margin: 0; letter-spacing: .04em; }
+.planned-course .c-name { font-size: 1.08rem; }
+.planned-course a { font: .92rem/1.5 "Archivo", sans-serif; text-decoration: underline; }
+@media (max-width: 800px) {
+  .teaching-catalog .planned-course { grid-template-columns: minmax(0, 1fr); }
+  .catalog-head nav { display: grid; width: 100%; }
+  .catalog-head .button { justify-content: flex-start; }
 }

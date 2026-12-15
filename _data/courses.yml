@@ -1,6 +1,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# Courses taught, shown on /teaching/. One entry per course.
-#   teaching_year  Calendar year of the classes. Match a term in teaching.html.
+# Courses on /teaching/. One entry per course and academic term.
+#   academic_year, semester  Match a term in teaching.html by registration year.
+#   Add new Semester 1 materials to 2027, keeping the 2026 links intact.
+#   Omit url until a student page exists for that specific offering.
 #   name   required. Course title.
 #   level  Graduate | Undergraduate
 #   code   optional course code (e.g. 2105xxx).
@@ -10,31 +12,12 @@
 #   first_lesson, practice and outline point to published course materials.
 # ─────────────────────────────────────────────────────────────────────────────
 
-- name: Chemistry for Semiconductor Engineering
-  code: 2182209
-  teaching_year: 2027
-  level: Undergraduate
-  url: /teaching/2182209/2027-draft/
-  first_lesson:
-    label: "Class 1 · Atoms, ions and the materials of a chip"
-    url: /teaching/2182209/2027-draft/01-atoms-ions/slides.html
-  practice:
-    label: "Lab 1 · Counting particles in chip and battery materials"
-    url: /teaching/2182209/2027-draft/01-atoms-ions/lab.html
-  outline:
-    label: "All fourteen classes"
-    url: /teaching/2182209/2027-draft/
-  note: Explore atoms, bonding and electrochemistry in chip manufacturing through 14 narrated classes, labs and reading notes.
-
-  quick_links:
-    - label: "Class 1 · Before class (PDF)"
-      url: /teaching/2182209/2027-draft/01-atoms-ions/class01-before.pdf
-    - label: "Class 1 · After class (PDF)"
-      url: /teaching/2182209/2027-draft/01-atoms-ions/class01-after.pdf
+# Semester 2, academic year 2026
 
 - name: Data Analytics in Chemical Engineering
   code: 2105315
-  teaching_year: 2027
+  academic_year: 2026
+  semester: 2
   level: Undergraduate
   url: /teaching/2105315/labs/
   first_lesson:
@@ -54,64 +37,11 @@
     - label: "Notes before and after class (PDF, Sessions 1–14)"
       url: /teaching/2105315/notes/2105315-notes-s01-s14.pdf
 
-- name: Seminar 3
-  code: 2105717
-  teaching_year: 2026
-  level: Graduate (PhD)
-  url: /teaching/seminar3/
-  first_lesson:
-    label: "Session 1 · Cover letter, submission and revision"
-    url: /teaching/seminar3/01_submission.html
-  practice:
-    label: "Session 1 worksheet"
-    url: /teaching/seminar3/worksheet-1.html
-  outline:
-    label: "All four seminars"
-    url: /teaching/seminar3/#october-2026
-  note: Revisit the four October seminars on publishing, figures, proposals and research ethics with slides, video and a workbook.
-
-  quick_links:
-    - label: "Figures and tables (50-minute lecture)"
-      url: /teaching/seminar3/02_figures_video.html
-    - label: "Post-lecture quiz (20 questions)"
-      url: https://seminar3-cheme-feedback.soorathep-k.chatgpt.site/quiz/2
-
-- name: Research Communication Skills for Chemical Engineers
-  level: Graduate
-  code: 2105620
-  teaching_year: 2026
-  url: /teaching/2105620/
-  first_lesson:
-    label: "Week 1 · The publication landscape"
-    url: /teaching/2105620/w01.html
-  practice:
-    label: "Pitch and listening activity sheets (PDF)"
-    url: /teaching/2105620/files/w01-activity-sheets.pdf
-  outline:
-    label: "Weekly schedule"
-    url: /teaching/2105620/#weekly-schedule
-  note: Analyze published papers and build a manuscript with weekly slides, activity sheets and a narrated review.
-
-- name: Optimization of Chemical Processes
-  level: Graduate
-  code: 2105623
-  teaching_year: 2026
-  url: /teaching/2105623/
-  first_lesson:
-    label: "Week 1 · The optimization workflow"
-    url: /teaching/2105623/w01.html
-  practice:
-    label: "Product mix workbook (Excel)"
-    url: /files/2105623/w01/w01-product-mix.xlsx
-  outline:
-    label: "Weekly schedule"
-    url: /teaching/2105623/#weekly-schedule
-  note: Model chemical processes in Excel, OpenSolver, Python and Pyomo. Review the slides, workbooks and class demonstrations.
-
 - name: Advanced Engineering Mathematics for Chemical Engineers
   level: Graduate
   code: 2105601
-  teaching_year: 2027
+  academic_year: 2026
+  semester: 2
   url: /teaching/2105601/2026/
   first_lesson:
     label: "Session 1 · Vector spaces and the four fundamental subspaces"
@@ -124,10 +54,64 @@
     url: /teaching/2105601/2026/
   note: Apply linear algebra and differential equations to engineering problems in seven sessions with narrated slides, Python labs and problem sets.
 
+- name: Chemistry for Semiconductor Engineering
+  code: 2182209
+  academic_year: 2026
+  semester: 2
+  level: Undergraduate
+  url: /teaching/2182209/2027-draft/
+  first_lesson:
+    label: "Class 1 · Atoms, ions and the materials of a chip"
+    url: /teaching/2182209/2027-draft/01-atoms-ions/slides.html
+  practice:
+    label: "Lab 1 · Counting particles in chip and battery materials"
+    url: /teaching/2182209/2027-draft/01-atoms-ions/lab.html
+  outline:
+    label: "All fourteen classes"
+    url: /teaching/2182209/2027-draft/
+  note: Explore atoms, bonding and electrochemistry in chip manufacturing through 14 narrated classes, labs and reading notes.
+
+  quick_links:
+    - label: "Class 1 · Before class (PDF)"
+      url: /teaching/2182209/2027-draft/01-atoms-ions/class01-before.pdf
+    - label: "Class 1 · After class (PDF)"
+      url: /teaching/2182209/2027-draft/01-atoms-ions/class01-after.pdf
+
+# Semester 1, academic year 2027 (in preparation)
+
+- name: Advanced Chemical Engineering Thermodynamics
+  code: 2105603
+  academic_year: 2027
+  semester: 1
+  level: Graduate
+  url: /teaching/2105603/slides-2027/
+  draft: true
+
+- name: Research Communication Skills for Chemical Engineers
+  code: 2105620
+  academic_year: 2027
+  semester: 1
+  level: Graduate
+
+- name: Optimization of Chemical Processes
+  code: 2105623
+  academic_year: 2027
+  semester: 1
+  level: Graduate
+
+- name: Seminar 3
+  code: 2105717
+  academic_year: 2027
+  semester: 1
+  level: Graduate (PhD)
+
+# Semester 1, academic year 2026 (archive)
+
 - name: Advanced Chemical Engineering Thermodynamics
   level: Graduate
   code: 2105603
-  teaching_year: 2026
+  academic_year: 2026
+  semester: 1
   url: /teaching/2105603/
   first_lesson:
     label: "Session 1 · VLE and flash"
@@ -143,3 +127,62 @@
   quick_links:
     - label: "Course slides, readings, labs and Week 7 review"
       url: /teaching/2105603/#after-midterm
+
+- name: Research Communication Skills for Chemical Engineers
+  level: Graduate
+  code: 2105620
+  academic_year: 2026
+  semester: 1
+  url: /teaching/2105620/
+  first_lesson:
+    label: "Week 1 · The publication landscape"
+    url: /teaching/2105620/w01.html
+  practice:
+    label: "Pitch and listening activity sheets (PDF)"
+    url: /teaching/2105620/files/w01-activity-sheets.pdf
+  outline:
+    label: "Weekly schedule"
+    url: /teaching/2105620/#weekly-schedule
+  note: Analyze published papers and build a manuscript with weekly slides, activity sheets and a narrated review.
+
+- name: Optimization of Chemical Processes
+  level: Graduate
+  code: 2105623
+  academic_year: 2026
+  semester: 1
+  url: /teaching/2105623/
+  first_lesson:
+    label: "Week 1 · The optimization workflow"
+    url: /teaching/2105623/w01.html
+  practice:
+    label: "Product mix workbook (Excel)"
+    url: /files/2105623/w01/w01-product-mix.xlsx
+  outline:
+    label: "Weekly schedule"
+    url: /teaching/2105623/#weekly-schedule
+  note: Model chemical processes in Excel, OpenSolver, Python and Pyomo. Review the slides, workbooks and class demonstrations.
+
+- name: Seminar 3
+  code: 2105717
+  academic_year: 2026
+  semester: 1
+  level: Graduate (PhD)
+  url: /teaching/seminar3/
+  first_lesson:
+    label: "Session 1 · Cover letter, submission and revision"
+    url: /teaching/seminar3/01_submission.html
+  practice:
+    label: "Session 1 worksheet"
+    url: /teaching/seminar3/worksheet-1.html
+  outline:
+    label: "All four seminars"
+    url: /teaching/seminar3/#october-2026
+  note: Revisit the four October seminars on publishing, figures, proposals and research ethics with slides, video and a workbook.
+
+  quick_links:
+    - label: "October 2026 archive on Zenodo"
+      url: https://doi.org/10.5281/zenodo.24248149
+    - label: "Figures and tables (50-minute lecture)"
+      url: /teaching/seminar3/02_figures_video.html
+    - label: "Post-lecture quiz (20 questions)"
+      url: https://seminar3-cheme-feedback.soorathep-k.chatgpt.site/quiz/2

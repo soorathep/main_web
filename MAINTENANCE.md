@@ -375,11 +375,20 @@ The following public repositories are the authoritative publishing destinations 
 | Course | Repository | Site |
 | --- | --- | --- |
 | 2105315 | https://github.com/soorathep/course-2105315 | https://soorathep.github.io/course-2105315/ |
+| 2105601 | https://github.com/soorathep/course-2105601 | https://soorathep.github.io/course-2105601/ |
 | 2182209 | https://github.com/soorathep/course-2182209 | https://soorathep.github.io/course-2182209/ |
 | 2105603 | https://github.com/soorathep/course-2105603 | https://soorathep.github.io/course-2105603/ |
 | 2105620 | https://github.com/soorathep/course-2105620 | https://soorathep.github.io/course-2105620/ |
 | 2105623 | https://github.com/soorathep/course-2105623 | https://soorathep.github.io/course-2105623/ |
 | 2105717 (Seminar 3) | https://github.com/soorathep/course-seminar3 | https://soorathep.github.io/course-seminar3/ |
+
+### Teaching catalog by academic term
+
+Match each entry in `_data/courses.yml` to a term in `teaching.html` by both `academic_year` and `semester`. The course code identifies a course within a term.
+
+- **Semester 2/2026** includes 2105315, 2105601 and 2182209. Classes begin in January 2027. Keep the existing URLs and QR destinations, including the Chemistry path `2027-draft/`.
+- **Semester 1/2026** is the archive for 2105603, 2105620, 2105623 and 2105717. Preserve links to this edition when publishing new materials.
+- **Semester 1/2027** is the working edition for those four courses. Add a URL to its entry only after verifying a separate 2027 destination. Keep drafts marked and leave unpublished entries without a URL.
 
 The research site's teaching catalog links to the independent course sites. Existing teaching pages, worksheets, labs and video URLs in this repository remain online unchanged for compatibility. Do not remove them or redirect learner-state pages without a reviewed migration: worksheet answers and notes can live in browser localStorage on the original domain. Existing feedback forms also rely on the original authorized origin. New course updates belong in the course repositories, not in these legacy copies. Source/editor projects can keep their own repositories; their publication scripts must target the matching course repository rather than Test. Do not re-point a source project's Git remote blindly.
 
