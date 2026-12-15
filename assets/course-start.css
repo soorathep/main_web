@@ -104,16 +104,19 @@
 .term-status { margin-top: .55rem; color: var(--ink-soft); font-weight: 500; }
 .teaching-catalog .planned-course {
   grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: baseline;
+  align-items: center;
   justify-content: normal;
   gap: .25rem 1rem;
   padding: 1rem 0;
 }
 .planned-course .c-code { margin: 0; letter-spacing: .04em; }
 .planned-course .c-name { font-size: 1.08rem; }
-.planned-course a { font: .92rem/1.5 "Archivo", sans-serif; text-decoration: underline; }
+.preview-links { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.preview-links .course-status { margin: 0 .2rem 0 0; }
+.preview-links .button { min-height: 44px; padding: .5rem .95rem; }
 @media (max-width: 800px) {
   .teaching-catalog .planned-course { grid-template-columns: minmax(0, 1fr); }
+  .preview-links { margin-top: .45rem; }
   .catalog-head nav { display: grid; width: 100%; }
   .catalog-head .button { justify-content: flex-start; }
 }

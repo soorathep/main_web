@@ -86,6 +86,10 @@
   level: Graduate
   url: /teaching/2105603/slides-2027/
   draft: true
+  link_label: Slides
+  quick_links:
+    - label: Labs
+      url: /teaching/2105603/preview-2027/
 
 - name: Research Communication Skills for Chemical Engineers
   code: 2105620
@@ -98,6 +102,8 @@
   academic_year: 2027
   semester: 1
   level: Graduate
+  url: /teaching/2105623/2027-draft/
+  draft: true
 
 - name: Seminar 3
   code: 2105717

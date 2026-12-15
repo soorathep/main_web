@@ -14,7 +14,7 @@ terms:
     anchor: semester-1-2027
     status: In preparation
     preparing: true
-    note: Materials for the next offering will appear here as they become available.
+    note: Draft materials may change before the semester begins.
   - academic_year: 2026
     semester: 1
     anchor: archive-2026
@@ -54,7 +54,16 @@ terms:
               {% if course.url %}
                 {% assign course_parts = course.url | split: '/' %}
                 {% assign course_key = course_parts[2] %}
-                <a href="{{ site.data.course_migration.courses[course_key] }}{{ course.url }}" aria-label="Preview {{ course.name }} for Semester {{ term.semester }}/{{ term.academic_year }}">{% if course.draft %}Draft preview{% else %}Course site{% endif %} →</a>
+                {% assign course_site = site.data.course_migration.courses[course_key] %}
+                {% capture context %}{{ course.name }}, Semester {{ term.semester }}/{{ term.academic_year }}{% endcapture %}
+                <div class="preview-links">
+                  {% if course.draft and course.link_label %}<span class="course-status mono">Draft</span>{% endif %}
+                  {% capture label %}{% if course.link_label %}{{ course.link_label }}{% elsif course.draft %}Draft preview{% else %}Course site{% endif %}{% endcapture %}
+                  <a class="button button-secondary" href="{{ course_site }}{{ course.url }}" aria-label="{{ label }} for {{ context }}">{{ label }}</a>
+                  {% for link in course.quick_links %}
+                    <a class="button button-secondary" href="{{ course_site }}{{ link.url }}" aria-label="{{ link.label }} for {{ context }}">{{ link.label }}</a>
+                  {% endfor %}
+                </div>
               {% endif %}
             </article>
           {% else %}
