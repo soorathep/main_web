@@ -41,6 +41,14 @@ a:hover{text-decoration:underline}
 .button-secondary{background:transparent;color:var(--prussian)}
 .button-secondary:hover{background:var(--paper-2);color:var(--prussian)}
 
+/* First keyboard stop; visually hidden until focused. */
+.skip-link{
+  position:fixed;top:12px;left:12px;z-index:100;transform:translateY(calc(-100% - 24px));
+  padding:10px 16px;border-radius:6px;background:var(--prussian-deep);color:#fff;
+  font:600 1rem/1.35 "Archivo",system-ui,sans-serif
+}
+.skip-link:focus{transform:none}
+
 /* ---------- nav ---------- */
 header.nav{
   position:sticky;top:0;z-index:50;
@@ -68,6 +76,10 @@ header.nav{
 .nav-links a.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
   color:var(--prussian-deep);background:var(--sodium);padding:8px 15px;border-bottom:0;border-radius:6px;font-weight:600}
 .nav-links a.nav-cta:hover{background:#D99B00;color:var(--prussian-deep)}
+@media (min-width:961px) and (max-width:1160px){
+  .nav-in{padding-inline:20px;gap:16px}
+  .nav-links{gap:12px}
+}
 .burger{display:none;margin-left:auto;min-height:44px;background:none;border:1px solid var(--line);
   border-radius:6px;padding:8px 12px;cursor:pointer;font-family:"Archivo",system-ui,sans-serif;font-size:.85rem}
 
@@ -191,7 +203,7 @@ footer h4{font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.05em;text
   .fact{grid-template-columns:1fr;gap:4px}
   footer .fw{grid-template-columns:1fr}
 }
-@media(max-width:1160px){
+@media(max-width:960px){
   .nav-links{display:none;position:absolute;top:var(--header-height);left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 28px 22px;gap:0;max-height:calc(100vh - var(--header-height));max-height:calc(100dvh - var(--header-height));overflow-y:auto}
   .nav-links.open{display:flex}
   .nav-group .nav-top{padding:14px 0 5px;color:var(--prussian);border-bottom:0;font-weight:600}
@@ -221,7 +233,9 @@ footer h4{font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.05em;text
 /* ---------- people ---------- */
 .folk{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 22px}
 .folk figure{margin:0;min-width:0}
-.folk img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%;display:block;
+/* Reserve a square portrait frame; intrinsic image attributes must not set its height. */
+.folk picture{display:block;width:100%;aspect-ratio:1/1}
+.folk img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;
   border:1px solid var(--line);background:var(--paper-2);filter:grayscale(1) contrast(1.04);transition:filter .35s ease}
 .folk figure:hover img{filter:none}
 /* responsive column counts — must come AFTER the base rule above to win */
@@ -646,9 +660,9 @@ footer h4{font-family:"IBM Plex Mono";font-size:.76rem;letter-spacing:.05em;text
 .nav-in .nav-booking-link:focus-visible,.button.button-booking:focus-visible{
   outline:3px solid var(--lab-ink);outline-offset:3px;box-shadow:0 0 0 2px var(--lab-amber)
 }
-.pi picture,.folk picture,.home-cover-strip picture,.home-showcase picture{display:block}
+.pi picture,.home-cover-strip picture,.home-showcase picture{display:block}
 .pi img{height:auto}
-@media(max-width:1160px){
+@media(max-width:960px){
   .nav-in{gap:12px}
   .nav-in .nav-booking-link{margin-left:auto}
   .nav-in .burger{margin-left:0;color:var(--lab-ink)}
