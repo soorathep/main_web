@@ -4,7 +4,7 @@
 <article class="course">
   <div class="course-meta mono">
     <span class="c-code">{{ course.code }}</span> · {{ course.level }}
-    {% if course.url contains "draft" %}<span class="course-status">Draft materials</span>{% endif %}
+    {% if course.draft %}<span class="course-status">Draft materials</span>{% endif %}
   </div>
   <h3 class="c-name"><a href="{{ course_site }}{{ course.url }}">{{ course.name }}</a></h3>
   {% if course.note %}<p class="c-note">{{ course.note }}</p>{% endif %}
