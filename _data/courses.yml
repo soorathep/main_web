@@ -29,7 +29,7 @@
   outline:
     label: "All seven labs and fourteen sessions"
     url: /teaching/2105315/labs/
-  note: Use plant and air quality data to spot outliers, check for drift and test hypotheses in seven labs and 14 narrated sessions.
+  note: Use air quality monitoring data to spot outliers, check for drift and test hypotheses in seven labs and 14 narrated sessions.
 
   quick_links:
     - label: "Lab 01 · Is this file ready for the morning report?"
