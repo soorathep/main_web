@@ -81,12 +81,12 @@
   code: 2300506
   academic_year: 2026
   semester: 2
-  level: Huaqiao University
+  level: Faculty of Science
   url: https://soorathep.github.io/course-2300506/
   first_lesson:
     label: "Session 1 · Choosing under uncertainty"
     url: https://soorathep.github.io/course-2300506/teaching/2300506/slides/s01.html
-  note: Taught at Huaqiao University, International College of New Energy, in collaboration with Chulalongkorn University. Explore decision making, Markov analysis, network models, linear programming and statistical quality control through 18 narrated sessions and reading notes.
+  note: A Chulalongkorn Faculty of Science course taught at Huaqiao University, International College of New Energy. Explore decision making, Markov analysis, network models, linear programming and statistical quality control through 18 narrated sessions and reading notes.
 
 # Semester 1, academic year 2027 (in preparation)
 
