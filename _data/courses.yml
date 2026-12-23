@@ -77,6 +77,17 @@
     - label: "Class 1 · After class (PDF)"
       url: /teaching/2182209/2027-draft/01-atoms-ions/class01-after.pdf
 
+- name: Industrial Science
+  code: 2300506
+  academic_year: 2026
+  semester: 2
+  level: Huaqiao University
+  url: https://soorathep.github.io/course-2300506/
+  first_lesson:
+    label: "Session 1 · Choosing under uncertainty"
+    url: https://soorathep.github.io/course-2300506/teaching/2300506/slides/s01.html
+  note: Taught at Huaqiao University, International College of New Energy, in collaboration with Chulalongkorn University. Explore decision making, Markov analysis, network models, linear programming and statistical quality control through 18 narrated sessions and reading notes.
+
 # Semester 1, academic year 2027 (in preparation)
 
 - name: Advanced Chemical Engineering Thermodynamics
